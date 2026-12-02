@@ -281,6 +281,55 @@ true value T; percent difference = 200 % × (M₁ − M₂) / (M₁ + M₂) betw
   measured from the level of the ceiling points to the bob's centre. Invented example numbers throughout.
   Page: `lab-guides/10-oscillations.qmd`.
 
+### Lab 11: Speed of Sound (added 2026-12-02)
+
+- **Files** (in `files/`, git-ignored): `26 P1 Lab 11 Speed Of Sound Analysis.xlsx`, `26 P1 Lab 11 Report
+  Template.docx`. The sheet has headings only: B1 "Collection Rate:" (value in C1) D1 "samples/s", B2 "L0 ="
+  (value in C2) D2 "m", row 3 ΔL (cm) / Samples / Δt (s) / d (m) in B to E, data rows 4 to 24 (21 rows, B4 = 5
+  prefilled and shaded), A25 mean, A26 δa, A27 δr. No formulas. The report template: an intro paragraph on
+  sound as pressure variation, QPD = whiteboard photo + "Screenshot of Software with 1 trial highlighted" +
+  "Annotated Photo of Equipment", UDA = "Screenshot of Data table AND graph all in one", CON = whiteboard
+  photo. No CON question list.
+- **Example report** from an earlier section (Saxon's download, 2026-12-01; real names, so it lives in
+  `files/Lab_Whiteboard_Examples/`, git-ignored): rate 10000 samples/s, L0 = 1.312 m (the blue tube),
+  ΔL = 5, 25, ..., 125 cm three times each, Δt = (Samples − 1)/rate, d = 2(ΔL/100 + L0), graph d against Δt,
+  trendline d = 336.33Δt + 0.194 m, percent error against 340 m/s. Refit 2026-12-02: slope 336 ± 5 m/s,
+  intercept 0.19 ± 0.06 m. Its UDA board wrote Δt = (78 − 1)/1.312 m (rate and L0 swapped, numbers right in
+  the sheet) and d = 2ΔL/(100 + L0) as one fraction. These two became the page's Common slips, unattributed.
+  Its d δa used ΔL's δr (0.2%, 0.008 m), which is what the site's uncertainty guide gives (a mix goes with the
+  product rule, and a single given number like L0 has no row), so the page follows it. A true sum rule would give
+  0.002 m. Raised with Saxon 2026-12-02, not on the page.
+- **The tube** (PASCO WA-9495 instruction sheet 012-08340B, read 2026-12-02, plus Saxon's photos
+  PXL_20261202_2208*): outer and inner tubes 1.3 m, diameter 0.15 m, removable plug. The manual says the plug
+  goes on the end of the inner tube nearest the speaker, so its top ("Closed", with plug) row reads from the
+  open mouth of the outer tube to the inner end of the inner tube, and its bottom ("Open") row reads the whole
+  tube, mouth to the far end of the inner tube. Photos: Closed 4/5 ↔ Open 133/134 collapsed, Closed 126 ↔ Open
+  255 extended, so the rows differ by 129 cm (first read as the inner tube's length, corrected below). Saxon
+  measured the blue tube at about 131.4 cm.
+  **Measured on the tube** (Saxon, 2026-12-02, in this order, each superseding the last): the plug is inset
+  (first guessed 4 cm, then measured 2.2 to 2.3 cm from the plug's face to the outer edge of its lip, so the lip
+  and disc thicknesses cancel and the face the sound hits is about 2.3 cm inside the rim). The top row reads a
+  constant 1.5 cm past the white tube's inner end (5 → 3.5 cm, 10 → 8.5 cm from the blue mouth), read as PASCO's
+  closed-tube length to the face of their plug seated in the inner end (inference). The bottom row reads true
+  from the blue mouth to the far end of the tape (133 on a tape measure at the 133 setting), and the tape ends
+  0.6 cm short of the white tube's rim. So L0 = (bottom − top) + 0.6 − 2.3 = 129 + 0.6 − 2.3 = 127.3 cm, and the
+  page uses L0 = 1.27 m. Implied: white tube about 131.1 cm, about 3.0 cm of it showing when collapsed (the
+  vet's photo estimate was 3.1), blue tube + top row over-counts the air by about 4.4 cm each way, +0.09 m on
+  the intercept. Check against the example: at 343 to 345 m/s, L0 = 1.27 predicts 78 samples at 5 cm and 147 or
+  148 at 125 cm, against measured means of 78.0 and 147.3. Refit with L0 = 1.27: intercept 0.11 ± 0.06 m,
+  through-origin slope 345.8 m/s.
+- **Inferences on the page, not from the files.** (The plug at the far end and the 10000 samples/s rate were
+  inferences until Saxon confirmed both on 2026-12-02.) The sensor is at the blue tube's mouth and the snap is made beside it.
+  The software is Graphical Analysis and n comes from View Statistics. The accepted speed was
+  331.4 + 0.6T m/s at the room's temperature until Saxon chose a fixed 343 m/s (2026-12-02). The four CON sentences (no list in the
+  template). The δa suggestions: ΔL 0.1 cm, n 1 sample, Δt takes n's δr, d takes ΔL's δr (the guide's mix rule).
+  Invented example numbers (n = 100 at ΔL = 45 cm, d = 3.40 m, trendline 341.2 m/s and 0.032 m). The page
+  calls an intercept within about 0.1 m of zero normal, from the refit above.
+- **The end correction**, Saxon's question: about 0.61 r (0.3 diameters, about 4.5 cm for this tube) beyond an
+  open end, for standing waves. It does not enter snap-to-first-echo timing with the sensor at the mouth (the
+  only turnaround is the plug), only echo-to-echo timing, and any constant length lands in the intercept.
+  Page: `lab-guides/11-speed-of-sound.qmd`, figure `lab-guides/figures/11-tube-lengths.svg` (hand-written SVG).
+
 ## Open questions for Saxon
 
 - The rest of the semester's labs, and for each: the question, the measured variables with
@@ -304,6 +353,11 @@ true value T; percent difference = 200 % × (M₁ − M₂) / (M₁ + M₂) betw
   CON (d) compares L with (the page uses the tape-measured L); which percent difference; the δa values;
   whether the blank column-A labels mean every window or every other one after 180 s (the page says every
   window); which part's UDA board the fifth student in a group of five takes.
+- Lab 11 (Saxon confirmed 2026-12-02: the plug is in the far end of the white tube, and the rate is 10000
+  samples/s; his group's calculation gave 340 m/s, which is the 15 °C value): which L0 the class uses
+  (the page says 1.27 m and allows the blue tube's length); (decided: the accepted speed is a fixed
+  343 m/s, Saxon 2026-12-02); whether the software is Graphical Analysis with n from View
+  Statistics; the δa values; whether the UDA board goes in the report beside the one screenshot.
 
 ## Page plan (proposed 2026-10-11, first version built the same day)
 

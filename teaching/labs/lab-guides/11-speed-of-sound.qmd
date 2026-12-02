@@ -1,0 +1,215 @@
+---
+title: "Lab 11: Speed of Sound"
+subtitle: "A snap at the open end of a tube, its echo off the closed end, and a graph of distance against time whose slope is the speed of sound."
+description: "Snap at the open end of a tube that is closed at the other, time the echo, and repeat at seven lengths. Distance against time is a straight line, and its slope is the speed of sound. Includes how to read the tube's two scales and get the distance right."
+order: 11
+categories: [Regular lab]
+major: false
+---
+
+:::: {.content-visible when-meta="major"}
+::: {.callout-important appearance="simple"}
+**Major lab.** Every student turns in all three parts, and your grade depends on your partners' boards as much as your own. Check all three before any of them is photographed.
+:::
+::::
+:::: {.content-visible unless-meta="major"}
+::: {.callout-note appearance="simple"}
+**Regular lab.** You turn in the part you worked on. In a group of two, each of you turns in your own part plus CON.
+:::
+::::
+
+::: {.callout-caution appearance="simple"}
+This page was written from the 2026 Lab 11 templates, PASCO's instruction sheet for the tube, and the tubes in the lab room. If the handout or your TA says something different, the handout and your TA win.
+:::
+
+## At a glance
+
+- **Question.** How does the distance a sound travels depend on the time it takes?
+- **You measure.** At seven tube lengths, three snaps each: the length setting $\Delta L$ on the tube's scale, and the number of samples $n$ from the snap to its echo.
+- **You calculate.** The time $\Delta t = (n-1)/\text{rate}$, and the distance there and back, $d = 2(L_0 + \Delta L)$ with $\Delta L$ in metres.
+- **You graph.** $d$ against $\Delta t$, a straight line. Its slope is the speed of sound.
+- **You conclude.** The relationship, the equation, the speed, and a percent error against the accepted speed of sound, 343 m/s. The checklist is in [CON in one look](#con-quick).
+
+## The setup
+
+The tube is PASCO's Economy Resonance Tube: a blue outer tube about 1.31 m long and 15 cm across, open at one end, with a white inner tube that slides out of it to make the whole thing longer. A plug closes the far end of the white tube, set about 2.3 cm inside its rim. The sound sensor sits at the open mouth of the blue tube, and the sound is something short and sharp made right next to it, such as a snap of the fingers.
+
+A snap is a quick pulse of pressure. It passes the sensor once on its way in, runs down the tube to the plug, bounces off it, and passes the sensor again on its way out. The sensor records both passes, and the time between them is the time the sound took to go to the plug and back.
+
+- **Collection.** 10000 samples per second, so the samples are 0.0001 s apart. That sounds short, but sound covers 3.4 cm in that time, so you need every one of them.
+- **Lengths.** Seven settings on the top row of the scale, 20 cm apart: 5, 25, 45, 65, 85, 105 and 125 cm, with three snaps at each. The sheet has the 21 rows, and its first row already says 5.
+- **The plug.** It belongs in the far end of the white tube, about 2.3 cm in. If the echo comes back less than a millisecond after the snap, the plug is in the near end, inside the blue tube, and the sound is only crossing the few centimetres in front of it.
+
+### Reading the tube {#reading-tube}
+
+![The tube drawn to scale at the 45 cm setting.](figures/11-tube-lengths.svg){fig-alt="A side view of the tube. On the left, a dark plug sits about 2.3 centimetres inside the far end of the white inner tube. The white tube runs to the right into the blue outer tube, where its outline continues as a dashed line to its hidden inner end, a little less than 45 centimetres from the open mouth of the blue tube on the right. A mark just inside that end, 45 centimetres from the mouth, is labelled 'top row counts to here'. A sound sensor sits just outside the mouth, labelled 'snap here'. An orange arrow runs from the mouth to the plug, turns around, and comes back to the mouth, labelled 'the sound runs to the plug and back'. A callout at the edge of the blue tube reads: top row, Closed: 45, so delta L is 45 cm. L zero is 1.27 m at every setting. Dimension lines below the tube show L zero, 1.27 m, from the plug to that mark, then delta L, the top row, from the mark to the mouth, and below them L zero plus delta L, the air from the open mouth to the plug. At the bottom: d equals 2 times L zero plus delta L, to the plug and back."}
+
+The white tube carries a tape with two rows of numbers. Read them where the white tube goes into the blue one.
+
+- **The top row, marked Closed, is $\Delta L$.** It is the setting, 5, 25, 45 and so on, and it goes in the $\Delta L$ column in centimetres.
+- **$L_0 = 1.27\ \text{m}$ is the rest of the air, out to the plug.** The bottom row, marked Open, reads from the mouth to the far end of the tape, and it is always 129 cm more than the top row (at 45 on top, 174 below). The tape stops about 0.6 cm short of the white tube's rim, and the face of the plug sits about 2.3 cm inside the rim. So the air reaches $129 + 0.6 - 2.3 \approx 127$ cm past whatever the top row says. If the plug in your tube sits deeper or shallower, move $L_0$ by the same amount.
+- **$d = 2(L_0 + \Delta L)$, with $\Delta L$ in metres.** The sound crosses $L_0 + \Delta L$ twice, to the plug and back.
+
+Why not add the blue tube's length to the top row? Because the top row does not count from the edge of the blue tube. It is PASCO's closed-tube length, from the open mouth to where the plug would sit in PASCO's own setup, just inside the inner end of the white tube. The sound enters the white tube there, well inside the blue one, and stays in it all the way to the plug. Added to the blue tube's length, it comes out about 4 cm longer than the air really is, and $d$ about 9 cm too long. If your TA has you use the blue tube's length for $L_0$ anyway, the speed comes out the same. Only the intercept changes, and [Going deeper](#going-deeper) explains why.
+
+### Timing one snap {#timing-snap}
+
+1. **Set the rate.** 10000 samples per second, before you start collecting.
+2. **Snap.** Start collecting, snap once at the mouth next to the sensor, and stop. Leave the sensor in the same place for all 21 snaps.
+3. **Find the snap and the echo.** The snap is the first tall spike. The echo is the next spike, smaller and a little smeared out. Any smaller spikes after that are the sound making a second and a third trip. Expect the echo about 7.7 ms after the snap at 5 cm and about 14.7 ms after it at 125 cm, which is about 78 and 148 samples. An echo under a millisecond means the plug is in the wrong end.
+4. **Select from the snap to the echo.** Start and end on the same feature of each spike, such as the top of its first tall peak. Whatever you pick, pick it the same way in every trial.
+5. **View Statistics.** The box gives the number of samples in the selection. That number is $n$, the Samples column.
+6. **Count the gaps, not the points.** $n$ samples have $n-1$ gaps between them, each one $1/10000$ of a second, so $\Delta t = (n-1)/\text{rate}$.
+
+The report wants a screenshot of one trial with its selection showing, so take it while you are here.
+
+## QPD
+
+The report's QPD slot wants three things: the board with the question and the procedure, a screenshot of the software with one trial selected, and an annotated photo of the equipment.
+
+### The question
+
+> What is the relationship between the distance a sound travels ($d$) and the time it takes ($\Delta t$)?
+
+### What the procedure must make clear
+
+- The setup: the plug about 2.3 cm inside the far end of the white tube, the sensor at the open mouth of the blue tube, and the snap made right next to the sensor.
+- The collection rate, 10000 samples per second.
+- How the length was set: slide the white tube until the top row reads 5 cm at the edge of the blue tube, then 25, 45 and so on up to 125 cm, with three snaps at each.
+- Where $L_0$ came from: the bottom row minus the top row, 1.29 m, plus the 0.6 cm from the end of the tape to the rim, less the 2.3 cm from the rim to the face of the plug, which gives 1.27 m.
+- How $n$ came out of each trial: select from the snap to the echo, on the same feature of each, and read the number of samples from View Statistics.
+
+::: {.sx-scroll}
+| Symbol | Quantity | How it is measured | Unit |
+|---|---|---|---|
+| rate | collection rate | set in the software, 10000 | samples/s |
+| $L_0$ | the part of the length that never changes, out to the plug | bottom row minus top row, corrected to the face of the plug, read once | m |
+| $\Delta L$ | the length setting | top row of the scale, at the edge of the blue tube | cm |
+| $n$ | samples from the snap to the echo, both ends counted | View Statistics on the selection | samples |
+| $\Delta t$ | time from the snap to the echo | calculated, $(n-1)/\text{rate}$ | s |
+| $d$ | distance from the sensor to the plug and back | calculated, $2(L_0 + \Delta L/100)$ | m |
+:::
+
+### The photo and the screenshot
+
+**Annotated photo of the equipment.** Label the blue outer tube, the white inner tube, the plug inside the far end, and the sound sensor at the open mouth. Mark $L_0$ and $\Delta L$ as in the drawing above, and draw the path of the sound, in to the plug and back out.
+
+**Screenshot of one trial.** The sound graph with one trial selected from the snap to the echo, and the statistics box showing the number of samples.
+
+## UDA
+
+The template's UDA box asks for one screenshot that holds both the data table and the graph. Your UDA board, with the derivation and the two sample calculations, goes in with it.
+
+### UDA in one look {#uda-quick}
+
+::: {.sx-checklist}
+- [ ] **Data table, in Excel.** 21 rows, seven lengths with three snaps each, and $\Delta t$ and $d$ filled by formulas. Under the table, the mean, δa and δr rows filled in for every column.
+- [ ] **The derivation, on the board.** Why the slope of $d$ against $\Delta t$ is the speed of sound.
+- [ ] **Two sample calculations, with units.** From one real row: $\Delta t$ from $n$, and $d$ from $\Delta L$.
+- [ ] **One graph, in Excel.** $d$ against $\Delta t$, with a title, both axes labelled with units, and a linear trendline with its equation showing.
+- [ ] **One screenshot** with the table and the graph in it together.
+:::
+
+### In Excel
+
+The template has the headings and the first $\Delta L$, 5, and nothing else: no formulas, and no value for the rate or for $L_0$. Type the rate, 10000, in C1, and $L_0$, 1.27, in C2. The table is rows 4 to 24, with $\Delta L$ in column B, $n$ (Samples) in C, $\Delta t$ in D and $d$ in E.
+
+::: {.sx-scroll}
+| Column | Formula | In Excel (row 4) | Unit | On the board |
+|---|---|---|---|---|
+| $\Delta t$ | $(n-1)/\text{rate}$ | `=(C4-1)/$C$1` | s | yes, first |
+| $d$ | $2(L_0 + \Delta L/100)$, where the 100 turns centimetres into metres | `=2*($C$2+B4/100)` | m | yes, second |
+:::
+
+The dollar signs keep the rate and $L_0$ fixed when you fill the formulas down. Without them, row 5 divides by $L_0$ in place of the rate, its $d$ shows `#VALUE!`, and every row after that is wrong too.
+
+**The three rows under the table.** Row 25 is the mean, row 26 is δa and row 27 is δr. The mean is `=AVERAGE(B4:B24)` and its neighbours. Your TA has the δa values for your section. If you are on your own, these follow the rules in the [uncertainty guide](../01-uncertainty.qmd):
+
+- $\Delta L$: $0.1\ \text{cm}$. The smallest mark on the scale is a millimetre.
+- $n$: 1 sample. Where a selection starts and ends can slip by a sample.
+- $\Delta t$: $n-1$ divided by a constant, so it takes the δr of $n$. Then $\delta_a = \delta_r \times \text{mean}$, which comes out near $0.0001\ \text{s}$, the time between two samples.
+- $d$: $2(L_0 + \Delta L/100)$ mixes adding with multiplying, and a mix goes with the multiplying rule: the largest δr among the columns that feed it. $L_0$ is a single given number with no row of its own, so that is the δr of $\Delta L$. Then $\delta_a = \delta_r \times \text{mean}$.
+
+**The graph.** $d$ in metres on the vertical axis against $\Delta t$ in seconds on the horizontal, as a scatter plot with a linear trendline and its equation showing. Expect a slope in the 330s or 340s, in m/s, and a small intercept, usually within about 0.15 m of zero. [Going deeper](#going-deeper) says why it is not zero.
+
+### On the board
+
+**Left half, the derivation.** The sound goes from the sensor to the plug and back, so the distance it travels is
+
+$$d = 2(L_0 + \Delta L).$$
+
+It travels at a steady speed $v$, so
+
+$$d = v\,\Delta t.$$
+
+On a graph of $d$ against $\Delta t$ the points fall on a line through the origin, and its slope is $v$. Matched against $y = mx + b$: $y$ is $d$, $x$ is $\Delta t$, $m$ is $v$ and $b$ is zero.
+
+**Right half, the two sample calculations.** Every factor carries its unit. Invented numbers, from a row with $\Delta L = 45.0\ \text{cm}$ and $n = 101$:
+
+$$\Delta t = \frac{n-1}{\text{rate}} = \frac{101 - 1}{10000\ \text{samples/s}} = 0.0100\ \text{s},$$
+
+$$\begin{aligned} d &= 2\left(L_0 + \frac{\Delta L}{100}\right) \\ &= 2\left(1.27\ \text{m} + \frac{45.0\ \text{cm}}{100\ \text{cm/m}}\right) \\ &= 2(1.27\ \text{m} + 0.450\ \text{m}) = 3.44\ \text{m}. \end{aligned}$$
+
+## CON
+
+One paragraph, written on a whiteboard and photographed. The template gives no list of questions for this lab, so the usual four sentences from [How a Lab Gets Turned In](../02-lab-report-format.qmd) fit it.
+
+### CON in one look {#con-quick}
+
+::: {.sx-checklist}
+- [ ] **The relationship in words.** Distance against time, and what kind of relationship it is.
+- [ ] **The equation in physical symbols, not $x$ and $y$.** A unit on the slope and on the intercept.
+- [ ] **The speed of sound,** which is the slope, with its unit.
+- [ ] **A percent error** against the accepted speed of sound, 343 m/s.
+:::
+
+### Sentence by sentence {#con-detail}
+
+Numbers invented, the same as on the board above.
+
+1. **The relationship.** → "The relationship between the distance the sound travels and the time it takes is linear."
+2. **The equation.** → "The trendline is $d = (341.2\ \text{m/s})\,\Delta t + 0.032\ \text{m}$."
+3. **The speed.** → "The slope is the speed of sound in the tube, 341.2 m/s."
+4. **The comparison.** → "Against the accepted speed of sound in air, 343 m/s, the percent error is $100\%\,(341.2 - 343)/343 = -0.5\%$."
+
+343 m/s is the speed of sound in air at 20 °C, a fair stand-in for the lab room. [Going deeper](#going-deeper) says how it changes with temperature.
+
+### Units on the equation
+
+::: {.sx-scroll}
+| Number | Unit | Why |
+|---|---|---|
+| slope | m/s | metres on the vertical axis over seconds on the horizontal |
+| intercept | m | it is a distance |
+| speed of sound | m/s | it is the slope |
+| percent error | none, use % | a speed over a speed, so the unit cancels |
+:::
+
+## Common slips
+
+- **Dividing $n-1$ by the wrong number.** $\Delta t$ is samples divided by samples per second, which leaves seconds. Divide by $L_0$ and the unit comes out as samples per metre, a sign that something went wrong.
+- **Writing $d = 2\Delta L/(100 + L_0)$.** The 100 turns $\Delta L$ into metres, so it divides $\Delta L$ alone: $d = 2(\Delta L/100 + L_0)$. On the board, use brackets that show it.
+- **Metres in the centimetre column.** $\Delta L$ goes in as 45, not 0.45.
+- **Counting points instead of gaps.** 101 samples span 100 gaps, which is why $\Delta t$ uses $n - 1$.
+- **Timing the wrong echo.** The echo you want is the first spike after the snap. The later ones are the sound going around again, and they double or triple the time.
+- **Different features on the snap and the echo.** The start of one and the peak of the other puts a different error into every trial.
+- **Moving the sensor between snaps.** Every centimetre it moves changes the path by 2 cm, and by a different amount each time. Leave it in one place for all 21.
+- **Reading the wrong row, or reading away from the edge of the blue tube.** The top row is $\Delta L$. The bottom row already includes the white tube, so adding $L_0$ to it counts the white tube twice.
+
+## Going deeper {#going-deeper}
+
+**Why the speed does not care what $L_0$ is.** Every distance on the graph is $2L_0 + 2\Delta L$. Make $L_0$ a little bigger and every point moves up by the same amount, so the line moves up with them and keeps its slope. Only the differences between the lengths set the slope, and those come straight off the scale: 20 cm more on the scale is 40 cm more path, whatever $L_0$ is. The same goes for anything else that adds the same length to every trial, such as exactly where the sensor sits, exactly where the plug sits, or the exact spot where the sound turns around. None of them touch the speed.
+
+**What the intercept is.** If every length were measured to the right place and every time started and stopped at the right moment, the line would go through the origin: no distance, no time. A length that is wrong by the same amount in every trial shows up as the intercept instead. If each one-way length is 1 cm too long, every $d$ is 2 cm too long, and the intercept is $+0.02\ \text{m}$. Using the blue tube's length for $L_0$ adds about 0.09 m to it. A delay that is the same in every trial, such as starting each selection at the start of the snap and ending it at the peak of the echo, does the same thing from the time side and pulls the intercept down.
+
+In practice the intercept is a weak check here. The times scatter by a sample or two, and a line fitted through scattered points pivots about the middle of the data, which swings the intercept by several centimetres. One group's real data from this lab, worked with $L_0 = 1.27\ \text{m}$, gave an intercept of $0.11\ \text{m}$, give or take $0.06\ \text{m}$ from the scatter alone. So anything within about 0.15 m of zero is normal, and the intercept cannot see a centimetre or two of error in $L_0$. The slope is the measurement, and the intercept only tells you that nothing is off by a lot. If you want an extra sentence for CON, say what the intercept would be for a perfect setup, zero, and how close yours came.
+
+**The end correction, and why this lab does not need one.** In a resonance experiment, where a speaker sets up a standing wave in a tube, an open end acts as if it were a little way outside the tube. The air just beyond the mouth still moves with the air inside, so the point where the pressure finally matches the room's sits about 0.6 times the tube's radius past the opening. For this tube, 15 cm across, that is about 4.5 cm, and a resonance experiment has to add it to the length. This lab times something else. The timing starts and stops at the sensor, and the only place the sound turns around between those two moments is the plug. A hard wall reflects the sound right at its surface, so there is nothing to correct. The open end only comes in if you time from the first echo to the second: in between, the sound comes back out to the mouth, turns around a few centimetres outside it, and goes back in. That trip is a little longer, and even then the extra length is the same in every trial, so it would land in the intercept and leave the speed alone.
+
+**Why the second echo is upside down.** At the plug the air cannot move, so the pressure in the pulse piles up against it and the pulse comes back the same way up, a bump as a bump. At the open mouth the pressure has to match the room's, so a bump comes back as a dip. The first echo has turned around only at the plug, so it comes back the same way up as the snap. The second has also turned around once at the mouth, so it comes back flipped. With a clean snap you can sometimes see this on the graph.
+
+**The speed of sound and temperature.** Sound is faster in warmer air. For air treated as an ideal gas,
+
+$$v = \sqrt{\frac{\gamma R T}{M}},$$
+
+with $\gamma = 1.4$ for air, $R$ the gas constant, $T$ in kelvin and $M = 0.029\ \text{kg/mol}$ the molar mass of air. That gives about 331 m/s at 0 °C and 343 m/s at 20 °C, the value CON uses. Near room temperature it grows by about 0.6 m/s for every degree, so a room a few degrees warmer or cooler moves it by a few m/s, under 1%. Pressure does not appear in it: squeezing the air raises its pressure and its density together, and the two cancel. Humid air is a little faster, by a few tenths of a percent at most.
