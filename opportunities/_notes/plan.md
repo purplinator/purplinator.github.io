@@ -4,10 +4,16 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-11-11):** Steps 1 and 2 done. Saxon answered the `ask` rows and captured blocked pages by
-hand (`saxon_investigation.md`, facts in `findings.md`, raw captures in the git-ignored `sources/`).
-`candidates.md` now has 135 rows marked `in` and 2 small `ask`s. `columbia-plasma` is the first verified
-entry in `programs.yml`. Next: agree how to run step 3 with Saxon, then run it.
+**Status (2026-12-02):** Steps 1 and 2 done. Step 3 pilot done and reviewed: Saxon checked 6 of the 10
+in `pilot-review.md` and found no wrong deadline, link or source. His notes are applied (Stony Brook
+status unknown, a `medical-physics` tag, ETAP's search page as the apply link when a program links only
+ETAP's home page, "astrophysics" in notes) and are now rules in `step3-brief.md`. 7 verified, 3 held
+for want of a date. On 2026-12-02 Saxon replaced the `early_years` flag: `year_limits`, a
+short text set only when a page limits who may apply by year (default: anyone may). Committed. Next:
+the waves (fetch each wave just before it, about 200 KB of `reading.txt` per Sonnet agent, Opus check
+per batch, `--wanted` refetch, merge). Defaults until he says otherwise: no-date programs stay held,
+umbrella pages are one held row, and BYU's FRI and Penn State's MRSEC REU (possible new rows) wait
+for his call after the waves.
 
 ## Goal
 
@@ -47,8 +53,9 @@ Lead and advisor, at Saxon's request, 2026-11-10:
 
 ## Rules that hold everywhere
 
-- `last_verified` means every season field was re-read on the program's own pages that day. A search
-  result or an aggregator is never a source.
+- `last_verified` is the day the program's own pages were fetched (the oldest fetch among the pages its
+  evidence cites; for a page Saxon saved by hand, the day he saved it). The merge script sets it, never
+  an agent. A search result or an aggregator is never a source.
 - Unknown is null. Never guess a deadline, a flag or a link.
 - Never flood a domain (Saxon, 2026-11-10). Every script and every agent that fetches pages sends at
   most one request every 3 seconds to any one domain, never two at once to the same domain, identifies
@@ -83,18 +90,49 @@ non-NSF programs in Juan's 2023 copy above. Output: `opportunities/_notes/candid
 kind with name, host, main page URL and a proposed id, plus counts. Saxon marks what is in or out before
 step 3. Expect 60 to 90.
 
-### 3. Verify (agents in parallel, then a second agent, then the checker)
+### 3. Verify (fetch once, read offline, check, merge)
 
-- Batches of about 10 candidates per agent, grouped by domain: every program on one domain goes to the
-  same agent, so no two agents hit a domain at once. Each agent's brief repeats the rate rule above.
-- Each agent gets its batch, the schema header of
-  `programs.yml`, and these rules: read only the program's own pages (and official portals: ETAP, the
-  NASA Gateway, DOE WDTS); fill what the pages state; null what they do not; set `last_verified` to the
-  day read and `source_url` wherever a deadline came from; `note` in its own words or null.
-- Sites that refuse automated reading go on a "needs a human" list in `candidates.md`, never guessed.
-- A different agent re-checks a sample of about 15 percent against the pages. Nobody signs off their
-  own batch.
-- The lead merges the batches into `programs.yml` and runs the checker until it shows 0 errors.
+Agreed with Saxon on 2026-11-11, reviewed by the advisor the same day.
+
+1. **Fetch, no AI.** `scripts/fetch_program_pages.py` downloads each `in` program's main page and up to
+   four linked pages (links in the page's main content first, then under its own folder; on shared hosts
+   such as sites.google.com only inside the site's folder). It keeps link targets in the text, converts
+   PDFs with `pdftotext`, and writes `sources/pages/<id>/reading.txt`, all of a program's pages in one
+   file with repeated menu lines dropped. Politeness is in the code: one request per 3 seconds per
+   registrable domain, robots.txt with our own user agent and any longer Crawl-delay, a 403, 429, 202
+   or bot-check page stops the domain for the run, portals and forms (ETAP, STEM Gateway, Google Forms)
+   are never fetched, and the domains in `HUMAN_ONLY` (they refused us in step 2) are never asked again.
+   Pilot programs are fetched first, the rest just before their wave, so no site is fetched twice and
+   dates stay fresh.
+2. **Saxon's capture list.** Pages the script cannot get go to `capture-list.md`. He saves each as HTML
+   (File, Save Page As, "Web Page, HTML Only"), including the page that states the deadline, and
+   `--ingest <id> <file> --source <address> --date <day>` adds it to the program's folder.
+3. **Read, Sonnet, no web tools.** Agents follow `step3-brief.md`. Batches are sized by the bytes of
+   `reading.txt` (about 200 KB each), and all of a domain's programs go to one agent. Each writes
+   `sources/batches/<name>.yml`: the schema fields plus `evidence` (a word-for-word quote and page number
+   for the deadline, which must name its year, for every true or false flag, for any status but unknown,
+   for `season_note`, and for `usual_deadline` when there is no deadline), `review` and `wanted`.
+4. **Mechanical check.** `scripts/merge_programs.py <batch>` refuses an entry whose quote is not on the
+   page it names, whose links are not on the saved pages, whose id is not an `in` row, or whose note
+   carries contact details. It sets `last_verified` and `source_url` itself, writes entries as text in
+   schema order (the header and comments survive), will not replace a verified entry without
+   `--replace-verified` and a printed diff, and writes nothing unless `check_programs.py --no-net` passes.
+5. **Judgment check, Opus, a different agent, `step3-check-brief.md`.** For every batch: does each quote support its value (every
+   deadline and every flag), plus a full re-read of about 15 percent of entries against `reading.txt`.
+   Nobody signs off their own batch.
+6. **Merge.** The lead runs `merge_programs.py --write`, then one live link pass
+   (`check_programs.py` without `--no-net`) after the last wave.
+
+**Pilot first** (10 programs, two agents): known answers `columbia-plasma` and `aapm-sfp`, a Google Sites
+site (`catholic-physics`), a page named for last year (`ohiostate-physics`), an umbrella page
+(`llnl-internships`), an ended award (`stonybrook-physics`), an ETAP site (`byu-physics`), a shared host
+(`pennstate-physics`), `doe-suli` and `nasa-internships`. Saxon checks against the live pages: the deadline
+year, every flag, that each apply link lands where the application starts, any field filled that the page
+does not state, and the note. The brief and the link picker are tuned from that before the waves.
+
+**Open question for Saxon:** `usual_deadline` and `applies_via` are required on verified rows, so a
+program whose pages show no date at all cannot be verified. Keep such programs off the CSV until a date
+appears, or allow a null usual deadline on verified rows?
 
 ### 3b. The watcher (right after step 3, added 2026-11-10)
 
@@ -106,7 +144,12 @@ Most valuable November to February, so it is built before the workbook, not afte
   eligibility, citizen, the season year), and compare with last week's copy. Report pages whose lines
   changed, and flag "now mentions <season>" for entries with no deadline yet.
 - Last week's copies live on a separate `watch-state` branch, never on `main` (every push to `main`
-  redeploys the site).
+  redeploys the site). The repo is public, so that branch and the issue hold hashes and our own summary
+  lines, never other sites' text, and never names, emails or phone numbers.
+- Corrected 2026-11-11 (advisor): the pages saved in step 3 cannot be the watcher's first copy. They stay
+  on this machine, and GitHub's runners see some sites differently (more of them refuse). The baseline is
+  the watcher's own first run. What step 3 does give it is the fetch and text code and a tested list of
+  addresses.
 - `.github/workflows/watch-programs.yml`: weekly schedule plus a manual button. Runs the script, opens or
   updates one GitHub issue listing the changes, never touches `main`. GitHub pauses scheduled workflows
   after 60 days without repository activity, so a quiet summer can stop it.
@@ -189,5 +232,11 @@ Action. Graduate school pages in `opportunities/grad-school/`.
 | `opportunities/reu/programs.yml` | the list and its schema |
 | `opportunities/reu/_reu.ejs`, `index.qmd` | the list page (three listings, browser regrouping) |
 | `scripts/check_programs.py` | the checker |
+| `scripts/fetch_program_pages.py` | step 3 fetch, `--ingest` for Saxon's saved pages |
+| `scripts/merge_programs.py` | step 3 quote check and merge into `programs.yml` |
+| `opportunities/_notes/step3-brief.md` | the reading agents' brief |
+| `opportunities/_notes/step3-check-brief.md` | the checking agent's brief |
+| `opportunities/_notes/capture-list.md` | pages for Saxon to save by hand (made by the fetch script) |
+| `opportunities/_notes/sources/` | git-ignored: saved pages, Saxon's raw captures, NSF exports, batches |
 | `opportunities/_metadata.yml` | the draft switch |
 | `scripts/build_programs_csv.py`, `data/summer-programs.csv` | step 5, not written yet |

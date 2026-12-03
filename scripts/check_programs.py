@@ -10,6 +10,8 @@ line each:
     * a kind, status, applies_via or area tag outside the vocabulary
     * a flag that is not true, false or null
     * a date that is not YYYY-MM-DD, or a usual_deadline in the wrong form
+    * an email address or phone number in note or season_note (the repo is
+      public, and people's contact details never go in it)
     * on verified entries: a missing required field, or a deadline with no
       source_url
     * a link that fails to load (skip with --no-net)
@@ -50,14 +52,14 @@ DATA = Path(__file__).resolve().parent.parent / "opportunities/reu/programs.yml"
 KEYS = [
     "id", "title", "host", "location", "deadline", "usual_deadline",
     "season_note", "status", "kind", "area", "applies_via", "noncitizens",
-    "early_years", "community_college", "apply_url", "eligibility_url",
+    "year_limits", "community_college", "apply_url", "eligibility_url",
     "projects_url", "url", "summer", "last_verified", "note", "source_url",
 ]
 REQUIRED_ALWAYS = ["id", "title", "url", "summer"]
 REQUIRED_VERIFIED = [
     "host", "location", "usual_deadline", "status", "kind", "area", "applies_via",
 ]
-FLAGS = ["noncitizens", "early_years", "community_college"]
+FLAGS = ["noncitizens", "community_college"]
 URL_KEYS = ["url", "apply_url", "eligibility_url", "projects_url", "source_url"]
 
 KINDS = {"nsf-reu", "national-lab", "nasa", "other"}
@@ -67,11 +69,12 @@ AREAS = {
     "astronomy", "astrophysics", "planetary", "solar", "space",
     "particle", "nuclear", "condensed-matter", "optics", "amo",
     "plasma", "gravitational", "biophysics", "computational",
-    "physics-general", "education",
+    "physics-general", "education", "medical-physics",
 }
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MONTHS = ("January February March April May June July August "
           "September October November December").split()
+CONTACT_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
 USUAL_RE = re.compile(r"^(rolling|(early|mid|late) (" + "|".join(MONTHS) + "))$")
 
 
@@ -175,6 +178,10 @@ def main() -> int:
                 err(f"'{k}' must be true, false or null, not '{e[k]}'")
         if e.get("usual_deadline") is not None and not USUAL_RE.match(str(e["usual_deadline"])):
             err(f"usual_deadline '{e['usual_deadline']}' should look like 'early February' or 'rolling'")
+
+        for k in ("note", "season_note"):
+            if e.get(k) and CONTACT_RE.search(str(e[k])):
+                err(f"{k} contains an email address or phone number")
 
         try:
             deadline = as_date(e.get("deadline"))

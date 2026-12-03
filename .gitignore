@@ -33,3 +33,6 @@
 # Kept on this machine only. Facts taken from them, in our own words, go in
 # the committed notes (opportunities/_notes/findings.md, candidates.md).
 /opportunities/_notes/sources/
+
+# Python bytecode (merge_programs.py imports the other scripts)
+__pycache__/

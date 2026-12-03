@@ -83,7 +83,7 @@ Count: 48
 | in | washingtonstate-physics | The Physics of Waves from the Nanoscale to the Cosmic Scale | Washington State University | Pullman, WA | https://physics.wsu.edu/overview-research/reu/ | NSF 2349426, Juan 2023 |
 | in | washu-physics | Artificial Intelligence in Modern Physics Research | Washington University in St. Louis | St. Louis, MO | https://physics.washu.edu/reu | NSF 2547979, search |
 | in | gatech-physics | Broadening Participation and Resiliency in Physics | Georgia Institute of Technology | Atlanta, GA | https://physicsreu.gatech.edu/ | NSF 2244423 (DMR), Juan 2023 |
-| in | howard-physics | REU Site in Physics at Howard University | Howard University | Washington, DC | none found (Juan's page 404) | NSF 2349300 (DMR), Juan 2023. See Needs a human |
+| in | howard-physics | REU Site in Physics at Howard University | Howard University | Washington, DC | https://physics.howard.edu/summer-internship-opportunities/reu (from NSF's search export) | NSF 2349300 (DMR), Juan 2023 |
 | in | arkansas-physics | Summer Research in Physics | University of Arkansas | Fayetteville, AR | https://physics.uark.edu/undergraduate/reu-program/ | NSF 2547774 (DMR), Juan 2023 |
 
 ## NSF REU (astronomy)
@@ -151,7 +151,7 @@ Count: 46. Physics or astronomy next door: solar and space physics, planetary sc
 | in | uah-heliophysics | Heliophysics REU | University of Alabama in Huntsville | Huntsville, AL | https://www.uah.edu/cspar/reu | NSF 2548506 (GEO), search. Solar and space |
 | in | njit-spaceweather | REU in Solar, Terrestrial, and Space Weather Sciences | New Jersey Institute of Technology | Newark, NJ | https://spaceweather.njit.edu/reu | NSF 2050792 (GEO), search. Solar and space |
 | in | berkeley-assure | Advancing Space Science through Undergraduate Research Experiences (ASSURE) | University of California, Berkeley, Space Sciences Laboratory | Berkeley, CA | https://www.ssl.berkeley.edu/assure/ | NSF 2548067 (GEO), Juan 2023. Space sciences. Some page text is from 2016 |
-| in | umich-picasso | Program in Climate and Space Science Observation (PICASSO) | University of Michigan | Ann Arbor, MI | not checked (umich.edu gave 403) | NSF 2348598 (GEO). Space and climate |
+| in | umich-picasso | Program in Climate and Space Science Observation (PICASSO) | University of Michigan | Ann Arbor, MI | not found yet (umich.edu gave 403, not in NSF's search export) | NSF 2348598 (GEO). Space and climate. Saxon's Michigan contacts |
 | in | mit-haystack | Haystack Observatory REU | MIT Haystack Observatory | Westford, MA | https://www.haystack.mit.edu/haystack-public-outreach/research-experiences-for-undergraduates-reu/ | NSF 2243909 (GEO), Juan 2023. Radio astronomy and geoscience |
 | in | amnh-astro | Earth and Planetary Science and Astrophysics REU | American Museum of Natural History | New York, NY | https://www.amnh.org/our-research/richard-gilder-graduate-school/academics-and-research/fellowship-and-grant-opportunities/undergraduate-fellowships (not loaded, 403) | NSF 2348998 (GEO), Juan 2023. Planetary and astrophysics |
 | in | carnegie-epiic | Earth and Planetary Science Interdisciplinary Internships at Carnegie (EPIIC) | Carnegie Science, Earth and Planets Laboratory | Washington, DC | https://epl.carnegiescience.edu/epiic-reu (not loaded, timed out) | NSF 2244322 (GEO), search. Planetary |

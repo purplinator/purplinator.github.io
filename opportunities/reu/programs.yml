@@ -38,15 +38,20 @@
 #                                                                space, particle, nuclear, condensed-matter,
 #                                                                optics, amo, plasma, gravitational,
 #                                                                biophysics, computational, physics-general,
-#                                                                education
+#                                                                education, medical-physics
 #   applies_via        Apply through                      yes  etap | nasa-gateway | doe-wdts | own. Add a
 #                                                              value only for a portal two or more programs
 #                                                              share.
 #   noncitizens        Open without U.S. citizenship      -    true | false | null (null = the page does not
 #                      or green card                           say). Permanent residents count as eligible
 #                                                              under NSF rules, hence the header wording.
-#   early_years        Open to first- and second-year     -    true | false | null. false only if the page
-#                      students                                excludes them.
+#   year_limits        Year limits                        -    a limit on year in school that a page states,
+#                                                              in our words ("Current first- to third-year
+#                                                              students only"). null = none stated, printed
+#                                                              "None stated": the default is that any
+#                                                              undergraduate may apply (Saxon, 2026-12-02).
+#                                                              Not for the universal "must be an
+#                                                              undergraduate during the program".
 #   community_college  Open to community college          -    true | false | null
 #                      students
 #   apply_url          Apply link                         -    the page or portal where the application starts
@@ -96,7 +101,7 @@
   area: [astronomy, astrophysics]
   applies_via: null
   noncitizens: null
-  early_years: null
+  year_limits: null
   community_college: null
   apply_url: null
   eligibility_url: null
@@ -107,51 +112,7 @@
   note: null
   source_url: null
 
-- id: stonybrook-physics
-  title: "Physics and Astronomy REU at Stony Brook"
-  host: "Stony Brook University"
-  location: "Stony Brook, NY"
-  deadline: 2027-02-01
-  usual_deadline: "early February"
-  season_note: "Review starts January 15. Letters due by the same deadline."
-  status: unknown
-  kind: nsf-reu
-  area: [physics-general, astronomy]
-  applies_via: null
-  noncitizens: false
-  early_years: null
-  community_college: null
-  apply_url: null
-  eligibility_url: null
-  projects_url: null
-  url: https://www.stonybrook.edu/commcms/physics-reu/
-  summer: 2027
-  last_verified: null
-  note: null
-  source_url: https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php
 
-- id: byu-physics
-  title: "Summer Research Programs at BYU"
-  host: "Brigham Young University"
-  location: "Provo, UT"
-  deadline: 2027-02-06
-  usual_deadline: "early February"
-  season_note: "Applications open November 9, 2026."
-  status: unknown
-  kind: nsf-reu
-  area: [physics-general, astronomy]
-  applies_via: null
-  noncitizens: null
-  early_years: null
-  community_college: null
-  apply_url: null
-  eligibility_url: null
-  projects_url: null
-  url: https://reu.byu.edu/home
-  summer: 2027
-  last_verified: null
-  note: null
-  source_url: null
 
 - id: kentucky-physics
   title: "Physics and Astronomy REU at the University of Kentucky"
@@ -165,7 +126,7 @@
   area: [nuclear, condensed-matter, astronomy]
   applies_via: null
   noncitizens: null
-  early_years: null
+  year_limits: null
   community_college: null
   apply_url: null
   eligibility_url: null
@@ -176,28 +137,6 @@
   note: null
   source_url: null
 
-- id: doe-suli
-  title: "Science Undergraduate Laboratory Internships (SULI)"
-  host: "U.S. Department of Energy national laboratories"
-  location: "Several sites"
-  deadline: null
-  usual_deadline: null
-  season_note: null
-  status: unknown
-  kind: national-lab
-  area: [physics-general, particle, nuclear, plasma, condensed-matter]
-  applies_via: doe-wdts
-  noncitizens: null
-  early_years: null
-  community_college: null
-  apply_url: null
-  eligibility_url: null
-  projects_url: null
-  url: https://science.osti.gov/wdts/suli
-  summer: 2027
-  last_verified: null
-  note: "Paid internships placed at DOE labs across the country."
-  source_url: null
 
 # ----------------------------------------------------------------------------
 # VERIFIED ENTRIES. Each one was read on the program's own pages on its
@@ -217,7 +156,7 @@
   area: [plasma, astrophysics]
   applies_via: own
   noncitizens: false
-  early_years: null
+  year_limits: null
   community_college: null
   apply_url: https://docs.google.com/forms/d/e/1FAIpQLSc1ebFxSzYTGWDoAETpzd9Ql-mAhu1GlwgAqaB_T2ZV3b7ZEA/viewform
   eligibility_url: https://fusion.columbia.edu/reu-site
@@ -225,5 +164,215 @@
   url: https://fusion.columbia.edu/reu-site
   summer: 2027
   last_verified: 2026-11-11
-  note: "Ten weeks of plasma and fusion research across applied physics and astronomy, with conference travel support."
+  note: "Ten weeks of plasma and fusion research in applied physics and astrophysics, with conference travel support."
   source_url: https://fusion.columbia.edu/reu-site
+
+- id: nasa-internships
+  title: "NASA Internship Programs"
+  host: "NASA Office of STEM Engagement"
+  location: "Several sites"
+  deadline: 2027-03-01
+  usual_deadline: "early March"
+  season_note: "Summer 2027 session runs June 7 to Aug. 13."
+  status: confirmed
+  kind: nasa
+  area: [space]
+  applies_via: nasa-gateway
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://stemgateway.nasa.gov/public/s/explore-opportunities
+  eligibility_url: https://www.nasa.gov/learning-resources/internship-programs/intern-frequently-asked-questions/
+  projects_url: null
+  url: https://www.nasa.gov/learning-resources/internship-programs/
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Project internships at NASA centers across the country, open to STEM and non-STEM majors."
+  source_url: https://www.nasa.gov/learning-resources/internship-programs/
+
+- id: aapm-sfp
+  title: "Summer Undergraduate Fellowship Program (SUFP)"
+  host: "American Association of Physicists in Medicine"
+  location: "Several sites"
+  deadline: 2027-02-09
+  usual_deadline: "early February"
+  season_note: "Decision notifications by March 3, 2027."
+  status: confirmed
+  kind: other
+  area: [medical-physics]
+  applies_via: own
+  noncitizens: true
+  year_limits: "Must have finished two years of college by the start, with at least a semester left after."
+  community_college: null
+  apply_url: https://aapm.secure-platform.com/site/solicitations/102109/home
+  eligibility_url: https://aapm.secure-platform.com/gaf/page/SFP
+  projects_url: null
+  url: https://aapm.secure-platform.com/gaf/page/SFP
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Ten weeks of medical physics research and clinical shadowing with a mentor at a U.S. or Canadian site."
+  source_url: https://aapm.secure-platform.com/gaf/page/SFP
+
+- id: catholic-physics
+  title: "Physics Research in the Nation's Capital"
+  host: "The Catholic University of America"
+  location: "Washington, DC"
+  deadline: 2027-01-31
+  usual_deadline: "late January"
+  season_note: "Program scheduled June 1 to August 6, 2027; first round offers can be accepted until March 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [nuclear, condensed-matter, biophysics, computational]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Current first- to third-year students only."
+  community_college: null
+  apply_url: https://etap.nsf.gov/search
+  eligibility_url: https://sites.google.com/cua.edu/cua-physreu/summer-2027
+  projects_url: https://sites.google.com/cua.edu/cua-physreu/research-areas
+  url: https://sites.google.com/cua.edu/cua-physreu
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Ten-week physics REU run with the Vitreous State Laboratory, covering nuclear, materials, nanotechnology and biophysics."
+  source_url: https://sites.google.com/cua.edu/cua-physreu/summer-2027
+
+- id: stonybrook-physics
+  title: "Physics and Astronomy Research Experience for Undergraduates"
+  host: "Stony Brook University"
+  location: "Stony Brook, NY"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: "Application review begins January 15, 2027."
+  status: unknown
+  kind: nsf-reu
+  area: [astrophysics, particle, nuclear, condensed-matter, amo]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://docs.google.com/forms/d/e/1FAIpQLScROmV_9XC6St3Bm7Oqjkod2dCQt3BYSa9Hs1b4GLAqVIwfSA/viewform?usp=sharing&ouid=111072423939707239810
+  eligibility_url: https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php
+  projects_url: https://www.stonybrook.edu/commcms/physics-reu/_includes/research.php
+  url: https://www.stonybrook.edu/commcms/physics-reu/
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Broad physics and astronomy REU with tracks in accelerator, nuclear, particle, cosmology, AMO and condensed matter."
+  source_url: https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php
+
+# Not verified: its pages give no usual_deadline (as of 2026-11-11).
+- id: llnl-internships
+  title: "Student Internship and Veteran Programs"
+  host: "Lawrence Livermore National Laboratory"
+  location: "Livermore, CA"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: national-lab
+  area: [physics-general]
+  applies_via: own
+  noncitizens: true
+  year_limits: null
+  community_college: true
+  apply_url: https://www.llnl.gov/join-our-team/careers/find-your-job
+  eligibility_url: https://www.llnl.gov/join-our-team/careers/student-internship-veteran-programs
+  projects_url: https://st.llnl.gov/opportunities/student-internships/internally-sponsored-internships
+  url: https://www.llnl.gov/join-our-team/careers/student-internship-veteran-programs
+  summer: 2027
+  last_verified: null
+  note: "Lab-wide student internships in science and engineering, each posted and reviewed by its own organization."
+  source_url: null
+
+- id: doe-suli
+  title: "Science Undergraduate Laboratory Internships (SULI)"
+  host: "U.S. Department of Energy national laboratories"
+  location: "Several sites"
+  deadline: 2027-01-06
+  usual_deadline: "early January"
+  season_note: null
+  status: confirmed
+  kind: national-lab
+  area: [physics-general]
+  applies_via: doe-wdts
+  noncitizens: false
+  year_limits: "First-year students must have finished one semester."
+  community_college: true
+  apply_url: https://science.osti.gov/wdts/suli/How-to-Apply
+  eligibility_url: https://science.osti.gov/wdts/suli/Eligibility
+  projects_url: null
+  url: https://science.osti.gov/wdts/suli
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Paid internships at DOE national laboratories, with a mentor in a research area at one of the participating labs."
+  source_url: https://science.osti.gov/wdts/suli
+
+# Not verified: its pages give no usual_deadline (as of 2026-11-11).
+- id: ohiostate-physics
+  title: "Physics & Astronomy Research Experience for Undergraduates"
+  host: "The Ohio State University"
+  location: "Columbus, OH"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [astrophysics, amo, biophysics, condensed-matter, nuclear, particle, education]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/7570/opportunity/11782
+  eligibility_url: https://physics.osu.edu/summer2026REU
+  projects_url: null
+  url: https://physics.osu.edu/summer2026REU
+  summer: 2027
+  last_verified: null
+  note: "Hands-on research with Ohio State physics groups across astrophysics, AMO, biophysics, condensed matter, nuclear and particle physics."
+  source_url: null
+
+# Not verified: its pages give no usual_deadline (as of 2026-11-11).
+- id: pennstate-physics
+  title: "Sustainable Physics: From Subatomic to the Cosmos"
+  host: "Pennsylvania State University"
+  location: "University Park, PA"
+  deadline: null
+  usual_deadline: null
+  season_note: "Applications are reviewed starting February 15."
+  status: awaiting-funding
+  kind: nsf-reu
+  area: [physics-general]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/7264/opportunity/11376
+  eligibility_url: https://sites.psu.edu/physicsreu/apply/
+  projects_url: https://sites.psu.edu/physicsreu/research/
+  url: https://sites.psu.edu/physicsreu/
+  summer: 2027
+  last_verified: null
+  note: "NSF REU spanning experimental, computational and theoretical physics, with Penn State scholarship students in the same cohort."
+  source_url: null
+
+- id: byu-physics
+  title: "Summer Research Programs at BYU"
+  host: "Brigham Young University"
+  location: "Provo, UT"
+  deadline: 2027-02-06
+  usual_deadline: "early February"
+  season_note: "Recommendation letters are due the same day as the application."
+  status: awaiting-funding
+  kind: nsf-reu
+  area: [optics, condensed-matter, astronomy, education, physics-general]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/8542/opportunity/12053
+  eligibility_url: https://reu.byu.edu/home
+  projects_url: https://reu.byu.edu/projects
+  url: https://reu.byu.edu/home
+  summer: 2027
+  last_verified: 2026-11-11
+  note: "Physics and astronomy research at BYU alongside RET and the BYU-funded Fletcher Research Internship, with one shared application."
+  source_url: https://reu.byu.edu/home
