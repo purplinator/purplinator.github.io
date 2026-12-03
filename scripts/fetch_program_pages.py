@@ -402,7 +402,9 @@ def work_domain(dom: Domain, programs: list[tuple[str, str]], log) -> dict[str, 
 
 def build_reading(folder: Path, manifest: dict):
     """reading.txt: every saved page of one program, main page first, with any
-    line already printed for an earlier page dropped (menus, footers)."""
+    line already printed for an earlier page dropped (menus, footers). A line
+    repeated within one page is kept: pages often repeat a deadline or a
+    citizenship rule in a second section, and dropping it hid both in step 3."""
     out = [f"PROGRAM: {manifest['id']}", f"MAIN PAGE: {manifest['main']}", ""]
     if manifest["problems"]:
         out += ["PROBLEMS:"] + [f"- {x}" for x in manifest["problems"]] + [""]
@@ -413,16 +415,18 @@ def build_reading(folder: Path, manifest: dict):
         lines = (folder / rec["file"]).read_text().splitlines()[3:]  # drop SOURCE/FETCHED header
         out.append(f"===== PAGE {rec['n']} ({rec['role']}): {rec['final_url']}  fetched {rec['fetched_at'][:10]}")
         used = 0
+        this_page: set[str] = set()
         for line in lines:
             key = line.strip()
             if key and key in printed:
                 continue
-            printed.add(key)
+            this_page.add(key)
             if used + len(line) > MAX_PAGE_CHARS_IN_READING:
                 out.append(f"[page cut here for length; the whole page is in {rec['file']}]")
                 break
             used += len(line) + 1
             out.append(line)
+        printed |= this_page
         out.append("")
     if manifest["links_not_fetched"]:
         out += ["===== LINKS SEEN BUT NOT FETCHED (portals, forms, other sites)"]

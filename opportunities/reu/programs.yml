@@ -1868,7 +1868,7 @@
   area: [physics-general]
   applies_via: etap
   noncitizens: false
-  year_limits: null
+  year_limits: "Not open to students graduating before the summer."
   community_college: true
   apply_url: https://etap.nsf.gov/award/7264/opportunity/11376
   eligibility_url: https://sites.psu.edu/physicsreu/apply/
@@ -2500,3 +2500,348 @@
   last_verified: 2026-12-02
   note: "Ten weeks of lab research across physics fields, aimed at students from community colleges and small colleges."
   source_url: null
+
+- id: nrao-ussr
+  title: "Undergraduate Summer Student Research program"
+  host: "National Radio Astronomy Observatory"
+  location: "Several sites"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: "First offers go out about March 1, 2027."
+  status: confirmed
+  kind: other
+  area: [astronomy]
+  applies_via: own
+  noncitizens: true
+  year_limits: null
+  community_college: null
+  apply_url: https://science.nrao.edu/php/nrao/application.php
+  eligibility_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  projects_url: null
+  url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Research with NRAO staff at Socorro, Green Bank or Charlottesville, open to graduating seniors and some international students."
+  source_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+
+- id: nrao-ping
+  title: "Physicists Inspiring the Next Generation (PING)"
+  host: "National Radio Astronomy Observatory and Green Bank Observatory"
+  location: "Green Bank, WV"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: null
+  status: confirmed
+  kind: other
+  area: [astronomy, education]
+  applies_via: own
+  noncitizens: null
+  year_limits: "Not open to students graduating before the summer."
+  community_college: null
+  apply_url: https://science.nrao.edu/php/nrao/application.php
+  eligibility_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  projects_url: null
+  url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Summer research at Green Bank Observatory plus mentoring younger students at a one-week camp."
+  source_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+
+- id: nrao-wvsg
+  title: "West Virginia Space Grant Summer program"
+  host: "Green Bank Observatory"
+  location: "Green Bank, WV"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: null
+  status: confirmed
+  kind: other
+  area: [astronomy, education]
+  applies_via: own
+  noncitizens: null
+  year_limits: "Not open to students graduating before the summer."
+  community_college: null
+  apply_url: https://science.nrao.edu/php/nrao/application.php
+  eligibility_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  projects_url: null
+  url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Engineering and education internships at Green Bank Observatory, for students at West Virginia colleges or from the state."
+  source_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+
+- id: caltech-surfjpl
+  title: "SURF@JPL"
+  host: "California Institute of Technology and JPL"
+  location: "Pasadena, CA"
+  deadline: null
+  usual_deadline: "late February"
+  season_note: null
+  status: confirmed
+  kind: nasa
+  area: [physics-general, space]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have completed one year of college (two semesters or three quarters). Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://sfponline.caltech.edu/index.cfm?event=account.showAccountLoginScreen&p=loginScreen
+  eligibility_url: https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/eligiblity
+  projects_url: http://announcements.surf.caltech.edu/index.cfm?event=ShowAOPublicList&inFrame=&type=SURF&formType=AO_JPL
+  url: https://sfp.caltech.edu/undergraduate-research/programs/surfjpl
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten-week proposal-based research fellowship at NASA's Jet Propulsion Laboratory, built around a mentor the student finds first."
+  source_url: null
+
+- id: sps-llnl-physics-ed
+  title: "Lawrence Livermore National Laboratory: Building AI Co-Investigator for Physics Education Intern"
+  host: "Society of Physics Students and Lawrence Livermore National Laboratory"
+  location: "Washington, DC"
+  deadline: 2027-01-15
+  usual_deadline: "mid January"
+  season_note: "SPS applications open Nov. 2, 2026."
+  status: confirmed
+  kind: other
+  area: [education, computational]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://membership.spsnational.org/Login.aspx
+  eligibility_url: https://students.aip.org/internships/program-details
+  projects_url: https://students.aip.org/internships/program-details
+  url: https://students.aip.org/careers/internships/lawrence-livermore-national-laboratory-ai-laboratory-guide-for-physics-with-smartphones-intern
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "SPS internship position building AI-assisted tools and classroom modules for teaching physics with smartphones."
+  source_url: https://students.aip.org/internships/program-details
+
+- id: sps-stsci
+  title: "Space Telescope Science Institute Intern"
+  host: "Society of Physics Students and Space Telescope Science Institute (STScI)"
+  location: "Washington, DC"
+  deadline: 2027-01-15
+  usual_deadline: "mid January"
+  season_note: "SPS applications open Nov. 2, 2026."
+  status: confirmed
+  kind: other
+  area: [astronomy, astrophysics]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://membership.spsnational.org/Login.aspx
+  eligibility_url: https://students.aip.org/internships/program-details
+  projects_url: https://students.aip.org/internships/program-details
+  url: https://students.aip.org/careers/internships/space-telescope-science-institute-intern
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "SPS internship position on how galaxies form and evolve, using spectroscopy of ionized gas in star-forming galaxies."
+  source_url: https://students.aip.org/internships/program-details
+
+- id: nasa-pathways
+  title: "NASA Pathways Internship Program"
+  host: "NASA"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: null
+  season_note: "Summer 2027 dates and positions are to be posted in spring 2027."
+  status: unknown
+  kind: nasa
+  area: [space]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must be able to work at least 480 hours before finishing the degree."
+  community_college: null
+  apply_url: https://www.usajobs.gov/
+  eligibility_url: https://www.nasa.gov/careers/pathways/
+  projects_url: null
+  url: https://www.nasa.gov/careers/pathways/
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Multi-semester federal internships at NASA centers, hired through USAJOBS, with a path to full-time work."
+  source_url: null
+
+- id: pennstate-mrsec
+  title: "MRSEC REU (with the Physics REU)"
+  host: "Pennsylvania State University"
+  location: "University Park, PA"
+  deadline: null
+  usual_deadline: null
+  season_note: "Applications are reviewed starting Feb 15."
+  status: awaiting-funding
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Not open to students graduating before the summer."
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/7264/opportunity/11376
+  eligibility_url: https://sites.psu.edu/physicsreu/apply/
+  projects_url: https://sites.psu.edu/physicsreu/research/
+  url: https://sites.psu.edu/physicsreu/
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Materials and physics research with Penn State faculty, on a shared application with the department's Physics REU."
+  source_url: null
+
+- id: aapm-startup
+  title: "Startup Fellowships (SUFP and DREAM)"
+  host: "American Association of Physicists in Medicine"
+  location: "Several sites"
+  deadline: 2027-02-09
+  usual_deadline: "early February"
+  season_note: "Decisions by March 3, 2027."
+  status: confirmed
+  kind: other
+  area: [medical-physics]
+  applies_via: own
+  noncitizens: true
+  year_limits: "Must have finished two years of college by the start. Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://aapm.secure-platform.com/site/solicitations/102109/home
+  eligibility_url: https://aapm.secure-platform.com/gaf/page/SFP
+  projects_url: null
+  url: https://aapm.secure-platform.com/gaf/page/SFP
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten-week medical physics fellowship with a mentor at a medical physics startup, applied for through SUFP or DREAM."
+  source_url: https://aapm.secure-platform.com/gaf/page/SFP
+
+- id: byu-fri
+  title: "Fletcher Research Internship (FRI)"
+  host: "Brigham Young University"
+  location: "Provo, UT"
+  deadline: 2027-02-06
+  usual_deadline: "early February"
+  season_note: "Runs May 31 to August 6, 2027."
+  status: awaiting-funding
+  kind: other
+  area: [optics, condensed-matter, astronomy, education, physics-general]
+  applies_via: etap
+  noncitizens: true
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/8542/opportunity/12053
+  eligibility_url: https://reu.byu.edu/home
+  projects_url: https://reu.byu.edu/projects
+  url: https://reu.byu.edu/home
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "BYU-funded physics and astronomy internship, open to international students at U.S. schools, with a BYU grad school focus."
+  source_url: https://reu.byu.edu/home
+
+- id: lanl-sarra
+  title: "Service Academies and ROTC Research Associates (SARRA)"
+  host: "Los Alamos National Laboratory"
+  location: "Los Alamos, NM"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: confirmed
+  kind: national-lab
+  area: [nuclear, space, computational]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://docs.google.com/forms/d/e/1FAIpQLSfEveF5dDoIC1lHng1rowLyig4NXjCFAux1Xi-Qfs7E9JeM5w/viewform?usp=header
+  eligibility_url: https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates
+  projects_url: https://cdn.lanl.gov/files/sarra-project-book-fy27_4ca13.pdf
+  url: https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Short summer internships at Los Alamos on national security projects, for military academy and ROTC students."
+  source_url: null
+
+- id: gsu-undergrad-research
+  title: "Summer Research Internships (Summer Student Program)"
+  host: "Georgia State University, Department of Physics and Astronomy"
+  location: "Atlanta, GA"
+  deadline: null
+  usual_deadline: "early March"
+  season_note: null
+  status: unknown
+  kind: other
+  area: [astronomy, astrophysics, solar, condensed-matter, nuclear, amo, biophysics, education]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://gsu.qualtrics.com/jfe/form/SV_85MLWJC1eqOl8r3
+  eligibility_url: null
+  projects_url: null
+  url: https://physics-astro.gsu.edu/undergraduate-research/
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Paid summer research positions with physics and astronomy faculty teams, with a possible conference presentation."
+  source_url: null
+
+- id: cornell-cbb
+  title: "Center for Bright Beams Research Experience for Undergraduates"
+  host: "Center for Bright Beams (Cornell University and partner universities)"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: other
+  area: [particle, condensed-matter]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://www.classe.cornell.edu/StudentOpportunities/ReuProgram.html
+  eligibility_url: null
+  projects_url: https://cbb.cornell.edu/students-and-teachers/undergraduate-students
+  url: https://cbb.cornell.edu/students-and-teachers/undergraduate-students/research-experience-undergraduates-reu
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Paid research in accelerator and beam physics with a multi-university center, at Cornell, BYU, UChicago or NIU."
+  source_url: null
+
+- id: wisc-mrsec
+  title: "Research Experience for Undergraduates in Materials"
+  host: "University of Wisconsin-Madison, Wisconsin MRSEC"
+  location: "Madison, WI"
+  deadline: 2027-02-10
+  usual_deadline: "early February"
+  season_note: "Runs June 1 to August 7."
+  status: confirmed
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have completed sophomore or junior year of college."
+  community_college: null
+  apply_url: https://go.wisc.edu/srop-application
+  eligibility_url: https://reumaterials.mrsec.wisc.edu/
+  projects_url: https://reumaterials.mrsec.wisc.edu/
+  url: https://reumaterials.mrsec.wisc.edu/
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten weeks of research in materials science, physics, chemistry or engineering with a National Science Foundation materials center."
+  source_url: https://reumaterials.mrsec.wisc.edu/
+
+- id: illinois-remat
+  title: "REMAT REU (Regenerative Energy-Efficient Manufacturing of Thermoset Polymeric Materials)"
+  host: "University of Illinois Urbana-Champaign"
+  location: "Urbana, IL"
+  deadline: 2027-01-22
+  usual_deadline: "late January"
+  season_note: "Applications open November 15, 2026."
+  status: confirmed
+  kind: other
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have completed at least one year of studies by the start. Not open to students graduating before the summer."
+  community_college: true
+  apply_url: https://my.mrl.illinois.edu/submit/go.asp?id=2062
+  eligibility_url: https://mrsec.illinois.edu/reu-program
+  projects_url: https://mrsec.illinois.edu/reu-program/faculty-mentors-copy
+  url: https://mrsec.illinois.edu/reu-program
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Summer research on recyclable thermoset polymers and composites, applied for through the Illinois MRSEC REU application."
+  source_url: https://mrsec.illinois.edu/reu-program

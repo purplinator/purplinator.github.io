@@ -4,21 +4,21 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-02, night):** Steps 1 and 2 done. Step 3 reading done: pilot and waves 1 to 4 (b01 to
-b16, plus `w1-extra`) read by Sonnet, checked by Opus (one checker per two batches, one each for b15 and
-b16), corrected by the lead and merged. `programs.yml` has 103 entries, 76 verified; 27 are held unverified
-because their saved pages give no date or no way to apply (`check_programs.py --no-net` lists them). The
-lead's rulings in these waves are in each batch's `review` lines: a date whose year no two-sentence quote
-carries leaves `deadline` null (ucsc-lamat, minnesota-physics, kentucky-physics); the fall-enrollment rule
-is worded "Must still be an undergraduate in the fall after the program." with no year; a review start
-with no deadline is "rolling" (oklahoma-physics). `fetch_program_pages.py` now unpacks gzip sent without a
-Content-Encoding header (iastate-launch refetched). 33 programs are still on `capture-list.md` for Saxon.
-Next: the live link pass (`check_programs.py` without `--no-net`), then step 3b. Open for Saxon: NRAO NAC
-(likely ended), BYU FRI and Penn State MRSEC as new rows, DACA students in the citizenship flag;
-knac-astro admits only students at its member colleges (list it?); RISE vs RiSE at Rutgers (one program?);
-umbrella pages that name programs which may deserve rows (lanl-undergrad: LANL Scholars, SARRA; wisc-srop:
-the MRSEC REU; sps-internships: ten sites); yale-hoffleit's page names a "2026" fellowship opening
-November 15, 2026. Defaults: no-date programs stay held, umbrella pages are one held row.
+**Status (2026-12-02, late night):** Steps 1 and 2 done. Step 3 reading done for every saved program:
+waves 1 to 4 (b01 to b16), re-reads r01 and r02, and 16 new rows (n01 to n04) for distinct programs named
+on saved pages, all checked by Opus and merged. `programs.yml` has 118 entries, 117 verified. Saxon
+decided on 2026-12-02 to list programs whose pages give no date (see Decided), so only nrao-nac, whose
+page is gone, stays held. Of the 22 programs the survey proposed (`new-rows.md`), 6 were dropped as not
+summer programs a student can apply to; candidates.md gives each reason. `rise-investigation.md`:
+Rutgers RISE and RiSE are one program. `fetch_program_pages.py` now unpacks unlabelled gzip and keeps a
+line repeated within one page (the old rule hid wisc-mrsec's deadline and a SURF@JPL citizenship rule; a
+scan of every saved program found no other case). 30 programs are still on `capture-list.md` for Saxon.
+Next: the live link pass (`check_programs.py` without `--no-net`), then step 3b. Open for Saxon: the 15
+materials, optics and space-science REUs in `new-rows.md` (14 from NSF's full export, outside the physics
+and astronomy filter of step 2, plus UW-Madison's chemical and materials engineering REU): add them?
+The 8 SPS policy, outreach and history positions are left under sps-internships, and the Breakthrough
+Listen sites in Europe wait with the other international programs (Later). Still open from before: DACA
+students in the citizenship flag.
 
 ## Goal
 
