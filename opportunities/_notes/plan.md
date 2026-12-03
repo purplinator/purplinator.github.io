@@ -4,13 +4,16 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-02, evening):** Steps 1 and 2 done. Step 3 pilot done, reviewed by Saxon, committed
-(`328fc36`). All 135 `in` programs fetched once: 104 have saved text, 31 are on `capture-list.md` for
-Saxon (sites that refuse scripts, time out or have no address). A certificate bug that made 28 sites look
-dead is fixed (certifi). `early_years` is now `year_limits` (Saxon, 2026-12-02). Next: the waves in the
-table under step 3; wave 1 (b01 to b04) started 2026-12-02. Defaults until Saxon says otherwise:
-no-date programs stay held, umbrella pages are one held row, and BYU's FRI and Penn State's MRSEC REU
-(possible new rows) wait for his call after the waves.
+**Status (2026-12-02, late):** Steps 1 and 2 done. Pilot and wave 1 (b01 to b04, plus the re-read
+`w1-extra`) read, checked by Opus, corrected and merged: `programs.yml` has 26 entries, 18 verified.
+All 135 `in` programs are fetched once. 33 are on `capture-list.md` for Saxon (bot walls, refusals,
+timeouts, no address), including msu-physics. Next: waves 2 to 4 from the table under step 3, the same
+way: readers write `b<NN>.yml`; `merge_programs.py --sheet` makes evidence sheets; one Opus checker per
+two batches, told to look for 2027 dates without a year and for fields filled without support; the lead
+applies corrections, merges with `--write`, ticks the table, commits. Open for Saxon after the waves: NRAO
+NAC (its page now redirects to NRAO's student programs index, so likely ended), BYU FRI and Penn State
+MRSEC as new rows, DACA students in the citizenship flag (Caltech WAVE admits them). Defaults: no-date
+programs stay held, umbrella pages are one held row.
 
 ## Goal
 
@@ -141,10 +144,10 @@ Reader batches from `--plan-batches 200`, four per wave. Batch files are `source
 
 | Batch | Wave | Programs | Read | Checked | Merged |
 |---|---|---|---|---|---|
-| b01 | 1 | nrao-reu, nrao-nac, caltech-ligo, caltech-wave, msu-physics | | | |
-| b02 | 1 | noirlab-chile, lsu-physics | | | |
-| b03 | 1 | cfa-solar, cfa-astro, mariamitchell-astro, ohiostate-cem | | | |
-| b04 | 1 | maglab-reu, rochester-physics, rochester-optics, ndsu-per | | | |
+| b01 | 1 | nrao-reu, nrao-nac, caltech-ligo, caltech-wave, msu-physics | done | done | 2026-12-02 |
+| b02 | 1 | noirlab-chile, lsu-physics | done | done | 2026-12-02 |
+| b03 | 1 | cfa-solar, cfa-astro, mariamitchell-astro, ohiostate-cem | done | done | 2026-12-02 |
+| b04 | 1 | maglab-reu, rochester-physics, rochester-optics, ndsu-per | done | done | 2026-12-02 |
 | b05 | 2 | minnesota-physics, nasa-space-grant, colorado-jila, colorado-solar | | | |
 | b06 | 2 | nist-surf, rit-multimessenger, rit-dber, southcarolina-physics | | | |
 | b07 | 2 | ucdavis-physics, stsci-sasp, njit-spaceweather, ucsc-lamat | | | |

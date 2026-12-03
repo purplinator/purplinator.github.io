@@ -36,6 +36,8 @@ Made by scripts/fetch_program_pages.py on 2026-12-02. For each line, open the pa
   save as `manual-main.html`. Why: this site refused scripts before, so it was not asked again
 - [ ] `lacc-cure`: https://www.lacc.edu/academics/pathways/stem/physics-engineering-dept/cure  
   save as `manual-main.html`. Why: this site refused scripts before, so it was not asked again
+- [ ] `msu-physics`: https://pa.msu.edu/academics/reu-program/  
+  save as `manual-main.html`. Why: bot check page (Incapsula, 'Request unsuccessful'); msu.edu not asked again
 - [ ] `nasa-goddard-sesi`: http://sesi.gsfc.nasa.gov/  
   save as `manual-main.html`. Why: main page: URLError
 - [ ] `nasa-pggurp`: https://www.jpl.nasa.gov/edu/intern/apply/nasa-planetary-geology-and-geophysics-undergraduate-research-program/  

@@ -101,12 +101,16 @@ PORTALS = re.compile(r"etap\.nsf\.gov|stemgateway|intern\.nasa\.gov|zintellect|"
 # Domains or hostnames that answered 403, 429 or a bot check in step 2 (the
 # "Needs a human" table in candidates.md). Never asked again: Saxon saves them.
 HUMAN_ONLY = {"columbia.edu", "umich.edu", "nau.edu", "wvu.edu", "jpl.nasa.gov", "amnh.org",
-              "aps.org", "lacc.edu", "ucmerced.edu", "princeton.edu", "aapm.org", "nsf.gov"}
+              "aps.org", "lacc.edu", "ucmerced.edu", "princeton.edu", "aapm.org", "nsf.gov",
+              "msu.edu"}
 # Hosts shared by many unrelated sites: there, "the same site" means the same
 # path prefix, never the whole host.
 SHARED_HOSTS = {"sites.google.com", "sites.psu.edu", "github.io", "wordpress.com"}
 BOT_CHECK = re.compile(r"<title>[^<]*(just a moment|attention required|access denied|"
-                       r"are you a (robot|human)|security check|captcha)", re.I)
+                       r"are you a (robot|human)|security check|captcha)|"
+                       r"Request unsuccessful\. Incapsula", re.I)
+# Not signs of a wall on their own: Cloudflare's challenge-platform script and
+# Incapsula's resource script also appear on ordinary pages they serve.
 
 
 # ---------------------------------------------------------------- reading --

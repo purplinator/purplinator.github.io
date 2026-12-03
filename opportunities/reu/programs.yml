@@ -376,3 +376,328 @@
   last_verified: 2026-11-11
   note: "Physics and astronomy research at BYU alongside RET and the BYU-funded Fletcher Research Internship, with one shared application."
   source_url: https://reu.byu.edu/home
+
+- id: nrao-reu
+  title: "NRAO/GBO Summer Student Research Assistantships (REU)"
+  host: "National Radio Astronomy Observatory and Green Bank Observatory"
+  location: "Several sites"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: "First offers go out around March 1, 2027, and the process stays open until positions are filled."
+  status: confirmed
+  kind: nsf-reu
+  area: [astronomy, astrophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Not open to students who graduate before the summer."
+  community_college: null
+  apply_url: https://science.nrao.edu/php/nrao/application.php
+  eligibility_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  projects_url: null
+  url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Radio astronomy research, instrumentation or software under an observatory staff mentor at one of three sites."
+  source_url: https://science.nrao.edu/opportunities/student-programs/summerstudents
+
+# Not verified: its pages give no host, location, usual_deadline, status, kind, area, applies_via (as of 2026-12-02).
+- id: nrao-nac
+  title: "National Astronomy Consortium (NAC)"
+  host: null
+  location: null
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: null
+  kind: null
+  area: null
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://science.nrao.edu/opportunities/student-programs/nac/goals
+  summer: 2027
+  last_verified: null
+  note: null
+  source_url: null
+
+# Not verified: its pages give no usual_deadline (as of 2026-12-02).
+- id: caltech-ligo
+  title: "Caltech LIGO Summer Undergraduate Research Fellowships (SURF)"
+  host: "California Institute of Technology"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: null
+  season_note: "Application opens in November 2026, with a deadline in January 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [gravitational, astrophysics]
+  applies_via: etap
+  noncitizens: null
+  year_limits: "Must have completed a full year of college, including a year of physics, and still be a student next year."
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/8325/opportunity/12125
+  eligibility_url: https://ligosurf.caltech.edu/apply
+  projects_url: https://ligosurf.caltech.edu/research-areas
+  url: https://ligosurf.caltech.edu/
+  summer: 2027
+  last_verified: null
+  note: "Gravitational-wave research at Caltech or a LIGO observatory site, open to physics, astronomy and engineering students."
+  source_url: null
+
+- id: caltech-wave
+  title: "WAVE Fellows Program"
+  host: "California Institute of Technology"
+  location: "Pasadena, CA"
+  deadline: null
+  usual_deadline: "early January"
+  season_note: "The 2027 award has program dates June 14 through August 20, and notices go out on a rolling basis in early March."
+  status: confirmed
+  kind: other
+  area: [physics-general]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Current sophomores, juniors or non-graduating seniors only."
+  community_college: null
+  apply_url: https://sfponline.caltech.edu/index.cfm?event=account.showAccountLoginScreen&p=loginScreen
+  eligibility_url: https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/eligibility
+  projects_url: https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information/finding-mentor
+  url: https://sfp.caltech.edu/undergraduate-research/programs/wavefellows
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten-week Caltech research program in any STEM field for students aiming at a Ph.D., with mentor matching and professional development."
+  source_url: null
+
+- id: noirlab-chile
+  title: "NSF NOIRLab's REU Chile Program"
+  host: "NSF NOIRLab (AURA)"
+  location: "La Serena, Chile"
+  deadline: 2026-09-09
+  usual_deadline: "early September"
+  season_note: "Runs in the Chilean summer, January to March 2027, not in the northern summer."
+  status: confirmed
+  kind: nsf-reu
+  area: [astronomy, astrophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://forms.gle/cLNcYgm2gmfEUAu16
+  eligibility_url: https://noirlab.edu/science/resources/REU-PIA/REU-Chile/program-information-application
+  projects_url: https://noirlab.edu/science/resources/REU-PIA/REU-Chile/example-research-projects
+  url: https://noirlab.edu/science/resources/REU-PIA/REU-Chile
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Mentored astrophysics research with NOIRLab staff in La Serena, Chile, with Python training and observatory visits."
+  source_url: https://noirlab.edu/science/resources/REU-PIA/REU-Chile/program-information-application
+
+- id: lsu-physics
+  title: "Research Experience for Undergraduates, LSU Department of Physics & Astronomy"
+  host: "Louisiana State University"
+  location: "Baton Rouge, LA"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: "The summer 2027 program runs May 24 to July 31, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [physics-general, astrophysics, gravitational, condensed-matter, nuclear, medical-physics, astronomy, amo, optics]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/7459/opportunity/12228
+  eligibility_url: https://www.lsu.edu/physics/undergraduate/research-experience.php
+  projects_url: https://www.lsu.edu/physics/undergraduate/research-experience.php
+  url: https://www.lsu.edu/physics/undergraduate/research-experience.php
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten weeks of mentored research across a broad physics and astronomy department, with a LIGO Livingston field trip."
+  source_url: https://www.lsu.edu/physics/undergraduate/research-experience.php
+
+# Not verified: its pages give no applies_via (as of 2026-12-02).
+- id: cfa-solar
+  title: "SAO/NSF Solar REU Program"
+  host: "Center for Astrophysics, Harvard and Smithsonian"
+  location: "Cambridge, MA"
+  deadline: null
+  usual_deadline: "early February"
+  season_note: "Application portal likely opens in early December 2026. Exact dates to come."
+  status: confirmed
+  kind: nsf-reu
+  area: [solar, space, astrophysics]
+  applies_via: null
+  noncitizens: false
+  year_limits: "Not open to students who graduate before the program ends in August."
+  community_college: true
+  apply_url: null
+  eligibility_url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program
+  projects_url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program/solar-reu-intern-0
+  url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program
+  summer: 2027
+  last_verified: null
+  note: "Ten weeks of solar and heliospheric research, from data analysis and modeling to instrument building."
+  source_url: null
+
+- id: cfa-astro
+  title: "SAO Astronomy Summer Intern Program (Astro REU)"
+  host: "Center for Astrophysics, Harvard and Smithsonian"
+  location: "Cambridge, MA"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: "Applications are scheduled to open by January 10, 2027."
+  status: awaiting-funding
+  kind: other
+  area: [astronomy, astrophysics]
+  applies_via: own
+  noncitizens: null
+  year_limits: "Not open to students graduating before the summer."
+  community_college: null
+  apply_url: https://academicjobsonline.org/ajo/jobs/31493
+  eligibility_url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/reu-summer-intern-program/faq
+  projects_url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/reu-summer-intern-program/intern-projects-year
+  url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/reu-summer-intern-program
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Astrophysics projects with SAO and Harvard scientists, matched by the program, many involving programming."
+  source_url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/reu-summer-intern-program
+
+- id: mariamitchell-astro
+  title: "Astronomy REU Internship"
+  host: "Maria Mitchell Association"
+  location: "Nantucket, MA"
+  deadline: 2027-02-01
+  usual_deadline: "early February"
+  season_note: null
+  status: confirmed
+  kind: nsf-reu
+  area: [astronomy, astrophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://maria-mitchell-association.hiringthing.com/job/1071477/2027-astronomy-research-experience-for-undergraduates-internship
+  eligibility_url: https://www.mariamitchell.org/reu-internship-in-astronomy
+  projects_url: null
+  url: https://www.mariamitchell.org/reu-internship-in-astronomy
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Hands-on observing and data analysis on variable stars and supernovae at a small island research observatory."
+  source_url: https://www.mariamitchell.org/reu-internship-in-astronomy
+
+- id: maglab-reu
+  title: "Research Experiences for Undergraduates (REU) at the National MagLab"
+  host: "National High Magnetic Field Laboratory"
+  location: "Several sites"
+  deadline: 2027-01-08
+  usual_deadline: "early January"
+  season_note: null
+  status: confirmed
+  kind: nsf-reu
+  area: [physics-general, condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://fsu.qualtrics.com/jfe/form/SV_eqR7RbDyTMNSfCm
+  eligibility_url: https://nationalmaglab.org/education/college-students/reu
+  projects_url: https://nationalmaglab.org/education/college-students/reu
+  url: https://nationalmaglab.org/education/college-students/reu
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Summer research with magnet lab scientists in physics, chemistry, geochemistry, materials and magnet engineering."
+  source_url: https://nationalmaglab.org/education/college-students/reu
+
+- id: rochester-physics
+  title: "Research Experience for Undergraduates (REU), Department of Physics and Astronomy"
+  host: "University of Rochester"
+  location: "Rochester, NY"
+  deadline: null
+  usual_deadline: "late January"
+  season_note: "Applications open December 7, 2026."
+  status: confirmed
+  kind: nsf-reu
+  area: [physics-general, astrophysics, optics, plasma, particle, condensed-matter]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Not open to students who finish their bachelor degree by May before the summer."
+  community_college: null
+  apply_url: https://etap.nsf.gov/search
+  eligibility_url: https://www.pas.rochester.edu/undergraduate/reu/index.html
+  projects_url: https://www.pas.rochester.edu/undergraduate/reu/previousprojects.html
+  url: https://www.pas.rochester.edu/undergraduate/reu/index.html
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Ten-week research in the physics and astronomy department across astrophysics, plasma, particle, optics and quantum groups."
+  source_url: null
+
+- id: rochester-optics
+  title: "Nanophotonics, Quantum Photonics, and Vision/Biomedical Optics REU"
+  host: "University of Rochester, Institute of Optics"
+  location: "Rochester, NY"
+  deadline: null
+  usual_deadline: "rolling"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [optics, biophysics]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Must have at least one semester left in the undergraduate degree."
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/3532/opportunity/11708
+  eligibility_url: https://hajim.rochester.edu/optics/undergraduate/reu.html
+  projects_url: https://hajim.rochester.edu/optics/undergraduate/reu.html
+  url: https://hajim.rochester.edu/optics/undergraduate/reu.html
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Nine weeks of photonics research in nanophotonics, quantum optics and vision or biomedical optics, run with a campus REU center."
+  source_url: null
+
+- id: ndsu-per
+  title: "Collaborations in Discipline-based Education Research (CiDER) REU"
+  host: "North Dakota State University"
+  location: "Fargo, ND"
+  deadline: null
+  usual_deadline: "mid February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [education]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Not open to students graduating before the summer."
+  community_college: null
+  apply_url: https://www.ndsu.edu/dber/reu-program/reu-application
+  eligibility_url: https://www.ndsu.edu/dber/reu-program/reu-application
+  projects_url: https://www.ndsu.edu/dber/reu-project-descriptions
+  url: https://www.ndsu.edu/dber/reu-program
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Discipline-based education research across STEM, with physics education projects among biology, chemistry and math ones."
+  source_url: null
+
+- id: ohiostate-cem
+  title: "Summer Research Experience for Undergraduates at the Center for Emergent Materials"
+  host: "The Ohio State University"
+  location: "Columbus, OH"
+  deadline: null
+  usual_deadline: "mid February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/6009/opportunity/11505
+  eligibility_url: https://cem.osu.edu/undergraduates/reu
+  projects_url: null
+  url: https://cem.osu.edu/education-and-outreach/reu
+  summer: 2027
+  last_verified: 2026-12-02
+  note: "Materials research on electronic and magnetic materials, thin films and 2D materials, with faculty mentors from four departments."
+  source_url: null
