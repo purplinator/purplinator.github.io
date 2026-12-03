@@ -4,16 +4,13 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-02):** Steps 1 and 2 done. Step 3 pilot done and reviewed: Saxon checked 6 of the 10
-in `pilot-review.md` and found no wrong deadline, link or source. His notes are applied (Stony Brook
-status unknown, a `medical-physics` tag, ETAP's search page as the apply link when a program links only
-ETAP's home page, "astrophysics" in notes) and are now rules in `step3-brief.md`. 7 verified, 3 held
-for want of a date. On 2026-12-02 Saxon replaced the `early_years` flag: `year_limits`, a
-short text set only when a page limits who may apply by year (default: anyone may). Committed. Next:
-the waves (fetch each wave just before it, about 200 KB of `reading.txt` per Sonnet agent, Opus check
-per batch, `--wanted` refetch, merge). Defaults until he says otherwise: no-date programs stay held,
-umbrella pages are one held row, and BYU's FRI and Penn State's MRSEC REU (possible new rows) wait
-for his call after the waves.
+**Status (2026-12-02, evening):** Steps 1 and 2 done. Step 3 pilot done, reviewed by Saxon, committed
+(`328fc36`). All 135 `in` programs fetched once: 104 have saved text, 31 are on `capture-list.md` for
+Saxon (sites that refuse scripts, time out or have no address). A certificate bug that made 28 sites look
+dead is fixed (certifi). `early_years` is now `year_limits` (Saxon, 2026-12-02). Next: the waves in the
+table under step 3; wave 1 (b01 to b04) started 2026-12-02. Defaults until Saxon says otherwise:
+no-date programs stay held, umbrella pages are one held row, and BYU's FRI and Penn State's MRSEC REU
+(possible new rows) wait for his call after the waves.
 
 ## Goal
 
@@ -108,7 +105,9 @@ Agreed with Saxon on 2026-11-11, reviewed by the advisor the same day.
    (File, Save Page As, "Web Page, HTML Only"), including the page that states the deadline, and
    `--ingest <id> <file> --source <address> --date <day>` adds it to the program's folder.
 3. **Read, Sonnet, no web tools.** Agents follow `step3-brief.md`. Batches are sized by the bytes of
-   `reading.txt` (about 200 KB each), and all of a domain's programs go to one agent. Each writes
+   `reading.txt` (about 200 KB each), and all of a domain's programs go to one agent:
+   `fetch_program_pages.py --plan-batches 200` prints them for every saved program not yet in a batch.
+   A full run skips programs already saved, so no site is fetched twice (`--refetch` overrides). Each writes
    `sources/batches/<name>.yml`: the schema fields plus `evidence` (a word-for-word quote and page number
    for the deadline, which must name its year, for every true or false flag, for any status but unknown,
    for `season_note`, and for `usual_deadline` when there is no deadline), `review` and `wanted`.
@@ -117,7 +116,9 @@ Agreed with Saxon on 2026-11-11, reviewed by the advisor the same day.
    carries contact details. It sets `last_verified` and `source_url` itself, writes entries as text in
    schema order (the header and comments survive), will not replace a verified entry without
    `--replace-verified` and a printed diff, and writes nothing unless `check_programs.py --no-net` passes.
-5. **Judgment check, Opus, a different agent, `step3-check-brief.md`.** For every batch: does each quote support its value (every
+5. **Judgment check, Opus, a different agent, `step3-check-brief.md`.** `merge_programs.py <batch>
+   --sheet` first writes `<batch>-evidence.md`, each quote inside the page text around it (about a
+   tenth of the pages' size), so the checker reads whole pages only for its re-reads. For every batch: does each quote support its value (every
    deadline and every flag), plus a full re-read of about 15 percent of entries against `reading.txt`.
    Nobody signs off their own batch.
 6. **Merge.** The lead runs `merge_programs.py --write`, then one live link pass
@@ -133,6 +134,29 @@ does not state, and the note. The brief and the link picker are tuned from that 
 **Open question for Saxon:** `usual_deadline` and `applies_via` are required on verified rows, so a
 program whose pages show no date at all cannot be verified. Keep such programs off the CSV until a date
 appears, or allow a null usual deadline on verified rows?
+
+### Step 3 waves (planned 2026-12-02)
+
+Reader batches from `--plan-batches 200`, four per wave. Batch files are `sources/batches/b<NN>.yml`. Fill in the last three columns as each step finishes. The 31 programs with no saved text are on `capture-list.md` for Saxon; once he saves them and they are ingested, `--plan-batches` puts them in new batches.
+
+| Batch | Wave | Programs | Read | Checked | Merged |
+|---|---|---|---|---|---|
+| b01 | 1 | nrao-reu, nrao-nac, caltech-ligo, caltech-wave, msu-physics | | | |
+| b02 | 1 | noirlab-chile, lsu-physics | | | |
+| b03 | 1 | cfa-solar, cfa-astro, mariamitchell-astro, ohiostate-cem | | | |
+| b04 | 1 | maglab-reu, rochester-physics, rochester-optics, ndsu-per | | | |
+| b05 | 2 | minnesota-physics, nasa-space-grant, colorado-jila, colorado-solar | | | |
+| b06 | 2 | nist-surf, rit-multimessenger, rit-dber, southcarolina-physics | | | |
+| b07 | 2 | ucdavis-physics, stsci-sasp, njit-spaceweather, ucsc-lamat | | | |
+| b08 | 2 | seti-institute, cornell-astro, cornell-classe, rutgers-physics, rutgers-rise, marshall-mathphysics | | | |
+| b09 | 3 | miami-physics, doe-cci, iastate-launch, doe-mlef | | | |
+| b10 | 3 | bhsu-underground, illinois-physics, illinois-mrsec, utah-physics, toledo-physics | | | |
+| b11 | 3 | arkansas-physics, notredame-physics, gsu-astro, wooster-physics, lpi-intern | | | |
+| b12 | 3 | northwestern-ciera, unm-physics, wisconsin-astro, wisc-srop, florida-gravity-ireu, florida-astro, florida-physics, mit-haystack | | | |
+| b13 | 4 | georgetown-physics, duke-tunl, queensborough-physics, llnl-summer-scholar, uah-heliophysics, yale-hoffleit | | | |
+| b14 | 4 | etamu-physics, berkeley-seti, berkeley-assure, indiana-physics, kentucky-physics, ucsb-physics, virginiatech-neutrino, montanastate-solar, oklahoma-physics | | | |
+| b15 | 4 | washingtonstate-physics, utexas-astro, kansas-physics, gatech-physics, howard-physics, umich-cern, coe-spectroscopy, knac-astro, umd-trend, bu-physics, kstate-physics, aapm-dream, sps-internships, vcu-magnetics, lehigh-physics, lanl-undergrad | | | |
+| b16 | 4 | tcu-physics, tamu-cyclotron, washu-physics, utdallas-physics, ucf-creol, cmu-physics, asu-cxfel, okstate-physics | | | |
 
 ### 3b. The watcher (right after step 3, added 2026-11-10)
 

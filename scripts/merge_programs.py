@@ -156,6 +156,34 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
     return problems, out
 
 
+def evidence_sheet(batch: Path) -> Path:
+    """<batch>-evidence.md: each entry's values beside the page text around
+    each quote, so the checking agent judges quotes without reading every page."""
+    out = [f"# Evidence for {batch.stem}", "",
+           "Each quote is shown inside the page text around it (about 400 characters each side). "
+           "The merge script has already confirmed every quote is word for word on its page.", ""]
+    for e in yaml.safe_load(batch.read_text()) or []:
+        pid = e.get("id")
+        out += [f"## {pid}", ""]
+        for k in KEYS:
+            if k not in SET_HERE and e.get(k) not in (None, "", []):
+                out.append(f"- {k}: {e[k]}")
+        for r in e.get("review") or []:
+            out.append(f"- review: {r}")
+        mf = PAGES / str(pid) / "manifest.json"
+        pages = {p["n"]: p for p in json.loads(mf.read_text())["pages"] if p.get("file")} if mf.exists() else {}
+        for field, item in (e.get("evidence") or {}).items():
+            n, q = item.get("page"), squash(str(item.get("quote", "")))
+            text = squash((PAGES / pid / pages[n]["file"]).read_text()) if n in pages else ""
+            i = text.find(q)
+            ctx = text[max(0, i - 400): i + len(q) + 400] if i >= 0 else "(quote not found)"
+            out += ["", f"### {field} = {e.get(field)!r} (page {n})", "", f"> {ctx}"]
+        out.append("")
+    path = batch.with_name(batch.stem + "-evidence.md")
+    path.write_text("\n".join(out) + "\n")
+    return path
+
+
 def render(e: dict) -> str:
     """One entry as YAML text in schema order, in the file's own style."""
     lines = []
@@ -209,11 +237,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("batches", nargs="+", type=Path)
     ap.add_argument("--write", action="store_true", help="write programs.yml (default: report only)")
+    ap.add_argument("--sheet", action="store_true",
+                    help="also write <batch>-evidence.md for the checking agent")
     ap.add_argument("--replace-verified", action="store_true",
                     help="allow replacing an entry that is already verified")
     args = ap.parse_args()
 
     known = {pid for pid, _ in in_rows()}
+    if args.sheet:
+        for b in args.batches:
+            print("evidence sheet:", evidence_sheet(b))
     accepted, refused = [], 0
     for b in args.batches:
         for e in yaml.safe_load(b.read_text()) or []:

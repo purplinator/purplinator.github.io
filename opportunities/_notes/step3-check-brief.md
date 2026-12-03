@@ -14,7 +14,9 @@ appears on the saved pages. Your job is the judgment the script cannot make.
 
 ## What to check
 
-1. **Every quote, every entry.** Does the quote support the value it is attached to? In particular:
+1. **Every quote, every entry.** Use `<batch>-evidence.md` beside the batch: it shows each entry's
+   values and each quote inside the page text around it, so you do not need the whole page for this
+   part. Does the quote support the value it is attached to? In particular:
    - the deadline is the student application deadline, for summer 2027, and the date matches the quote;
    - a false flag really excludes (citizenship, community college) and a true flag really includes;
    - `year_limits` states a real limit on year in school, not a preference, in the program's terms;

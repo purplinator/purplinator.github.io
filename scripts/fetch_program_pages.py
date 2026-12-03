@@ -43,6 +43,7 @@ import html.parser
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import threading
@@ -65,6 +66,16 @@ MAX_DOMAINS_AT_ONCE = 6
 MAX_EXTRA_PAGES = 4
 MAX_BYTES = 5_000_000
 TIMEOUT = 25
+MAX_PAGE_CHARS_IN_READING = 40_000  # longer pages are cut in reading.txt (the page's own .txt keeps all)
+
+# Check certificates against certifi's current list when it is installed. The
+# macOS system list Python finds (/etc/ssl/cert.pem) lacks issuers that many
+# university sites use, which looked like a network error (found 2026-12-02).
+try:
+    import certifi
+    SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    SSL_CONTEXT = ssl.create_default_context()
 
 # Links worth following (matched against link text and address, lowercased).
 FOLLOW = re.compile(
@@ -206,7 +217,7 @@ class Domain:
         self.wait()
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(req, timeout=TIMEOUT, context=SSL_CONTEXT) as r:
                 body = r.read(MAX_BYTES)
                 if not robots and (r.status == 202 or BOT_CHECK.search(body[:20000].decode("utf-8", "replace"))):
                     self.stopped = f"HTTP {r.status} with a bot check"
@@ -391,17 +402,56 @@ def build_reading(folder: Path, manifest: dict):
             continue
         lines = (folder / rec["file"]).read_text().splitlines()[3:]  # drop SOURCE/FETCHED header
         out.append(f"===== PAGE {rec['n']} ({rec['role']}): {rec['final_url']}  fetched {rec['fetched_at'][:10]}")
+        used = 0
         for line in lines:
             key = line.strip()
             if key and key in printed:
                 continue
             printed.add(key)
+            if used + len(line) > MAX_PAGE_CHARS_IN_READING:
+                out.append(f"[page cut here for length; the whole page is in {rec['file']}]")
+                break
+            used += len(line) + 1
             out.append(line)
         out.append("")
     if manifest["links_not_fetched"]:
         out += ["===== LINKS SEEN BUT NOT FETCHED (portals, forms, other sites)"]
         out += [f"- {u}" for u in manifest["links_not_fetched"]]
     (folder / "reading.txt").write_text("\n".join(out) + "\n")
+
+
+def plan_batches(kb: int) -> int:
+    """Print reader batches of about `kb` KB of reading.txt each, for saved
+    programs not yet in any batch file. A domain's programs stay together."""
+    import yaml
+    batched = set()
+    for b in (ROOT / "opportunities/_notes/sources/batches").glob("*.yml"):
+        batched |= {e["id"] for e in yaml.safe_load(b.read_text()) or []}
+    groups: dict[str, list[tuple[str, int]]] = {}
+    no_text = []
+    for pid, url in in_rows():
+        r = PAGES / pid / "reading.txt"
+        if pid in batched or not r.exists():
+            continue
+        m = json.loads((PAGES / pid / "manifest.json").read_text())
+        if not any(p.get("file") for p in m["pages"]):
+            no_text.append(pid)
+            continue
+        groups.setdefault(domain_of(url or m["main"]), []).append((pid, r.stat().st_size))
+    bins: list[list] = []
+    for dom, progs in sorted(groups.items(), key=lambda kv: -sum(s for _, s in kv[1])):
+        size = sum(s for _, s in progs)
+        target = next((b for b in bins if b[0] + size <= kb * 1000), None)
+        if target is None:
+            target = [0, []]
+            bins.append(target)
+        target[0] += size
+        target[1] += [pid for pid, _ in progs]
+    for i, (size, ids) in enumerate(bins, 1):
+        print(f"batch {i:02d} ({size // 1000} KB, {len(ids)} programs): {','.join(ids)}")
+    print(f"{sum(len(b[1]) for b in bins)} programs in {len(bins)} batches; "
+          f"{len(no_text)} saved with no text (capture list): {', '.join(no_text)}")
+    return 0
 
 
 def fetch_wanted(batches: list[Path]) -> int:
@@ -476,7 +526,7 @@ def write_capture_list(all_results: dict[str, dict], missing_url: list[str]):
              "Tick the box when done.", ""]
     for pid in sorted(all_results):
         m = all_results[pid]
-        main_ok = any(p["role"] == "main" and p["status"] == 200 for p in m["pages"])
+        main_ok = any(p["role"] in ("main", "manual") and p["status"] == 200 for p in m["pages"])
         if not main_ok:
             lines.append(f"- [ ] `{pid}`: {m['main']}  \n  save as `manual-main.html`. "
                          f"Why: {'; '.join(m['problems']) or 'not fetched'}")
@@ -494,6 +544,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ids", help="comma-separated ids (default: every `in` row)")
     ap.add_argument("--dry-run", action="store_true", help="list the work, fetch nothing")
+    ap.add_argument("--refetch", action="store_true", help="also fetch programs already saved")
+    ap.add_argument("--plan-batches", type=int, metavar="KB",
+                    help="print reader batches of about KB kilobytes for saved, unbatched programs")
     ap.add_argument("--ingest", nargs=2, metavar=("ID", "FILE"),
                     help="add a page saved by hand (HTML, or HTML pasted into a .md) to ID's folder")
     ap.add_argument("--source", help="with --ingest: the address the saved page came from")
@@ -503,6 +556,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.wanted:
         return fetch_wanted(args.wanted)
+    if args.plan_batches:
+        return plan_batches(args.plan_batches)
     if args.ingest:
         if not args.source:
             ap.error("--ingest needs --source")
@@ -515,6 +570,10 @@ def main() -> int:
         unknown = want - {r[0] for r in rows}
         if unknown:
             print("not `in` rows:", ", ".join(sorted(unknown)))
+    elif not args.refetch:  # never fetch a site twice: skip programs already saved
+        done = [r for r in rows if (PAGES / r[0] / "manifest.json").exists()]
+        rows = [r for r in rows if r not in done]
+        print(f"skipping {len(done)} programs already saved (--refetch to fetch them again)")
     missing_url = [pid for pid, url in rows if not url]
     by_domain: dict[str, list] = {}
     for pid, url in rows:
@@ -538,7 +597,9 @@ def main() -> int:
         for f in futures:
             all_results.update(f.result())
     if not args.ids:
-        n = write_capture_list(all_results, missing_url)
+        on_disk = {pid: json.loads((PAGES / pid / "manifest.json").read_text()) for pid, _ in in_rows()
+                   if (PAGES / pid / "manifest.json").exists()}
+        n = write_capture_list(on_disk, [pid for pid, url in in_rows() if not url])
         print(f"capture list: {n} pages -> {CAPTURE_LIST.relative_to(ROOT)}")
     ok = sum(1 for m in all_results.values()
              if any(p["role"] == "main" and p["status"] == 200 for p in m["pages"]))

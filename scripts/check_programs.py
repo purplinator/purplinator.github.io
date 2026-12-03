@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import re
+import ssl
 import sys
 import time
 import urllib.error
@@ -90,6 +91,15 @@ def as_date(value) -> dt.date | None:
     return dt.date.fromisoformat(str(value))
 
 
+# Check certificates against certifi's current list when it is installed. The
+# macOS system list Python finds (/etc/ssl/cert.pem) lacks issuers that many
+# university sites use, which looked like a network error (found 2026-12-02).
+try:
+    import certifi
+    SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    SSL_CONTEXT = ssl.create_default_context()
+
 USER_AGENT = "Mozilla/5.0 (compatible; saxonstockton.com link check)"
 # Politeness (Saxon, 2026-11-10: never flood a domain). Requests to one host go
 # one at a time, at least --gap seconds apart. Different hosts run side by side,
@@ -102,7 +112,7 @@ def fetch(url: str) -> tuple[str, str | None, bool]:
     """(url, problem or None, problem is only a warning)."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=20, context=SSL_CONTEXT) as resp:
             return url, None if resp.status < 400 else f"HTTP {resp.status}", False
     except urllib.error.HTTPError as e:
         if e.code == 401:  # e.g. a Google Form that requires signing in
