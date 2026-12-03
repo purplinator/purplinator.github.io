@@ -9,9 +9,9 @@ Each entry carries the schema fields plus:
     review:     notes for the checker and the lead (dropped at merge)
     wanted:     page addresses the agent needed but did not have (dropped)
 
-An entry missing a field that verified rows require (usually usual_deadline,
-when the pages show no date) is written unverified, with a comment saying
-why, so it stays out of the CSV but keeps its links.
+An entry missing a field that verified rows require (host, location, status,
+kind or area, usually because no page could be read) is written unverified,
+with a comment saying why, so it stays out of the CSV but keeps its links.
 
 This script, not the agent, sets two fields:
 
@@ -146,9 +146,10 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
     out["source_url"] = None
     if e.get("deadline") is not None and "deadline" in ev and ev["deadline"].get("page") in pages:
         out["source_url"] = pages[ev["deadline"]["page"]]["final_url"]
-    # Pages that state no date (or no way to apply) cannot make a verified
-    # row. Until Saxon decides otherwise, such an entry is kept, with its
-    # links, but unverified, so it stays out of the CSV.
+    # An entry missing a field every verified row needs (host, location,
+    # status, kind, area: usually a program with no readable pages) is kept,
+    # with its links, but unverified, so it stays out of the CSV. A missing
+    # date or way to apply no longer holds a row back (Saxon, 2026-12-02).
     missing = [k for k in REQUIRED_VERIFIED if out.get(k) in (None, "", [])]
     if missing:
         out["last_verified"] = None

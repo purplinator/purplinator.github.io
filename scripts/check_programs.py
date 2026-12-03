@@ -57,8 +57,10 @@ KEYS = [
     "projects_url", "url", "summer", "last_verified", "note", "source_url",
 ]
 REQUIRED_ALWAYS = ["id", "title", "url", "summer"]
+# usual_deadline and applies_via may be null on a verified row: a program whose
+# pages give no date or no way to apply is still listed (Saxon, 2026-12-02).
 REQUIRED_VERIFIED = [
-    "host", "location", "usual_deadline", "status", "kind", "area", "applies_via",
+    "host", "location", "status", "kind", "area",
 ]
 FLAGS = ["noncitizens", "community_college"]
 URL_KEYS = ["url", "apply_url", "eligibility_url", "projects_url", "source_url"]

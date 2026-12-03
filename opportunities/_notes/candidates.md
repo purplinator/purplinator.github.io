@@ -216,6 +216,36 @@ pass missed. Main pages are as those sources give them, not loaded yet. Step 3 c
 | ask | utah-bryce | Bryce Canyon Astronomy Outreach Internship | University of Utah | Bryce Canyon, UT | https://www.physics.utah.edu/~aseth/Bryce_Internship.html | AAS. Outreach rather than research |
 | ask | engineering-first | Six NSF sites that list physics as one area among engineering or computing: ASU quantum machine learning, Auburn CASE, Boston University nanomanufacturing, Michigan Tech InSPiRES, Montana State remote sensing, Oakland electrical engineering | Several | Several | see NSF search export | NSF search export. One row for all six: answer in or out for the group |
 
+## Added 2026-12-02 (programs named on saved pages, Saxon: every distinct program its own row)
+
+Found by the survey in `new-rows.md`, from pages saved in step 3. Main pages are as those pages give them,
+or the parent program's page where the program has none of its own. Step 3 confirms each.
+
+| Include | ID | Program | Host | Location | Main page | Found via |
+|---|---|---|---|---|---|---|
+| in | nrao-ussr | Undergraduate Summer Student Research program | National Radio Astronomy Observatory | Several sites | https://science.nrao.edu/opportunities/student-programs/summerstudents | nrao-reu page. Same NRAO form as the REU, open to graduating seniors |
+| in | nrao-ping | Physicists Inspiring the Next Generation (PING) | National Radio Astronomy Observatory and Green Bank Observatory | Green Bank, WV | https://science.nrao.edu/opportunities/student-programs/summerstudents | nrao-reu page. Same NRAO form |
+| in | nrao-wvsg | West Virginia Space Grant Summer program | Green Bank Observatory | Green Bank, WV | https://science.nrao.edu/opportunities/student-programs/summerstudents | nrao-reu page. Same NRAO form, West Virginia students |
+| in | nrao-coop | Co-Op Education and Undergraduate Research Positions | National Radio Astronomy Observatory | Several sites | https://science.nrao.edu/opportunities/co-op-internships/coop | nrao-nac page. Co-op terms |
+| in | lanl-scholars | LANL Scholars Program | Los Alamos National Laboratory | Los Alamos, NM | https://www.lanl.gov/engage/collaboration/student-programs/undergrad | lanl-undergrad page. Paid internships for LAESF scholars |
+| in | lanl-sarra | Service Academies and ROTC Research Associates (SARRA) | Los Alamos National Laboratory | Los Alamos, NM | https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates | lanl-undergrad page |
+| in | llnl-veteran-military | Veteran and Military Programs | Lawrence Livermore National Laboratory | Livermore, CA | https://st.llnl.gov/opportunities/vet-military-programs | llnl-internships page |
+| in | sps-llnl-physics-ed | SPS intern at Lawrence Livermore National Laboratory (physics education) | Society of Physics Students and LLNL | Several sites | https://students.aip.org/careers/internships/lawrence-livermore-national-laboratory-ai-laboratory-guide-for-physics-with-smartphones-intern | sps-internships page. One SPS application |
+| in | sps-stsci | SPS intern at the Space Telescope Science Institute | Society of Physics Students and STScI | Baltimore, MD | https://students.aip.org/careers/internships/space-telescope-science-institute-intern | sps-internships page. One SPS application |
+| in | wisc-mrsec | REU in Materials | University of Wisconsin-Madison MRSEC | Madison, WI | https://reumaterials.mrsec.wisc.edu/ | wisc-srop page. SROP portal |
+| in | illinois-remat | REMAT REU | University of Illinois Urbana-Champaign | Urbana, IL | https://remat.illinois.edu/ | illinois-mrsec page. One portal with I-MRSEC |
+| in | cornell-cbb | Center for Bright Beams summer program | Cornell University | Ithaca, NY | http://www.cbb.cornell.edu/ | cornell-classe page. Accelerator physics |
+| in | byu-fri | Fletcher Research Internship (FRI) | Brigham Young University | Provo, UT | https://reu.byu.edu/home | pilot review. Common form with the BYU REU |
+| in | pennstate-mrsec | MRSEC REU (with the Physics REU) | Pennsylvania State University | University Park, PA | https://sites.psu.edu/physicsreu/ | pennstate-physics pages name two REU programs |
+| in | seti-cc-internship | Community College Internships | SETI Institute | Mountain View, CA | https://www.seti.org/education/community-college-internship/ | seti-institute page |
+| in | seti-nccn | NASA Community College Network (NCCN) | SETI Institute | Mountain View, CA | https://www.seti.org/education/nccn/ | seti-institute page. Summer research role to confirm |
+| in | nasa-pathways | Pathways Internships | NASA | Several sites | https://www.nasa.gov/careers/pathways/ | nasa-internships page. Federal hiring track through USAJOBS |
+| in | caltech-surfjpl | SURF@JPL | California Institute of Technology and JPL | Pasadena, CA | https://sfp.caltech.edu/undergraduate-research/programs/surfjpl | caltech-wave page menu |
+| in | caltech-vurp | Visiting Undergraduate Research Program (VURP) | California Institute of Technology | Pasadena, CA | https://sfp.caltech.edu/undergraduate-research/programs/vurp | caltech-wave page menu |
+| in | gsu-undergrad-research | Undergraduate summer research | Georgia State University | Atlanta, GA | https://physics-astro.gsu.edu/undergraduate-research/ | gsu-astro page. GSU and nearby universities |
+| in | ohiostate-cem-cc | Community College Research Program | Ohio State University Center for Emergent Materials | Columbus, OH | https://cem.osu.edu/undergraduates/community-college | ohiostate-cem page |
+| in | aapm-startup | Startup Fellowships (SUFP and DREAM) | American Association of Physicists in Medicine | Several sites | https://aapm.secure-platform.com/gaf/page/SFP | aapm-sfp page. New for 2027, apply through SUFP or DREAM |
+
 ## Needs a human
 
 Sites that refused automated reading or could not be read. Per the rule, a domain that answered 403 or 429 got no further requests. No retries after a 403.

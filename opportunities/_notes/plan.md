@@ -41,6 +41,14 @@ Saxon, 2026-11-06:
 - Decoder and explanation pages later. Saxon collects notes on confusing parts and asks others.
 - His old statements: private until he has reviewed them. Never put them in this public repo for review.
 
+Saxon, 2026-12-02:
+
+- Err on the side of giving students the information. A program that is unclear, paused or possibly
+  ending is listed, not held back: a student who never sees it never gets the chance to apply.
+- Every distinct program gets its own row, even when it shares an application or links with another,
+  because a student may notice their fit from one description and not the other.
+- knac-astro is listed (open only to students at its member colleges, which its note says).
+
 Lead and advisor, at Saxon's request, 2026-11-10:
 
 - One workbook that is both the reference and the tracker, in Google Sheets only (no separate .xlsx).
@@ -139,9 +147,8 @@ site (`catholic-physics`), a page named for last year (`ohiostate-physics`), an 
 year, every flag, that each apply link lands where the application starts, any field filled that the page
 does not state, and the note. The brief and the link picker are tuned from that before the waves.
 
-**Open question for Saxon:** `usual_deadline` and `applies_via` are required on verified rows, so a
-program whose pages show no date at all cannot be verified. Keep such programs off the CSV until a date
-appears, or allow a null usual deadline on verified rows?
+**Answered by Saxon, 2026-12-02:** list them. `usual_deadline` and `applies_via` may be null on a
+verified row. Only a row with no readable pages (no host, location, status, kind or area) stays held.
 
 ### Step 3 waves (planned 2026-12-02)
 
