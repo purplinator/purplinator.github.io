@@ -148,14 +148,14 @@ Reader batches from `--plan-batches 200`, four per wave. Batch files are `source
 | b02 | 1 | noirlab-chile, lsu-physics | done | done | 2026-12-02 |
 | b03 | 1 | cfa-solar, cfa-astro, mariamitchell-astro, ohiostate-cem | done | done | 2026-12-02 |
 | b04 | 1 | maglab-reu, rochester-physics, rochester-optics, ndsu-per | done | done | 2026-12-02 |
-| b05 | 2 | minnesota-physics, nasa-space-grant, colorado-jila, colorado-solar | | | |
-| b06 | 2 | nist-surf, rit-multimessenger, rit-dber, southcarolina-physics | | | |
-| b07 | 2 | ucdavis-physics, stsci-sasp, njit-spaceweather, ucsc-lamat | | | |
-| b08 | 2 | seti-institute, cornell-astro, cornell-classe, rutgers-physics, rutgers-rise, marshall-mathphysics | | | |
-| b09 | 3 | miami-physics, doe-cci, iastate-launch, doe-mlef | | | |
-| b10 | 3 | bhsu-underground, illinois-physics, illinois-mrsec, utah-physics, toledo-physics | | | |
-| b11 | 3 | arkansas-physics, notredame-physics, gsu-astro, wooster-physics, lpi-intern | | | |
-| b12 | 3 | northwestern-ciera, unm-physics, wisconsin-astro, wisc-srop, florida-gravity-ireu, florida-astro, florida-physics, mit-haystack | | | |
+| b05 | 2 | minnesota-physics, nasa-space-grant, colorado-jila, colorado-solar | done | done | 2026-12-02 |
+| b06 | 2 | nist-surf, rit-multimessenger, rit-dber, southcarolina-physics | done | done | 2026-12-02 |
+| b07 | 2 | ucdavis-physics, stsci-sasp, njit-spaceweather, ucsc-lamat | done | done | 2026-12-02 |
+| b08 | 2 | seti-institute, cornell-astro, cornell-classe, rutgers-physics, rutgers-rise, marshall-mathphysics | done | done | 2026-12-02 |
+| b09 | 3 | miami-physics, doe-cci, iastate-launch, doe-mlef | done | done | 2026-12-02 |
+| b10 | 3 | bhsu-underground, illinois-physics, illinois-mrsec, utah-physics, toledo-physics | done | done | 2026-12-02 |
+| b11 | 3 | arkansas-physics, notredame-physics, gsu-astro, wooster-physics, lpi-intern | done | done | 2026-12-02 |
+| b12 | 3 | northwestern-ciera, unm-physics, wisconsin-astro, wisc-srop, florida-gravity-ireu, florida-astro, florida-physics, mit-haystack | done | done | 2026-12-02 |
 | b13 | 4 | georgetown-physics, duke-tunl, queensborough-physics, llnl-summer-scholar, uah-heliophysics, yale-hoffleit | | | |
 | b14 | 4 | etamu-physics, berkeley-seti, berkeley-assure, indiana-physics, kentucky-physics, ucsb-physics, virginiatech-neutrino, montanastate-solar, oklahoma-physics | | | |
 | b15 | 4 | washingtonstate-physics, utexas-astro, kansas-physics, gatech-physics, howard-physics, umich-cern, coe-spectroscopy, knac-astro, umd-trend, bu-physics, kstate-physics, aapm-dream, sps-internships, vcu-magnetics, lehigh-physics, lanl-undergrad | | | |

@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import html
 import html.parser
 import json
@@ -223,6 +224,11 @@ class Domain:
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT, context=SSL_CONTEXT) as r:
                 body = r.read(MAX_BYTES)
+                if body[:2] == b"\x1f\x8b":  # gzip sent without a Content-Encoding header (iaspacegrant.org)
+                    try:
+                        body = gzip.decompress(body)
+                    except (OSError, EOFError):
+                        pass
                 if not robots and (r.status == 202 or BOT_CHECK.search(body[:20000].decode("utf-8", "replace"))):
                     self.stopped = f"HTTP {r.status} with a bot check"
                     return 0, url, b"bot check page (HTTP 202 or a challenge)", ""
