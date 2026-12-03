@@ -4,16 +4,21 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-02, late):** Steps 1 and 2 done. Pilot and wave 1 (b01 to b04, plus the re-read
-`w1-extra`) read, checked by Opus, corrected and merged: `programs.yml` has 26 entries, 18 verified.
-All 135 `in` programs are fetched once. 33 are on `capture-list.md` for Saxon (bot walls, refusals,
-timeouts, no address), including msu-physics. Next: waves 2 to 4 from the table under step 3, the same
-way: readers write `b<NN>.yml`; `merge_programs.py --sheet` makes evidence sheets; one Opus checker per
-two batches, told to look for 2027 dates without a year and for fields filled without support; the lead
-applies corrections, merges with `--write`, ticks the table, commits. Open for Saxon after the waves: NRAO
-NAC (its page now redirects to NRAO's student programs index, so likely ended), BYU FRI and Penn State
-MRSEC as new rows, DACA students in the citizenship flag (Caltech WAVE admits them). Defaults: no-date
-programs stay held, umbrella pages are one held row.
+**Status (2026-12-02, night):** Steps 1 and 2 done. Step 3 reading done: pilot and waves 1 to 4 (b01 to
+b16, plus `w1-extra`) read by Sonnet, checked by Opus (one checker per two batches, one each for b15 and
+b16), corrected by the lead and merged. `programs.yml` has 103 entries, 76 verified; 27 are held unverified
+because their saved pages give no date or no way to apply (`check_programs.py --no-net` lists them). The
+lead's rulings in these waves are in each batch's `review` lines: a date whose year no two-sentence quote
+carries leaves `deadline` null (ucsc-lamat, minnesota-physics, kentucky-physics); the fall-enrollment rule
+is worded "Must still be an undergraduate in the fall after the program." with no year; a review start
+with no deadline is "rolling" (oklahoma-physics). `fetch_program_pages.py` now unpacks gzip sent without a
+Content-Encoding header (iastate-launch refetched). 33 programs are still on `capture-list.md` for Saxon.
+Next: the live link pass (`check_programs.py` without `--no-net`), then step 3b. Open for Saxon: NRAO NAC
+(likely ended), BYU FRI and Penn State MRSEC as new rows, DACA students in the citizenship flag;
+knac-astro admits only students at its member colleges (list it?); RISE vs RiSE at Rutgers (one program?);
+umbrella pages that name programs which may deserve rows (lanl-undergrad: LANL Scholars, SARRA; wisc-srop:
+the MRSEC REU; sps-internships: ten sites); yale-hoffleit's page names a "2026" fellowship opening
+November 15, 2026. Defaults: no-date programs stay held, umbrella pages are one held row.
 
 ## Goal
 
@@ -156,10 +161,10 @@ Reader batches from `--plan-batches 200`, four per wave. Batch files are `source
 | b10 | 3 | bhsu-underground, illinois-physics, illinois-mrsec, utah-physics, toledo-physics | done | done | 2026-12-02 |
 | b11 | 3 | arkansas-physics, notredame-physics, gsu-astro, wooster-physics, lpi-intern | done | done | 2026-12-02 |
 | b12 | 3 | northwestern-ciera, unm-physics, wisconsin-astro, wisc-srop, florida-gravity-ireu, florida-astro, florida-physics, mit-haystack | done | done | 2026-12-02 |
-| b13 | 4 | georgetown-physics, duke-tunl, queensborough-physics, llnl-summer-scholar, uah-heliophysics, yale-hoffleit | | | |
-| b14 | 4 | etamu-physics, berkeley-seti, berkeley-assure, indiana-physics, kentucky-physics, ucsb-physics, virginiatech-neutrino, montanastate-solar, oklahoma-physics | | | |
-| b15 | 4 | washingtonstate-physics, utexas-astro, kansas-physics, gatech-physics, howard-physics, umich-cern, coe-spectroscopy, knac-astro, umd-trend, bu-physics, kstate-physics, aapm-dream, sps-internships, vcu-magnetics, lehigh-physics, lanl-undergrad | | | |
-| b16 | 4 | tcu-physics, tamu-cyclotron, washu-physics, utdallas-physics, ucf-creol, cmu-physics, asu-cxfel, okstate-physics | | | |
+| b13 | 4 | georgetown-physics, duke-tunl, queensborough-physics, llnl-summer-scholar, uah-heliophysics, yale-hoffleit | done | done | 2026-12-02 |
+| b14 | 4 | etamu-physics, berkeley-seti, berkeley-assure, indiana-physics, kentucky-physics, ucsb-physics, virginiatech-neutrino, montanastate-solar, oklahoma-physics | done | done | 2026-12-02 |
+| b15 | 4 | washingtonstate-physics, utexas-astro, kansas-physics, gatech-physics, howard-physics, umich-cern, coe-spectroscopy, knac-astro, umd-trend, bu-physics, kstate-physics, aapm-dream, sps-internships, vcu-magnetics, lehigh-physics, lanl-undergrad | done | done | 2026-12-02 |
+| b16 | 4 | tcu-physics, tamu-cyclotron, washu-physics, utdallas-physics, ucf-creol, cmu-physics, asu-cxfel, okstate-physics | done | done | 2026-12-02 |
 
 ### 3b. The watcher (right after step 3, added 2026-11-10)
 
