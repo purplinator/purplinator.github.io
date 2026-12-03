@@ -5,10 +5,10 @@ behind the direction. The schema itself lives in the header of `opportunities/re
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
 **Status (2026-12-02, late night):** Steps 1 and 2 done. Step 3 reading done for every saved program:
-waves 1 to 4 (b01 to b16), re-reads r01 and r02, and 16 new rows (n01 to n04) for distinct programs named
+waves 1 to 4 (b01 to b16), re-reads r01 and r02, and 15 new rows (n01 to n04) for distinct programs named
 on saved pages, all checked by Opus and merged. `programs.yml` has 118 entries, 117 verified. Saxon
 decided on 2026-12-02 to list programs whose pages give no date (see Decided), so only nrao-nac, whose
-page is gone, stays held. Of the 22 programs the survey proposed (`new-rows.md`), 6 were dropped as not
+page is gone, stays held. Of the 22 programs the survey proposed (`new-rows.md`), 7 were dropped as not
 summer programs a student can apply to; candidates.md gives each reason. `rise-investigation.md`:
 Rutgers RISE and RiSE are one program. `fetch_program_pages.py` now unpacks unlabelled gzip and keeps a
 line repeated within one page (the old rule hid wisc-mrsec's deadline and a SURF@JPL citizenship rule; a
