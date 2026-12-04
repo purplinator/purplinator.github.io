@@ -532,27 +532,42 @@ def ingest(pid: str, file: Path, source: str, date: str | None) -> int:
     raw = file.read_text()
     m = re.search(r"```html\n(.*?)(```|\Z)", raw, re.S)  # a page source pasted into markdown
     body = (m.group(1) if m else raw).encode()
-    n = max([r["n"] for r in manifest["pages"]] + [-1]) + 1
     day = date or dt.date.fromtimestamp(os.path.getmtime(file)).isoformat()
+    rec = ingest_body(pid, body, source, f"{day}T00:00:00", file.name, manifest)
+    print(f"{pid}: page {rec['n']} from {file.name}, {rec['text_chars']} characters of text, dated {day}")
+    return 0
+
+
+def ingest_body(pid: str, body: bytes, source: str, when: str, label: str,
+                manifest: dict | None = None) -> dict:
+    """Save one page a person got in a browser (Saxon's file, or capture_pages.py's copy)
+    as the program's next manual page, and rebuild its reading.txt. Returns the record."""
+    folder = PAGES / pid
+    folder.mkdir(parents=True, exist_ok=True)
+    mf = folder / "manifest.json"
+    if manifest is None:
+        manifest = json.loads(mf.read_text()) if mf.exists() else {
+            "id": pid, "main": source, "pages": [], "links_not_fetched": [], "problems": []}
+    n = max([r["n"] for r in manifest["pages"]] + [-1]) + 1
     rec, _, _ = save_page(folder, n, source, 200, source, body, "text/html", "manual")
-    rec["fetched_at"] = f"{day}T00:00:00"
-    rec["captured_from"] = file.name
+    rec["fetched_at"] = when
+    rec["captured_from"] = label
     txt = folder / rec["file"]
     txt.write_text(re.sub(r"^FETCHED: .*$", f"FETCHED: {rec['fetched_at']} (saved by hand)",
                           txt.read_text(), count=1, flags=re.M))
     manifest["pages"].append(rec)
     mf.write_text(json.dumps(manifest, indent=2))
     build_reading(folder, manifest)
-    print(f"{pid}: page {n} from {file.name}, {rec['text_chars']} characters of text, dated {day}")
-    return 0
+    return rec
 
 
 def write_capture_list(all_results: dict[str, dict], missing_url: list[str]):
     lines = ["# Pages to capture by hand", "",
-             f"Made by scripts/fetch_program_pages.py on {dt.date.today()}. For each line, open the "
-             "page in a normal browser and save it (File, Save Page As, \"Web Page, HTML Only\", or "
-             "copy the page source) as the file named, inside `opportunities/_notes/sources/pages/<id>/`. "
-             "Tick the box when done.", ""]
+             f"Made by scripts/fetch_program_pages.py on {dt.date.today()}. The quick way: "
+             "`uv run python scripts/capture_pages.py` opens each page in your browser, and one "
+             "click on its bookmark saves the page and ticks its box (`--bookmark` once, first, "
+             "to install the bookmark). By hand: save the page (File, Save Page As, \"Web Page, "
+             "HTML Only\") and add it with `fetch_program_pages.py --ingest <id> <file> --source <url>`.", ""]
     for pid in sorted(all_results):
         m = all_results[pid]
         main_ok = any(p["role"] in ("main", "manual") and p["status"] == 200 for p in m["pages"])

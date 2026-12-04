@@ -4,7 +4,7 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-03):** Steps 1 and 2 done. Step 3 reading done for every saved program: waves 1 to 4
+**Status (2026-12-04):** Steps 1 and 2 done. Step 3 reading done for every saved program: waves 1 to 4
 (b01 to b16), re-reads r01 and r02, 15 new rows (n01 to n04) for distinct programs named on saved pages,
 and 24 more (m01 to m05): 14 of the 15 materials, optics and space-science REUs Saxon added on 2026-12-03
 (uw-imod needs a person), BU's nanomanufacturing REU, which shares bu-biophotonics' application, 7
@@ -15,12 +15,153 @@ from NSF's REU site list, but their pages do not call them NSF REUs, so their ki
 `refusals.md` answers Saxon's question of 2026-12-03 on why sites refused the script. Since then the
 never-ask list is per host, the fetch script carries one missing intermediate certificate
 (`scripts/certs/`), and a redirect with no Location stops it as a bot check. 23 programs need a person's
-visit (`capture-list.md` lists 24, but coe-spectroscopy is already read). Next: the live link pass
-(`check_programs.py` without `--no-net`), then step 3b. Open for Saxon: the capture list, whether to build
-a capture helper that ingests the page he has open in his browser, and CELL-MET (BU's cardiac tissue
-REU), left out as biomedical engineering. The 8 SPS policy, outreach and history positions stay under
+visit, all unticked on `capture-list.md` (coe-spectroscopy, already read, is ticked).
+`scripts/capture_pages.py` (2026-12-04) makes each visit one click: it opens the page in Saxon's browser,
+and a bookmark copies the page as shown for the helper to save. Next: Saxon's capture run, then a reading
+wave for those pages. Without waiting for it: the live link pass (`check_programs.py` without
+`--no-net`), then step 3b. Open for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical
+engineering, and whether a dated Internet Archive copy of a program's own page may serve as a source
+(`refusals.md`, last section). The 8 SPS policy, outreach and history positions stay under
 sps-internships, and the Breakthrough Listen sites in Europe wait with the other international programs
 (Later).
+
+## Goal
+
+A free resource on saxonstockton.com that helps undergraduates find physics and astronomy summer research
+programs and build their applications. It grew out of Juan Cabanela's list (MSU Moorhead, last updated
+2023-02-23, gone by July 2024; last good copy at
+https://web.archive.org/web/20230927051031/http://jupyter.mnstate.edu/reulist/) but is not a copy of it.
+Saxon's three problems from applying himself: program and application information buried on department
+sites, tracking applications and deadlines, and understanding what programs ask for.
+
+## Decided (do not re-decide without Saxon)
+
+Saxon, 2026-11-06:
+
+- Direct links approach: store where things are (apply, eligibility, projects pages), not what they say.
+- Spreadsheet first, so students have a usable reference as soon as possible.
+- Non-citizens: a tag on each program, nothing more for now.
+- Scope: physics and astronomy NSF REUs, national labs, NASA. The schema stays open to more kinds.
+- Data before page and UX changes.
+- Decoder and explanation pages later. Saxon collects notes on confusing parts and asks others.
+- His old statements: private until he has reviewed them. Never put them in this public repo for review.
+
+Saxon, 2026-12-02:
+
+- Err on the side of giving students the information. A program that is unclear, paused or possibly
+  ending is listed, not held back: a student who never sees it never gets the chance to apply.
+- Every distinct program gets its own row, even when it shares an application or links with another,
+  because a student may notice their fit from one description and not the other.
+- knac-astro is listed (open only to students at its member colleges, which its note says).
+
+Saxon, 2026-12-03:
+
+- Add the materials, optics and space-science REUs. The scope may widen further later.
+- DACA: no separate field or rule. Few programs mention DACA. The `noncitizens` flag records what a
+  page says: a page that names DACA recipients among those who may apply makes it true (aapm-dream).
+- Refusals: asked whether bot walls could be worked around. The lead's answer, in `refusals.md`: no
+  script gets past a robots.txt rule, a challenge, a CAPTCHA or a firewall (the 2026-11-10 rule stands).
+  Our own blocks were narrowed to the hosts that refuse, moved addresses were found, and a person's
+  visit covers the rest. Saxon asked for a helper to make those visits fast: `scripts/capture_pages.py`
+  (built 2026-12-04).
+
+Lead and advisor, at Saxon's request, 2026-11-10:
+
+- One workbook that is both the reference and the tracker, in Google Sheets only (no separate .xlsx).
+- `programs.yml` is the only source. A script writes `data/summer-programs.csv`, which is committed and
+  published on the site. The Sheet's Programs tab reads it with IMPORTDATA, so the master and every
+  student copy stay current. The CSV is never edited by hand. It is not built in CI, so a data problem
+  can never block a Lab Help deploy. `check_programs.py` will fail if the committed CSV is out of date.
+- Entries with `last_verified: null` never reach the CSV.
+- The CSV URL is `https://saxonstockton.com/data/summer-programs.csv`, outside `/opportunities/` because
+  that folder name is still a working title and this URL is permanent.
+- Permanent once published: the CSV URL, the CSV header names (new columns are only appended), and every
+  `id`. Students' sheets look programs up by id and by header text, never by row or column position.
+- Letters are tracked as a grid inside "My applications", not a separate long table.
+- Formulas use INDEX/MATCH, not XLOOKUP, so a downloaded Excel copy still works.
+
+## Rules that hold everywhere
+
+- `last_verified` is the day the program's own pages were fetched (the oldest fetch among the pages its
+  evidence cites; for a page Saxon saved by hand, the day he saved it). The merge script sets it, never
+  an agent. A search result or an aggregator is never a source.
+- Unknown is null. Never guess a deadline, a flag or a link.
+- Never flood a domain (Saxon, 2026-11-10). Every script and every agent that fetches pages sends at
+  most one request every 3 seconds to any one domain, never two at once to the same domain, identifies
+  itself as the saxonstockton.com link check, and stops asking a domain that answers 403 or 429 (that
+  page goes to "needs a human", no retries). Parallel agents are split by domain, so two agents never work
+  the same domain at once. `check_programs.py` enforces this in code (`--gap`, 3 seconds minimum).
+- Never store stipend, housing, letter count or statement prompts. Link to the program.
+- Notes are one factual line in our own words. Never copy Juan's descriptions or anyone else's.
+- At the August 1 rollover: bump `summer`, clear `deadline`, `season_note` and `source_url`. Remove an
+  entry only then, never mid-season.
+- Nothing is committed, pushed, published or shared without Saxon's go-ahead. Every page under
+  `opportunities/` stays `draft: true` until he says to publish (see `opportunities/_metadata.yml`).
+- Anything written in his name (page text, the How to use tab) follows `~/TCU/voice-card.md` and is
+  scaffolding for him to rewrite. Run `python collab/voice_check.py <file> --tells` from `~/TCU`.
+
+## Steps
+
+### 1. Fields (done 2026-11-10, waiting on Saxon's review)
+
+Schema in the header of `opportunities/reu/programs.yml`. Five seed rows migrated, all unverified.
+`scripts/check_programs.py` rewritten: unknown keys, id slugs and duplicates, vocabularies, true/false/null
+flags, date and usual-deadline forms, required fields on verified rows, source_url with a deadline, all
+five link fields (403 and 429 are warnings), `--file` for testing. `_reu.ejs` updated for `season_note` and
+`location`. Page and UX work is step 6, not here.
+
+### 2. Candidate list (one agent, then Saxon)
+
+Gather names only, no details: physics and astronomy sites on NSF's REU search
+(https://www.nsf.gov/funding/initiatives/reu/search), national lab programs (DOE SULI and the labs' own
+undergraduate programs), NASA internships (the NASA Gateway and center programs such as JPL), and the
+non-NSF programs in Juan's 2023 copy above. Output: `opportunities/_notes/candidates.md`, a table per
+kind with name, host, main page URL and a proposed id, plus counts. Saxon marks what is in or out before
+step 3. Expect 60 to 90.
+
+### 3. Verify (fetch once, read offline, check, merge)
+
+Agreed with Saxon on 2026-11-11, reviewed by the advisor the same day.
+
+1. **Fetch, no AI.** `scripts/fetch_program_pages.py` downloads each `in` program's main page and up to
+   four linked pages (links in the page's main content first, then under its own folder; on shared hosts
+   such as sites.google.com only inside the site's folder). It keeps link targets in the text, converts
+   PDFs with `pdftotext`, and writes `sources/pages/<id>/reading.txt`, all of a program's pages in one
+   file with repeated menu lines dropped. Politeness is in the code: one request per 3 seconds per
+   registrable domain, robots.txt with our own user agent and any longer Crawl-delay, a 403, 429, 202
+   or bot-check page stops the domain for the run, portals and forms (ETAP, STEM Gateway, Google Forms)
+   are never fetched, and the domains in `HUMAN_ONLY` (they refused us in step 2) are never asked again.
+   Pilot programs are fetched first, the rest just before their wave, so no site is fetched twice and
+   dates stay fresh.
+2. **Saxon's capture list.** Pages the script cannot get go to `capture-list.md`. He saves each as HTML
+   (File, Save Page As, "Web Page, HTML Only"), including the page that states the deadline, and
+   `--ingest <id> <file> --source <address> --date <day>` adds it to the program's folder.
+3. **Read, Sonnet, no web tools.** Agents follow `step3-brief.md`. Batches are sized by the bytes of
+   `reading.txt` (about 200 KB each), and all of a domain's programs go to one agent:
+   `fetch_program_pages.py --plan-batches 200` prints them for every saved program not yet in a batch.
+   A full run skips programs already saved, so no site is fetched twice (`--refetch` overrides). Each writes
+   `sources/batches/<name>.yml`: the schema fields plus `evidence` (a word-for-word quote and page number
+   for the deadline, which must name its year, for every true or false flag, for any status but unknown,
+   for `season_note`, and for `usual_deadline` when there is no deadline), `review` and `wanted`.
+4. **Mechanical check.** `scripts/merge_programs.py <batch>` refuses an entry whose quote is not on the
+   page it names, whose links are not on the saved pages, whose id is not an `in` row, or whose note
+   carries contact details. It sets `last_verified` and `source_url` itself, writes entries as text in
+   schema order (the header and comments survive), will not replace a verified entry without
+   `--replace-verified` and a printed diff, and writes nothing unless `check_programs.py --no-net` passes.
+5. **Judgment check, Opus, a different agent, `step3-check-brief.md`.** `merge_programs.py <batch>
+   --sheet` first writes `<batch>-evidence.md`, each quote inside the page text around it (about a
+   tenth of the pages' size), so the checker reads whole pages only for its re-reads. For every batch: does each quote support its value (every
+   deadline and every flag), plus a full re-read of about 15 percent of entries against `reading.txt`.
+   Nobody signs off their own batch.
+6. **Merge.** The lead runs `merge_programs.py --write`, then one live link pass
+   (`check_programs.py` without `--no-net`) after the last wave.
+
+**Pilot first** (10 programs, two agents): known answers `columbia-plasma` and `aapm-sfp`, a Google Sites
+site (`catholic-physics`), a page named for last year (`ohiostate-physics`), an umbrella page
+(`llnl-internships`), an ended award (`stonybrook-physics`), an ETAP site (`byu-physics`), a shared host
+(`pennstate-physics`), `doe-suli` and `nasa-internships`. Saxon checks against the live pages: the deadline
+year, every flag, that each apply link lands where the application starts, any field filled that the page
+does not state, and the note. The brief and the link picker are tuned from that before the waves.
 
 **Answered by Saxon, 2026-12-02:** list them. `usual_deadline` and `applies_via` may be null on a
 verified row. Only a row with no readable pages (no host, location, status, kind or area) stays held.

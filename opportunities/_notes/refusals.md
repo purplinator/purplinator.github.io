@@ -32,3 +32,31 @@ A person visiting the page is what those sites allow. So the work that stays aut
 Saxon's visits fast (see the plan's status line for the capture tool), fixing our own side (per-host
 blocks, moved addresses, certificate chains), and, if Saxon wants, asking a site's webmaster to let the
 link check through. Cloudflare lets a site owner allow a named bot.
+
+## Why search engines get through (Saxon asked, 2026-12-04)
+
+Site owners let search crawlers in on purpose, because search brings them visitors. Cloudflare and the
+other services do not take a crawler's word for its name. They check that a request calling itself
+Googlebot comes from Google's published addresses, or, newer, that it carries Google's cryptographic
+signature. A script that calls itself Googlebot from anywhere else is caught as a fake and treated worse
+than an honest unknown bot, and it would be impersonation besides.
+
+What can be borrowed honestly:
+
+1. Behave the way welcome crawlers behave. The fetch script already names itself, honours robots.txt,
+   goes slowly and stops at a refusal. The missing piece is a public page about the link check, with
+   its address in the user agent. That page is what a webmaster reads before allowing a bot, and it
+   needs the site live.
+2. Apply to be a verified bot. Cloudflare takes applications from bots that identify themselves
+   honestly and behave well, proven by fixed addresses or by signed requests (Web Bot Auth). Signed
+   requests suit the watcher, which runs from GitHub's changing addresses. Whether Cloudflare would
+   approve a one-person link check is not known, and approval reaches only the sites on Cloudflare
+   whose settings admit verified bots, about 13 of the 23 programs. The plain firewalls, Imperva,
+   Sucuri and robots.txt would still say no.
+3. Read the copy a welcome crawler already made. The Internet Archive's Wayback Machine keeps dated
+   copies of public pages, and its lookup service allows polite scripted use. A copy is the program's
+   own page as of a date, not a summary, but it can be months old, so it serves only when its date
+   falls inside the season, and the row's `last_verified` would be the copy's date. The plan's rule
+   that a search result or aggregator is never a source makes this Saxon's call. The lookup service
+   answered HTTP 502 to every request on 2026-12-04, so how many of the 23 have usable copies is not
+   yet known.
