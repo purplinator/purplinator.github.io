@@ -77,6 +77,10 @@ try:
     SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
     SSL_CONTEXT = ssl.create_default_context()
+# Intermediates that some sites leave out of their chains (see the file's header).
+_EXTRA = Path(__file__).parent / "certs" / "intermediates.pem"
+if _EXTRA.exists():
+    SSL_CONTEXT.load_verify_locations(cafile=str(_EXTRA))
 
 # Links worth following (matched against link text and address, lowercased).
 FOLLOW = re.compile(
@@ -101,9 +105,17 @@ PORTALS = re.compile(r"etap\.nsf\.gov|stemgateway|intern\.nasa\.gov|zintellect|"
                      r"qualtrics|formstack|jotform|//apply\.|/register", re.I)
 # Domains or hostnames that answered 403, 429 or a bot check in step 2 (the
 # "Needs a human" table in candidates.md). Never asked again: Saxon saves them.
-HUMAN_ONLY = {"columbia.edu", "umich.edu", "nau.edu", "wvu.edu", "jpl.nasa.gov", "amnh.org",
-              "aps.org", "lacc.edu", "ucmerced.edu", "princeton.edu", "aapm.org", "nsf.gov",
-              "msu.edu"}
+# Domains (and their subdomains) that refused us, never asked again. Narrowed on
+# 2026-12-03 after one diagnostic request per host: nevis.columbia.edu,
+# in.nau.edu, gwac.wvu.edu and two umich.edu hosts answer scripts normally.
+HUMAN_ONLY = {"jpl.nasa.gov", "amnh.org", "aps.org", "lacc.edu", "ucmerced.edu", "aapm.org",
+              "nsf.gov", "msu.edu", "internships.fnal.gov", "jlab.org", "imod-stc.org",
+              "reumolbiophysics.princeton.edu", "bannekerinstitute.fas.harvard.edu",
+              "fusion.columbia.edu", "carnegiescience.edu", "mrsec.columbia.edu",
+              "picasso-reu.engin.umich.edu"}
+# Exact hosts only (their subdomains may differ): lsa.umich.edu sits behind a
+# Cloudflare challenge, reu.physics.lsa.umich.edu does not.
+HUMAN_ONLY_HOSTS = {"lsa.umich.edu", "www.lsa.umich.edu"}
 # Hosts shared by many unrelated sites: there, "the same site" means the same
 # path prefix, never the whole host.
 SHARED_HOSTS = {"sites.google.com", "sites.psu.edu", "github.io", "wordpress.com"}
@@ -236,6 +248,9 @@ class Domain:
         except urllib.error.HTTPError as e:
             if not robots and e.code in (403, 429):
                 self.stopped = f"HTTP {e.code}"
+            elif not robots and 300 <= e.code < 400 and not e.headers.get("Location"):
+                # A redirect to nowhere is a firewall's challenge (Sucuri answers 307 so).
+                self.stopped = f"HTTP {e.code} with no Location, a bot check"
             return e.code, url, b"", ""
         except Exception as e:  # timeouts, DNS, TLS
             return 0, url, type(e).__name__.encode(), ""
@@ -258,7 +273,7 @@ def host_key(url: str) -> tuple[str, str]:
 
 def human_only(url: str) -> bool:
     host = host_key(url)[1]
-    return any(host == d or host.endswith("." + d) for d in HUMAN_ONLY)
+    return host in HUMAN_ONLY_HOSTS or any(host == d or host.endswith("." + d) for d in HUMAN_ONLY)
 
 
 def site_root(url: str) -> tuple[str, str]:

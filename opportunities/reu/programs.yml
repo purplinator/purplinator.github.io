@@ -2845,3 +2845,555 @@
   last_verified: 2026-12-02
   note: "Summer research on recyclable thermoset polymers and composites, applied for through the Illinois MRSEC REU application."
   source_url: https://mrsec.illinois.edu/reu-program
+
+- id: psu-2d-materials
+  title: "2DCC/Nanofab Undergraduate Summer Research Program"
+  host: "Penn State Materials Research Institute"
+  location: "University Park, PA"
+  deadline: null
+  usual_deadline: "rolling"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://www.mri.psu.edu/2d-crystal-consortium/outreach/research-experience-undergraduate-reu-program/application-form
+  eligibility_url: https://www.mri.psu.edu/core-research-facilities/2d-crystal-consortium/education-training/2dccnanofab-undergraduate-summer
+  projects_url: https://www.mri.psu.edu/2d-crystal-consortium/outreach/reu-program/project-examples
+  url: https://www.mri.psu.edu/core-research-facilities/2d-crystal-consortium/education-training/2dccnanofab-undergraduate-summer
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Small-team research on 2D semiconductors and devices in Penn State's nanofabrication and 2D crystal growth facilities."
+  source_url: null
+
+- id: umich-paris-optics
+  title: "Optics in the City of Light"
+  host: "University of Michigan"
+  location: "Paris, France"
+  deadline: 2027-01-18
+  usual_deadline: "mid January"
+  season_note: "Passport must be valid through December 1, 2027, and in hand by January 18, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [optics]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Current juniors only: must enter the senior year in the fall after the program."
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/7431/opportunity/12128
+  eligibility_url: https://java.engin.umich.edu/ParisREU/page1/
+  projects_url: null
+  url: https://java.engin.umich.edu/ParisREU/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "International physics REU in ultrafast and extreme-light optics, with a week in Ann Arbor then Paris-area laboratories."
+  source_url: https://java.engin.umich.edu/ParisREU/
+
+- id: umich-physics
+  title: "Summer Undergraduate Research Experience in Physics at the University of Michigan"
+  host: "University of Michigan"
+  location: "Ann Arbor, MI"
+  deadline: null
+  usual_deadline: "late January"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [physics-general]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://reu.physics.lsa.umich.edu/apply-now/application-form
+  eligibility_url: https://reu.physics.lsa.umich.edu/apply-now
+  projects_url: https://reu.physics.lsa.umich.edu/projects
+  url: https://reu.physics.lsa.umich.edu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Ten weeks of experimental and theoretical physics research matched to a faculty member across most subfields."
+  source_url: null
+
+- id: umich-shore
+  title: "Michigan Semiconductor Hands-On Research Experience (M-SHORE)"
+  host: "University of Michigan Lurie Nanofabrication Facility"
+  location: "Ann Arbor, MI"
+  deadline: 2027-01-18
+  usual_deadline: "mid January"
+  season_note: "Program runs May 23 to July 31, 2027 and requires full-time availability the whole time."
+  status: confirmed
+  kind: nsf-reu
+  area: [condensed-matter, optics]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Not open to students graduating before the summer."
+  community_college: true
+  apply_url: https://etap.nsf.gov/award/8318/opportunity/12079
+  eligibility_url: https://shorereu.engin.umich.edu/faq/
+  projects_url: https://shorereu.engin.umich.edu/project-descriptions/
+  url: https://shorereu.engin.umich.edu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Cleanroom semiconductor research in quantum photonics and high-temperature or high-voltage devices, for students new to nanofabrication."
+  source_url: https://shorereu.engin.umich.edu/faq/
+
+- id: purdue-physics
+  title: "Research Experience for Undergraduates (REU), Purdue Physics and Astronomy"
+  host: "Purdue University"
+  location: "West Lafayette, IN"
+  deadline: null
+  usual_deadline: "late January"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [physics-general]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://apps.science.purdue.edu/physics/index.php/reu/application/
+  eligibility_url: https://www.physics.purdue.edu/research/reu/
+  projects_url: https://www.physics.purdue.edu/research/reu/research_projects.html
+  url: https://www.physics.purdue.edu/research/reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Ten weeks of faculty-mentored research across particle, condensed matter, nuclear, bio- and astrophysics."
+  source_url: null
+
+- id: ucsd-mrsec
+  title: "Advanced Materials Research Experiences for Undergraduates (REU)"
+  host: "UC San Diego Materials Research Science and Engineering Center"
+  location: "La Jolla, CA"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://mrsec.ucsd.edu/reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Summer schools plus a capstone project in soft, self-assembled and living materials with computational methods."
+  source_url: null
+
+- id: sdmines-metallurgy
+  title: "Back to the Future: Metallurgical Summer Research Program"
+  host: "South Dakota School of Mines and Technology"
+  location: "Rapid City, SD"
+  deadline: null
+  usual_deadline: "mid March"
+  season_note: null
+  status: confirmed
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://www.sdsmt.edu/academics/academic-departments/assets/materials-and-metallurgical-engineering/REU_application_2026_Fillable.pdf
+  eligibility_url: https://www.sdsmt.edu/academics/academic-departments/assets/materials-and-metallurgical-engineering/REU_application_2026_Fillable.pdf
+  projects_url: null
+  url: https://met.sdsmt.edu/backtothefuture
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Metals and materials research with historical and artistic angles, including archaeometallurgy, corrosion and biomaterials."
+  source_url: null
+
+- id: cleveland-softmatter
+  title: "Soft Matter REU at Cleveland State University"
+  host: "Cleveland State University"
+  location: "Cleveland, OH"
+  deadline: null
+  usual_deadline: "mid February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter, biophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://forms.office.com/r/s5LdU8pXMd
+  eligibility_url: https://artsandsciences.csuohio.edu/physics/soft-matter-reu-csu
+  projects_url: https://artsandsciences.csuohio.edu/physics/reu-available-projects
+  url: https://artsandsciences.csuohio.edu/physics/soft-matter-reu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Ten weeks of interdisciplinary soft matter research: microgels, anisotropic thin films and fluid flow."
+  source_url: null
+
+- id: fsu-sunshine
+  title: "Photochemistry and Photophysics REU at Florida State University"
+  host: "Florida State University"
+  location: "Tallahassee, FL"
+  deadline: null
+  usual_deadline: "mid February"
+  season_note: null
+  status: unknown
+  kind: other
+  area: [optics, condensed-matter]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://www.chem.fsu.edu/reu-application/
+  eligibility_url: null
+  projects_url: https://www.chem.fsu.edu/research-projects/
+  url: http://www.chem.fsu.edu/reu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Chemistry department site on how light interacts with matter, spanning photochemistry, materials and spectroscopy."
+  source_url: null
+
+- id: bu-biophotonics
+  title: "NSF REU Site in Translational Biophotonics"
+  host: "Boston University"
+  location: "Boston, MA"
+  deadline: 2027-03-15
+  usual_deadline: "mid March"
+  season_note: "Applications are accepted from December 15 to March 15."
+  status: confirmed
+  kind: nsf-reu
+  area: [optics, biophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have finished the first year of college by the summer. Must still be an undergraduate in the fall after the program."
+  community_college: true
+  apply_url: https://www.bu.edu/photonics-programs/reu/apply/
+  eligibility_url: https://www.bu.edu/photonics-programs/reu/programs/
+  projects_url: https://www.bu.edu/photonics-programs/reu/projects/
+  url: https://www.bu.edu/photonics-programs/reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Optical technologies that sense disease in cells and tissue, with training in clinical and commercial translation."
+  source_url: https://www.bu.edu/photonics-programs/reu/
+
+- id: wvu-astro
+  title: "Astrophysics & Plasma Physics REU"
+  host: "West Virginia University"
+  location: "Morgantown, WV"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [astrophysics, plasma, space]
+  applies_via: null
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: true
+  apply_url: null
+  eligibility_url: https://gwac.wvu.edu/reu
+  projects_url: https://gwac.wvu.edu/reu/research-2027
+  url: https://gwac.wvu.edu/reu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Two REUs run together, one in astrophysics and one in plasma physics, from lab and space plasmas to pulsars."
+  source_url: null
+
+- id: nau-astro
+  title: "NAU Astronomy REU Program"
+  host: "Northern Arizona University"
+  location: "Flagstaff, AZ"
+  deadline: null
+  usual_deadline: "early February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [astronomy, planetary]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Not open to students graduating before the summer."
+  community_college: null
+  apply_url: https://etap.nsf.gov/award/7541/opportunity/10186
+  eligibility_url: https://in.nau.edu/astro-reu/
+  projects_url: null
+  url: https://in.nau.edu/astro-reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Summer research in astronomy and planetary science at several Flagstaff sites, including a university, USGS and Lowell Observatory."
+  source_url: null
+
+- id: utaustin-mrsec
+  title: "Research Experience for Undergraduates, Center for Dynamics and Control of Materials"
+  host: "University of Texas at Austin"
+  location: "Austin, TX"
+  deadline: 2027-02-02
+  usual_deadline: "early February"
+  season_note: "Expected to run May 25 to July 23, 2027."
+  status: confirmed
+  kind: other
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Sophomores, juniors and non-graduating seniors only, though freshmen with advanced coursework may apply."
+  community_college: null
+  apply_url: https://utexas.qualtrics.com/jfe/form/SV_5BwARFo8I7NR3RY
+  eligibility_url: https://mrsec.utexas.edu/education-outreach/research-experience-undergraduates
+  projects_url: https://mrsec.utexas.edu/education-outreach/research-experience-undergraduates
+  url: https://mrsec.utexas.edu/education-outreach/research-experience-undergraduates
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Interdisciplinary materials research across physics, chemistry, engineering and materials science, run by an NSF materials center."
+  source_url: https://mrsec.utexas.edu/education-outreach/research-experience-undergraduates
+
+- id: colostate-lasers
+  title: "REU in Ultraintense Lasers and High Field Photonics (EUV ERC)"
+  host: "Colorado State University"
+  location: "Several sites"
+  deadline: 2027-01-31
+  usual_deadline: "late January"
+  season_note: "Runs June 1 through August 6, 2027, at Colorado State and UC Berkeley."
+  status: confirmed
+  kind: nsf-reu
+  area: [optics, plasma]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Rising sophomores, juniors and seniors only."
+  community_college: null
+  apply_url: https://colostate.az1.qualtrics.com/jfe/form/SV_9zgHOJXE4gbvhLU
+  eligibility_url: https://lasers.colostate.edu/research-experience-for-undergraduate-students/
+  projects_url: https://lasers.colostate.edu/wp-content/uploads/2026/10/NSF-REU-Research-Project-Descriptions-2027.pdf
+  url: https://lasers.colostate.edu/research-experience-for-undergraduate-students/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Laser and extreme ultraviolet photonics research at two sites, one at Colorado State and one at UC Berkeley."
+  source_url: https://lasers.colostate.edu/research-experience-for-undergraduate-students/
+
+- id: ucsb-mrsec
+  title: "FLAM - Future Leaders in Advanced Materials"
+  host: "University of California, Santa Barbara, Materials Research Laboratory"
+  location: "Santa Barbara, CA"
+  deadline: 2027-02-12
+  usual_deadline: "mid February"
+  season_note: "Runs June 14 to August 13, 2027."
+  status: confirmed
+  kind: other
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://app.smartsheet.com/b/form/01994f8d0c7374c18e48c89523b98214
+  eligibility_url: https://www.mrl.ucsb.edu/education/undergraduate-opportunities/flam
+  projects_url: https://www.mrl.ucsb.edu/education/undergraduate-opportunities/flam/summer-projects-2026
+  url: https://www.mrl.ucsb.edu/education/undergraduate-opportunities/flam
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Nine weeks of materials research with UCSB faculty and graduate mentors, mostly in materials, engineering and chemistry."
+  source_url: https://www.mrl.ucsb.edu/education/undergraduate-opportunities/flam
+
+- id: unh-earth-space
+  title: "Earth, Oceans, and Space REU Program (Sensors in Earth, Oceans, and Space Science)"
+  host: "University of New Hampshire, Institute for the Study of Earth, Oceans, and Space"
+  location: "Durham, NH"
+  deadline: null
+  usual_deadline: "early February"
+  season_note: null
+  status: cancelled
+  kind: nsf-reu
+  area: [space]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: null
+  eligibility_url: https://eos.unh.edu/opportunities/earth-oceans-space-reu-program
+  projects_url: https://eos.unh.edu/opportunities/earth-oceans-space-reu-program
+  url: https://eos.unh.edu/opportunities/earth-oceans-space-reu-program
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Sensor-based research on the ocean, land and space environment, with data science skills, for undergraduates of all majors."
+  source_url: null
+
+- id: rice-nanotech
+  title: "Nanomaterials REU for Community College Students"
+  host: "Rice University, Center for STEM Engagement"
+  location: "Houston, TX"
+  deadline: 2027-02-15
+  usual_deadline: "mid February"
+  season_note: "Runs May 24 to July 30, 2027."
+  status: awaiting-funding
+  kind: other
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://www.google.com/url?q=https://gradadmissions.rice.edu/apply/?sr%3D2defebce-f161-42ae-909e-35d4362e3fb3&sa=D&source=docs&ust=1763495412631781&usg=AOvVaw30DYweY1QzYhkQbB9_xQKb
+  eligibility_url: https://research.rice.edu/rstem/nanomaterials-reu
+  projects_url: https://research.rice.edu/rstem/nanomaterials-reu
+  url: https://research.rice.edu/rstem/nanomaterials-reu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Nanomaterials research for water purification and energy, open only to Greater Houston-area community college students."
+  source_url: https://research.rice.edu/rstem/nanomaterials-reu
+
+- id: columbia-nevis
+  title: "Nevis Labs REU Program"
+  host: "Columbia University, Nevis Laboratories"
+  location: "Irvington, NY"
+  deadline: null
+  usual_deadline: "early February"
+  season_note: "The page says to check back in January 2027 for the 2027 program details."
+  status: unknown
+  kind: nsf-reu
+  area: [particle, astrophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://forms.gle/dudyAvtGtpBRkXHg7
+  eligibility_url: https://www.nevis.columbia.edu/reu/
+  projects_url: https://www.nevis.columbia.edu/reu/
+  url: https://www.nevis.columbia.edu/reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Research with experimental groups in high-energy particle physics, astroparticle physics and radiation physics."
+  source_url: null
+
+- id: columbia-nanonyc
+  title: "NANO-NY Research Experience for Undergraduates (REU)"
+  host: "Columbia University and CUNY Advanced Science Research Center"
+  location: "New York, NY"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://apply.engineering.columbia.edu/apply/?sr=891f7268-842e-4e33-bbd9-8f7a84457c9d
+  eligibility_url: https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu
+  projects_url: https://cni.columbia.edu/nano-reu
+  url: https://cni.columbia.edu/nano-reu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Residential nine-week research in nanofabrication and nanotechnology labs, run alongside a materials science REU site."
+  source_url: null
+
+- id: binghamton-energy
+  title: "Research Experiences for Undergraduates (REU) in Renewable Energy Generation and Storage"
+  host: "Binghamton University"
+  location: "Binghamton, NY"
+  deadline: null
+  usual_deadline: "mid March"
+  season_note: "The page says to check back in early 2027 for information about the upcoming summer."
+  status: unknown
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: https://forms.gle/UzByJGeab7DbpPje9
+  eligibility_url: https://www.binghamton.edu/physics/undergraduate/reu/index.html
+  projects_url: https://www.binghamton.edu/physics/undergraduate/reu/index.html
+  url: https://www.binghamton.edu/physics/undergraduate/reu/index.html
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Research on batteries, fuel cells and solar cells with faculty mentors, with optional work alongside local energy companies."
+  source_url: null
+
+- id: wisc-cmre
+  title: "Research Experience for Undergraduates in Chemical and Materials Engineering for Future Manufacturing"
+  host: "University of Wisconsin-Madison"
+  location: "Madison, WI"
+  deadline: 2027-02-10
+  usual_deadline: "early February"
+  season_note: "Runs June 1 to August 7, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have completed sophomore or junior year of college."
+  community_college: null
+  apply_url: https://go.wisc.edu/srop-application
+  eligibility_url: https://reucmre.chem.wisc.edu
+  projects_url: https://reucmre.chem.wisc.edu
+  url: https://reucmre.chem.wisc.edu
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Research on materials and processes for future manufacturing: catalysis, electrochemistry, polymers and microelectronics."
+  source_url: https://reucmre.chem.wisc.edu
+
+- id: navy-nreip
+  title: "Naval Research Enterprise Internship Program (NREIP)"
+  host: "Office of Naval Research"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: "late November"
+  season_note: "Applications for summer 2027 closed on November 30."
+  status: confirmed
+  kind: other
+  area: [physics-general]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Sophomores, juniors, seniors and graduate students only."
+  community_college: null
+  apply_url: https://www.navalsteminterns.us/internships
+  eligibility_url: https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship
+  projects_url: null
+  url: https://www.onr.navy.mil/Education-Outreach/undergraduate-graduate/NREIP-naval-internship
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Ten-week research internships at Navy laboratories, open to students at participating universities."
+  source_url: null
+
+- id: hawaii-ifa
+  title: "Research Experiences for Undergraduates (REU) at the University of Hawaii Institute for Astronomy"
+  host: "University of Hawaii Institute for Astronomy"
+  location: "Honolulu, HI"
+  deadline: null
+  usual_deadline: null
+  season_note: "Program runs June 5 to August 14, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [astronomy, astrophysics, optics]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Not open to students graduating before the summer."
+  community_college: false
+  apply_url: https://etap.nsf.gov/award/8640/opportunity/12315
+  eligibility_url: https://student.ifa.hawaii.edu/reu/faq/
+  projects_url: https://about.ifa.hawaii.edu/research/
+  url: https://student.ifa.hawaii.edu/reu/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Astrophysics research with Institute for Astronomy faculty, including instruments and adaptive optics, with observing trips."
+  source_url: null
+
+- id: bu-nanomanufacturing
+  title: "NSF REU Site in Integrated Nanomanufacturing (INM)"
+  host: "Boston University Photonics Center"
+  location: "Boston, MA"
+  deadline: 2027-03-15
+  usual_deadline: "mid March"
+  season_note: "Applications are accepted from December 15 to March 15."
+  status: confirmed
+  kind: nsf-reu
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have finished the first year of college by the summer. Must still be an undergraduate in the fall after the program."
+  community_college: true
+  apply_url: https://www.bu.edu/photonics-programs/reu/apply/
+  eligibility_url: https://www.bu.edu/photonics-programs/reu/programs/
+  projects_url: https://www.bu.edu/photonics-programs/reu/projects/
+  url: https://www.bu.edu/photonics-programs/reu/programs/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Research on nanoscale structures and devices, with training in photolithography, 3D printing and electron microscopy."
+  source_url: https://www.bu.edu/photonics-programs/reu/

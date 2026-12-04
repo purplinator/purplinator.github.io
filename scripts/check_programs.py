@@ -101,6 +101,10 @@ try:
     SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
     SSL_CONTEXT = ssl.create_default_context()
+# Intermediates that some sites leave out of their chains (see the file's header).
+_EXTRA = Path(__file__).parent / "certs" / "intermediates.pem"
+if _EXTRA.exists():
+    SSL_CONTEXT.load_verify_locations(cafile=str(_EXTRA))
 
 USER_AGENT = "Mozilla/5.0 (compatible; saxonstockton.com link check)"
 # Politeness (Saxon, 2026-11-10: never flood a domain). Requests to one host go
