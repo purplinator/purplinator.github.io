@@ -1,8 +1,7 @@
----
-title: "How to Apply to a Summer Research Program"
-description: "When to start, what goes in an application, how to ask for letters, and what happens after offers go out."
-order: 1
----
+# Advice pages: the first outline (prompts for Saxon)
+
+Moved here word for word on 2026-12-07 from `opportunities/reu/01-how-to-apply.qmd`, which the placeholder
+guide pages replaced. Prompts for Saxon, not text for the site. See also `advice-interview.md`.
 
 ::: {.callout-note title="Placeholder for Saxon"}
 An outline only. Each section is yours to write, from your own REU

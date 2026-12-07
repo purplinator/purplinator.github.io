@@ -2,6 +2,8 @@
 title: "Graduate School"
 subtitle: "Planned"
 description: "Help with applying to graduate programs in physics and astronomy. Planned, not yet written."
+# OPPORTUNITIES DRAFT: stays a draft when the section-wide switch goes at launch. Delete when this page is written.
+draft: true
 ---
 
 ::: {.callout-note title="Placeholder for Saxon"}

@@ -282,7 +282,8 @@ Saxon saved every Fermilab internship page he found. Two are distinct programs a
 |---|---|---|---|---|---|---|
 | in | fermilab-aspire | Advancing Scholars in Physics and Innovative Research in Engineering (ASPIRE) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/https-fermilab-wd5-myworkdayjobs-com-en-us-fermilabcareers-details-aspire-fellowship_r_007434qaspire/ | Saxon's capture run. Accelerator engineering fellowship for undergraduate and master's students |
 | in | fermilab-nnsa-impact | NNSA Impact Internship Program (NNSA-IMPACT) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/undergraduate-programs/minority-serving-institutions-internship-program-msiip/ | Saxon's capture run. For students at Minority Serving Institutions, all majors |
-| out | fermilab-dune-sd | LBNF/DUNE Internship, South Dakota | Fermi National Accelerator Laboratory | Lead, SD | https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/ | Saxon's capture run. Out: for mining and related engineering majors only |
+| in | fermilab-dune-sd | LBNF/DUNE Internship, South Dakota | Fermi National Accelerator Laboratory | Lead, SD | https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/ | Saxon's capture run. For mining and related engineering majors. In (Saxon, 2026-12-07: more rather than fewer, with field tags) |
+| in | bu-cellmet | CELL-MET REU (cardiac tissue engineering) | Boston University | Boston, MA | https://www.bu.edu/photonics-programs/reu/programs/ | bu-biophotonics pages: one of BU's three 2027 REUs, one joint application. In (Saxon, 2026-12-07: more rather than fewer, with field tags) |
 | out | fermilab-vfp | Visiting Faculty Program, Student | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/visiting-faculty-program-student-vfp/ | Saxon's capture run. Out: students take part only with their faculty member |
 ## Needs a human
 

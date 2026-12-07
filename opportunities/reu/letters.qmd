@@ -1,0 +1,17 @@
+---
+title: "Letters of Recommendation"
+description: "Whom to ask for letters, and when."
+order: 7
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- Whom to ask
+- When to ask
+- What to send your letter writers
+- Letters for many programs

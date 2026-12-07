@@ -119,7 +119,9 @@ Leave out `last_verified` and `source_url`. The merge script sets both from the 
   abroad). No dates, no money, no names. Never copy a sentence from the page. Null if you are unsure.
   Say "astrophysics", not "astronomy", when the research is physics-centred (plasma, theory,
   cosmology), so students do not read it as observing only (Saxon, 2026-12-02).
-- `area`: medical physics programs get `medical-physics`.
+- `area`: medical physics programs get `medical-physics`. A program whose research or eligible majors centre on another field also gets that
+  field's tag (`engineering`, `materials`, `chemistry`, `biology`, `earth-science`, `mathematics`), beside
+  any physics tags, so a physics student can tell (Saxon, 2026-12-07).
 
 ## Before you leave a flag, `year_limits` or a link null
 

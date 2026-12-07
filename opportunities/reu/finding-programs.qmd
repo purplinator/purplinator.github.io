@@ -1,0 +1,19 @@
+---
+title: "How to Look for Programs"
+description: "Where programs are listed and how to read a program's page."
+order: 2
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- Where programs are listed
+- Reading a program's page
+- Projects and mentors
+- Programs for first and second year students
+- Programs for community college students
+- Programs open without U.S. citizenship or a green card

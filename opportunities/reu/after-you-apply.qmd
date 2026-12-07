@@ -1,0 +1,17 @@
+---
+title: "After You Apply"
+description: "Offers, waitlists and decisions."
+order: 8
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- When offers go out
+- Accepting or declining an offer
+- Waitlists
+- If you do not hear back

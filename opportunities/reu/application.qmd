@@ -1,0 +1,18 @@
+---
+title: "What an Application Contains"
+description: "The parts of a typical application."
+order: 5
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- Statements
+- Transcripts
+- Letters of recommendation
+- Courses and skills
+- Shared portals such as NSF ETAP

@@ -2,14 +2,8 @@
 title: "Summer Research Programs"
 subtitle: "Physics and astronomy REUs and internships, sorted by deadline"
 description: "A curated list of summer research programs for undergraduates in physics and astronomy, with deadlines, eligibility and the date each entry was last checked."
-# OPPORTUNITIES DRAFT: rough draft live and unlinked since 2026-12-06. Delete these lines at launch.
-draft: false
-search: false
-sidebar: false
-header-includes: |
-  <meta name="robots" content="noindex">
-# OPPORTUNITIES DRAFT: without this the page links prev/next to the blank hub and how-to stubs. Delete at launch.
-page-navigation: false
+# The rough-draft switches (draft off, noindex, no search, sidebar or page
+# navigation) are in _metadata.yml in this folder, for every page in it.
 # One listing over the data file. _reu.ejs does all the grouping, prints every
 # label on the page (its LABELS block) and carries the script that regroups the
 # list by the reader's date. The data and its schema are in programs.yml.
@@ -30,3 +24,15 @@ listing:
 - [NSF ETAP](https://etap.nsf.gov)
 - [AAS Division for Planetary Sciences REU list](https://dps.aas.org/education/reu-programs)
 - [So you want to apply for an REU](http://astrobites.org/2013/01/05/so-you-want-to-apply-for-an-reu-heres-how/)
+
+## Guides for applicants {#guides}
+
+- [Is a Summer Research Program for Me?](is-it-for-me.qmd)
+- [How to Look for Programs](finding-programs.qmd)
+- [How Many Programs to Apply To](how-many.qmd)
+- [The Application Season, Month by Month](season.qmd)
+- [What an Application Contains](application.qmd)
+- [Personal Statements](personal-statements.qmd)
+- [Letters of Recommendation](letters.qmd)
+- [After You Apply](after-you-apply.qmd)
+- [Glossary](glossary.qmd)

@@ -89,6 +89,9 @@ AREAS = {
     "particle", "nuclear", "condensed-matter", "optics", "amo",
     "plasma", "gravitational", "biophysics", "computational",
     "physics-general", "education", "medical-physics",
+    # related fields (Saxon, 2026-12-07: list more rather than fewer, and tag them so a
+    # physics student can see a program centred on another field)
+    "engineering", "materials", "chemistry", "biology", "earth-science", "mathematics",
 }
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MONTHS = ("January February March April May June July August "

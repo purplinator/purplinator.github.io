@@ -58,7 +58,10 @@
 #                                                                space, particle, nuclear, condensed-matter,
 #                                                                optics, amo, plasma, gravitational,
 #                                                                biophysics, computational, physics-general,
-#                                                                education, medical-physics
+#                                                                education, medical-physics, and for
+#                                                                related fields (Saxon, 2026-12-07):
+#                                                                engineering, materials, chemistry,
+#                                                                biology, earth-science, mathematics
 #   applies_via        Apply through                      -    etap | nasa-gateway | doe-wdts | own. Add a
 #                                                              value only for a portal two or more programs
 #                                                              share.
@@ -476,7 +479,7 @@
   season_note: null
   status: confirmed
   kind: nsf-reu
-  area: [physics-general, condensed-matter]
+  area: [physics-general, condensed-matter, chemistry, materials, engineering]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -580,7 +583,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: etap
   noncitizens: false
   year_limits: null
@@ -1026,7 +1029,7 @@
   season_note: null
   status: confirmed
   kind: nsf-reu
-  area: [space, computational]
+  area: [space, computational, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Only students entering their junior or senior year, and not graduating before December 2027."
@@ -1105,7 +1108,7 @@
   season_note: "Program runs May 25 to July 30, 2027, and the application opens November 15, 2026."
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: own
   noncitizens: false
   year_limits: "Must have finished one year of college by the start and not graduate before the program ends."
@@ -1341,7 +1344,7 @@
   season_note: null
   status: confirmed
   kind: other
-  area: [astrophysics]
+  area: [astrophysics, biology, engineering, chemistry]
   applies_via: own
   noncitizens: null
   year_limits: null
@@ -1420,7 +1423,7 @@
   season_note: null
   status: awaiting-funding
   kind: nsf-reu
-  area: [astronomy, space]
+  area: [astronomy, space, engineering, earth-science]
   applies_via: own
   noncitizens: false
   year_limits: "Not open to students graduating before the summer."
@@ -1446,7 +1449,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter, biophysics, computational]
+  area: [condensed-matter, biophysics, computational, materials]
   applies_via: own
   noncitizens: false
   year_limits: "Must still be an undergraduate in the fall after the program."
@@ -1953,7 +1956,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [nuclear, particle]
+  area: [nuclear, particle, chemistry]
   applies_via: etap
   noncitizens: false
   year_limits: null
@@ -2321,7 +2324,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: null
   noncitizens: false
   year_limits: null
@@ -2444,10 +2447,10 @@
   host: "Montana State University"
   location: "Bozeman, MT"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "mid February"
+  expected_deadline: "2027-02-16"
+  expected_cycle: 2026
+  expected_source: https://web.archive.org/web/20251218020046/http://solar.physics.montana.edu/reu/
   season_note: null
   status: unknown
   kind: other
@@ -2470,10 +2473,10 @@
   host: "University of Texas at Austin"
   location: "Austin, TX"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "early February"
+  expected_deadline: "2027-02-10"
+  expected_cycle: 2025
+  expected_source: https://web.archive.org/web/20251117002145/https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2685,7 +2688,7 @@
   season_note: null
   status: awaiting-funding
   kind: nsf-reu
-  area: [physics-general]
+  area: [physics-general, mathematics]
   applies_via: null
   noncitizens: null
   year_limits: null
@@ -2711,7 +2714,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [particle, nuclear]
+  area: [particle, nuclear, biology, chemistry]
   applies_via: etap
   noncitizens: null
   year_limits: null
@@ -2893,7 +2896,7 @@
   season_note: null
   status: confirmed
   kind: other
-  area: [astronomy, education]
+  area: [astronomy, education, engineering]
   applies_via: own
   noncitizens: null
   year_limits: "Not open to students graduating before the summer."
@@ -3023,7 +3026,7 @@
   season_note: "Applications are reviewed starting Feb 15."
   status: awaiting-funding
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: etap
   noncitizens: false
   year_limits: "Not open to students graduating before the summer."
@@ -3179,7 +3182,7 @@
   season_note: "Runs June 1 to August 7."
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials, chemistry, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Must have completed sophomore or junior year of college."
@@ -3205,7 +3208,7 @@
   season_note: "Applications open November 15, 2026."
   status: confirmed
   kind: other
-  area: [condensed-matter]
+  area: [condensed-matter, materials, chemistry, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Must have completed at least one year of studies by the start. Not open to students graduating before the summer."
@@ -3231,7 +3234,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials, engineering]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -3309,7 +3312,7 @@
   season_note: "Program runs May 23 to July 31, 2027 and requires full-time availability the whole time."
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter, optics]
+  area: [condensed-matter, optics, engineering, materials]
   applies_via: etap
   noncitizens: false
   year_limits: "Not open to students graduating before the summer."
@@ -3361,7 +3364,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: null
   noncitizens: null
   year_limits: null
@@ -3387,7 +3390,7 @@
   season_note: null
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials, engineering]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -3413,7 +3416,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter, biophysics]
+  area: [condensed-matter, biophysics, engineering]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -3439,7 +3442,7 @@
   season_note: null
   status: unknown
   kind: other
-  area: [optics, condensed-matter]
+  area: [optics, condensed-matter, chemistry, materials]
   applies_via: own
   noncitizens: null
   year_limits: null
@@ -3465,7 +3468,7 @@
   season_note: "Applications are accepted from December 15 to March 15."
   status: confirmed
   kind: nsf-reu
-  area: [optics, biophysics]
+  area: [optics, biophysics, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Must have finished the first year of college by the summer. Must still be an undergraduate in the fall after the program."
@@ -3543,7 +3546,7 @@
   season_note: "Expected to run May 25 to July 23, 2027."
   status: confirmed
   kind: other
-  area: [condensed-matter]
+  area: [condensed-matter, materials, chemistry, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Sophomores, juniors and non-graduating seniors only, though freshmen with advanced coursework may apply."
@@ -3595,7 +3598,7 @@
   season_note: "Runs June 14 to August 13, 2027."
   status: confirmed
   kind: other
-  area: [condensed-matter]
+  area: [condensed-matter, materials, engineering, chemistry]
   applies_via: own
   noncitizens: false
   year_limits: "Must still be an undergraduate in the fall after the program."
@@ -3621,7 +3624,7 @@
   season_note: null
   status: cancelled
   kind: nsf-reu
-  area: [space]
+  area: [space, earth-science]
   applies_via: etap
   noncitizens: false
   year_limits: null
@@ -3647,7 +3650,7 @@
   season_note: "Runs May 24 to July 30, 2027."
   status: awaiting-funding
   kind: other
-  area: [condensed-matter]
+  area: [condensed-matter, materials, engineering, chemistry]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -3699,7 +3702,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, materials, engineering]
   applies_via: own
   noncitizens: null
   year_limits: null
@@ -3725,7 +3728,7 @@
   season_note: "The page says to check back in early 2027 for information about the upcoming summer."
   status: unknown
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, engineering, materials]
   applies_via: own
   noncitizens: false
   year_limits: "Must still be an undergraduate in the fall after the program."
@@ -3751,7 +3754,7 @@
   season_note: "Runs June 1 to August 7, 2027."
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, engineering, chemistry, materials]
   applies_via: own
   noncitizens: false
   year_limits: "Must have completed sophomore or junior year of college."
@@ -3829,7 +3832,7 @@
   season_note: "Applications are accepted from December 15 to March 15."
   status: confirmed
   kind: nsf-reu
-  area: [condensed-matter]
+  area: [condensed-matter, engineering, materials]
   applies_via: own
   noncitizens: false
   year_limits: "Must have finished the first year of college by the summer. Must still be an undergraduate in the fall after the program."
@@ -3882,7 +3885,7 @@
   season_note: "The application period begins December 15, 2026."
   status: confirmed
   kind: nsf-reu
-  area: [space, planetary]
+  area: [space, planetary, earth-science]
   applies_via: etap
   noncitizens: false
   year_limits: null
@@ -3908,7 +3911,7 @@
   season_note: null
   status: unknown
   kind: nsf-reu
-  area: [astrophysics, planetary]
+  area: [astrophysics, planetary, earth-science]
   applies_via: null
   noncitizens: false
   year_limits: "Must still be an undergraduate in the fall after the program."
@@ -3934,7 +3937,7 @@
   season_note: "Letters of recommendation are due by the application deadline."
   status: confirmed
   kind: other
-  area: [condensed-matter]
+  area: [condensed-matter, materials]
   applies_via: own
   noncitizens: null
   year_limits: null
@@ -4083,10 +4086,10 @@
   host: "Fermi National Accelerator Laboratory"
   location: "Several sites"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "mid February"
+  expected_deadline: "2027-02-15"
+  expected_cycle: 2026
+  expected_source: https://web.archive.org/web/20260203210811/https://internships.fnal.gov/u-s-cms-undergraduate-internship/
   season_note: null
   status: unknown
   kind: national-lab
@@ -4116,7 +4119,7 @@
   season_note: "Application dates are still to be announced."
   status: confirmed
   kind: national-lab
-  area: [particle]
+  area: [particle, engineering]
   applies_via: own
   noncitizens: false
   year_limits: "Juniors and seniors only, enrolled full time for the whole 15- to 18-month appointment."
@@ -4168,7 +4171,7 @@
   season_note: "Applications opened December 1, 2026."
   status: confirmed
   kind: nsf-reu
-  area: [optics, condensed-matter]
+  area: [optics, condensed-matter, materials, chemistry]
   applies_via: own
   noncitizens: false
   year_limits: null
@@ -4298,7 +4301,7 @@
   season_note: "Runs May 31 to August 6, 2027."
   status: confirmed
   kind: nsf-reu
-  area: [planetary, astronomy]
+  area: [planetary, astronomy, earth-science]
   applies_via: null
   noncitizens: true
   year_limits: "Not open to students graduating before the summer."
@@ -4311,3 +4314,55 @@
   last_verified: 2026-12-06
   note: "In-person research with Carnegie mentors in Earth, planetary and astronomical sciences, including high-pressure physics."
   source_url: https://carnegiescience.edu/about/working/interns/epiic-reu
+
+- id: fermilab-dune-sd
+  title: "LBNF/DUNE Internship, South Dakota"
+  host: "Fermi National Accelerator Laboratory"
+  location: "Lead, SD"
+  deadline: 2027-02-12
+  usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: "Offers go out March 5, 2027."
+  status: confirmed
+  kind: national-lab
+  area: [engineering]
+  applies_via: own
+  noncitizens: null
+  year_limits: "Current sophomores and juniors only."
+  community_college: false
+  apply_url: https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/
+  eligibility_url: https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/
+  projects_url: null
+  url: https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Paid internship in underground construction and mining engineering at the neutrino facility under construction at Sanford Lab."
+  source_url: https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/
+
+- id: bu-cellmet
+  title: "NSF ERC in Cellular Metamaterials REU (CELL-MET)"
+  host: "Boston University"
+  location: "Boston, MA"
+  deadline: "2027-03-15"
+  usual_deadline: "mid March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: "Applications accepted December 15 to March 15, with one joint BU application."
+  status: confirmed
+  kind: nsf-reu
+  area: [engineering, materials, biology]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have finished the first year of college by the summer. Must still be an undergraduate in the fall after the program."
+  community_college: true
+  apply_url: https://www.bu.edu/photonics-programs/reu/apply/
+  eligibility_url: https://www.bu.edu/photonics-programs/reu/programs/
+  projects_url: https://www.bu.edu/photonics-programs/reu/projects/
+  url: https://www.bu.edu/photonics-programs/reu/programs/
+  summer: 2027
+  last_verified: 2026-12-03
+  note: "Cardiac tissue engineering research with 3D printing, actuators and imaging, within a national engineering research center."
+  source_url: https://www.bu.edu/photonics-programs/reu/

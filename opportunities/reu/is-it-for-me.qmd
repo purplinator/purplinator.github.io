@@ -1,0 +1,17 @@
+---
+title: "Is a Summer Research Program for Me?"
+description: "What summer research programs are and who they are for."
+order: 1
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- What a summer research program is
+- Who they are for
+- What a summer in one looks like
+- Other ways to start research

@@ -24,7 +24,7 @@ Saxon to rework. The pre-push review's open items, none blocking: a jump link lo
 quarto-listing.js (scrolling works), the builder's test script (session scratchpad, not kept) printed
 results without asserting them, and the local `_site` holds the held-back research/ and notes/ pages, so
 never `quarto publish` from it (CI does not build them). The Rice nanotech apply link was a Google
-redirect wrapper, unwrapped to the address inside it. Step 3c (2026-12-07, Saxon's request): expected deadlines are live (commit 1173c7e): 72 posted, 39 expected, 45 with no upcoming date, 3 passed. The archive pass has 22 programs left (about 20 requests a day), and what the work needs from Saxon is in `needs-saxon.md`. Next: the rest of the archive pass, step 3b, then the advice pages
+redirect wrapper, unwrapped to the address inside it. Step 3c (2026-12-07, Saxon's request): expected deadlines are live (commit 1173c7e). Later that day: the archive pass finished (41 programs, 35 copies, 7 dates kept), CELL-MET and DUNE South Dakota came in, 38 rows carry related-field tags, nine placeholder guides are up, and the advisor's structure review is in `structure-review.md`. Now 162 entries, 161 verified: 75 posted, 42 expected, 44 with neither. What the work needs from Saxon is in `needs-saxon.md`. Next: step 3b, then the advice pages
 (`page-spec.md` section 5, Saxon first, questions in `advice-interview.md`). Open
 for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical engineering, whether a dated
 Internet Archive copy of a program's own page may serve as a source (`refusals.md`, last section), and
@@ -97,6 +97,13 @@ Saxon, 2026-12-07:
   confirmed but an earlier deadline is known, the page shows it as an expected deadline, clearly not a
   confirmed one. See step 3c.
 - Take another shot at the dates of the undated programs (step 3c).
+- Later the same day: keep expected dates in the timeline (the layout stands). Raise the archive cap
+  (now 60 a day, the default, in `pfetch_hosts.json`, raised by the lead at his word). No "could a
+  physics or astronomy major apply" test for now: he would rather end up with more than needed than
+  fewer, so CELL-MET and DUNE South Dakota come in and ASPIRE stays. Related-field tags (engineering,
+  materials, chemistry, biology, earth-science, mathematics) so students are not confused. Placeholder
+  advice pages go up now, then the advisor assesses the site's structure as it grows
+  (`structure-review.md`). Noted for later: an accessibility pass (screen readers and so on).
 
 Lead and advisor, at Saxon's request, 2026-11-10:
 
@@ -353,6 +360,10 @@ per entry. The hub links to the workbook, and the placeholder text is rewritten.
 
 ### 7. Publish (Saxon's go-ahead)
 
+From the structure review (`structure-review.md`), at launch: the `aliases: ["/reu/"]` line on
+the list page, a check that "Placeholder for Saxon" appears in no rendered page, the hub routing
+by situation with a "Start here" line on the list, and the home page doors by audience.
+
 Remove `draft: true`, uncomment every `OPPORTUNITIES DRAFT` entry, commit, push, check the Actions run and
 the live pages. Then share with SPS chapters, the TCU physics undergraduates and other contacts.
 
@@ -370,6 +381,12 @@ the live pages. Then share with SPS chapters, the TCU physics undergraduates and
 The decoder, glossary, timeline and FAQ. Annotated statements (Saxon's call, after his private review).
 An after-the-deadline page. A mentor handout. More kinds (industry, international). A monthly link-check
 Action. Graduate school pages in `opportunities/grad-school/`.
+
+Accessibility pass (Saxon, 2026-12-07, for later): screen-reader friendliness first. Start from the
+advisor's structural notes in `structure-review.md` and the accessibility notes in `brainstorm.md`. Test
+with VoiceOver on the Mac and keyboard-only use, check landmarks, heading order, link text, skip links,
+the length of the list page, the filters' live region and the date rails as read aloud, and the
+contrast of every token in both themes.
 
 ## Files
 

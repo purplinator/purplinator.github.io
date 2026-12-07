@@ -11,7 +11,8 @@ var LABELS = {
   legend: [
     "Checked: the day the program's own pages were last read.",
     "Usually: when this program's deadline has fallen before. Its {summer} date was not posted on the day it was checked.",
-    "Citizenship, community college and year in school limits appear only when the program's page states them."
+    "Citizenship, community college and year in school limits appear only when the program's page states them.",
+    "Dashed field tags name a field outside physics and astronomy that the program includes. A program with only dashed tags centers on that field."
   ],
   // These two legend lines show only when some entry needs them.
   legendExpected: "Expected: the program's most recent deadline, moved to {summer}, shown when no {summer} date is posted or the page gives the date without a year. Programs often keep the same date. Check the program's page.",
@@ -44,6 +45,39 @@ var LABELS = {
   archiveMark: "*",
   kinds: { "nsf-reu": "NSF REU", "national-lab": "National lab", "nasa": "NASA", "other": "Other" },
   more: "+{n}",
+  // Field tags: every tag in AREAS in scripts/check_programs.py, by its plain
+  // name. Chips and the Field filter show these names, never the raw tags.
+  areas: {
+    "astronomy": "Astronomy",
+    "astrophysics": "Astrophysics",
+    "planetary": "Planetary science",
+    "solar": "Solar physics",
+    "space": "Space science",
+    "particle": "Particle physics",
+    "nuclear": "Nuclear physics",
+    "condensed-matter": "Condensed matter",
+    "optics": "Optics",
+    "amo": "Atomic, molecular and optical",
+    "plasma": "Plasma physics",
+    "gravitational": "Gravitational waves",
+    "biophysics": "Biophysics",
+    "computational": "Computational physics",
+    "physics-general": "General physics",
+    "education": "Physics education",
+    "medical-physics": "Medical physics"
+  },
+  // Related fields (Saxon, 2026-12-07): a tag listed here gets its own chip
+  // style and its own group in the Field filter, and is never hidden behind "+N".
+  relatedAreas: {
+    "engineering": "Engineering",
+    "materials": "Materials science",
+    "chemistry": "Chemistry",
+    "biology": "Biology",
+    "earth-science": "Earth science",
+    "mathematics": "Mathematics"
+  },
+  related: "Related field",
+  relatedPrefix: "Related field: ",
   etap: "Apply on ETAP",
   awaiting: "Awaiting funding",
   cancelled: "Not running in summer {summer}",
@@ -71,6 +105,8 @@ var LABELS = {
   // Filters, added by the page script only (spec section 2).
   filterField: "Field",
   filterAll: "All",
+  filterGroupPhysics: "Physics and astronomy",
+  filterGroupRelated: "Related fields",
   filterCitizens: "Hide programs not open without U.S. citizenship or a green card",
   filterShown: "{n} of {total} shown",
   filterReset: "Show all",
@@ -223,6 +259,13 @@ function esc(v) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+function areaName(t) {
+  return LABELS.areas[t] || LABELS.relatedAreas[t] || t;
+}
+function isRelated(t) {
+  return Object.prototype.hasOwnProperty.call(LABELS.relatedAreas, t);
+}
+
 function shortDate(d, withYear) {
   // "2026-12-02" -> "Dec 2, 2026". Done by hand so no time zone shifts the day.
   var s = d.split("-");
@@ -351,11 +394,20 @@ function entry(r) {
   // Chips.
   var chips = [];
   if (LABELS.kinds[it.kind]) chips.push('<span class="sx-chip">' + esc(LABELS.kinds[it.kind]) + '</span>');
-  r.area.slice(0, 4).forEach(function (a) { chips.push('<span class="sx-chip sx-chip--quiet">' + esc(a) + '</span>'); });
-  if (r.area.length > 4) {
-    chips.push('<span class="sx-chip sx-chip--quiet" title="' + esc(r.area.slice(4).join(", ")) + '">' +
-               esc(fill(LABELS.more, { n: r.area.length - 4 })) + '</span>');
+  // Up to four physics and astronomy tags, then "+N", then every related field
+  // (never hidden), each with a hidden prefix for screen readers. Physics leads, so
+  // a mainly physics program does not open on a related field.
+  var relatedTags = r.area.filter(isRelated);
+  var physicsTags = r.area.filter(function (a) { return !isRelated(a); });
+  physicsTags.slice(0, 4).forEach(function (a) { chips.push('<span class="sx-chip sx-chip--quiet">' + esc(areaName(a)) + '</span>'); });
+  if (physicsTags.length > 4) {
+    chips.push('<span class="sx-chip sx-chip--quiet" title="' + esc(physicsTags.slice(4).map(areaName).join(", ")) + '">' +
+               esc(fill(LABELS.more, { n: physicsTags.length - 4 })) + '</span>');
   }
+  relatedTags.forEach(function (a) {
+    chips.push('<span class="sx-chip sx-reu-chip--related" title="' + esc(LABELS.related) + '">' +
+               '<span class="visually-hidden">' + esc(LABELS.relatedPrefix) + '</span>' + esc(areaName(a)) + '</span>');
+  });
   if (it.applies_via === "etap") chips.push('<span class="sx-chip sx-chip--quiet">' + esc(LABELS.etap) + '</span>');
   if (r.status === "awaiting-funding") chips.push('<span class="sx-chip sx-chip--gold">' + esc(LABELS.awaiting) + '</span>');
   if (r.status === "cancelled") chips.push('<span class="sx-chip sx-chip--gold">' + esc(fill(LABELS.cancelled, { summer: r.summer })) + '</span>');
@@ -455,6 +507,8 @@ var RUNTIME = {
   count: LABELS.count, countMonth: LABELS.countMonth, closed: LABELS.closed,
   filterPosted: LABELS.filterPosted,
   filterField: LABELS.filterField, filterAll: LABELS.filterAll,
+  filterGroupPhysics: LABELS.filterGroupPhysics, filterGroupRelated: LABELS.filterGroupRelated,
+  areas: LABELS.areas, relatedAreas: LABELS.relatedAreas,
   filterCitizens: LABELS.filterCitizens, filterShown: LABELS.filterShown,
   filterReset: LABELS.filterReset
 };
@@ -486,6 +540,11 @@ var RUNTIME = {
 <div class="sx-reu sx-reu__box" data-box="passed"><%= passedHtml %></div>
 <script>
 (function () {
+  // Quarto's listing script runs Object.keys(window["quarto-listings"]) on
+  // every hash change, but never sets it for a custom listing like this one
+  // (no .list element), so each jump-row link threw a TypeError. An empty
+  // object turns that handler into a no-op.
+  window["quarto-listings"] = window["quarto-listings"] || {};
   var groupOf = <%= groupOf.toString() %>;
   var placeOf = <%= placeOf.toString() %>;
   var compareItems = <%= compareItems.toString() %>;
@@ -576,17 +635,30 @@ var RUNTIME = {
     items.forEach(function (li) {
       (li.dataset.area || "").split(" ").forEach(function (t) { if (t && tags.indexOf(t) < 0) tags.push(t); });
     });
-    tags.sort();
+    // Tags present in the list, by plain name, physics and astronomy first,
+    // then the related fields in their own group.
+    function name(t) { return L.areas[t] || L.relatedAreas[t] || t; }
+    function related(t) { return Object.prototype.hasOwnProperty.call(L.relatedAreas, t); }
+    tags.sort(function (a, b) { return name(a).localeCompare(name(b)); });
     var form = document.createElement("div");
     form.className = "sx-reu__filters";
     var fieldLabel = document.createElement("label");
     fieldLabel.appendChild(document.createTextNode(L.filterField));
     var select = document.createElement("select");
     select.className = "form-select form-select-sm";
-    [""].concat(tags).forEach(function (t) {
+    function option(t, parent) {
       var o = document.createElement("option");
-      o.value = t; o.textContent = t || L.filterAll;
-      select.appendChild(o);
+      o.value = t; o.textContent = t ? name(t) : L.filterAll;
+      parent.appendChild(o);
+    }
+    option("", select);
+    [[L.filterGroupPhysics, tags.filter(function (t) { return !related(t); })],
+     [L.filterGroupRelated, tags.filter(related)]].forEach(function (g) {
+      if (!g[1].length) return;
+      var group = document.createElement("optgroup");
+      group.label = g[0];
+      g[1].forEach(function (t) { option(t, group); });
+      select.appendChild(group);
     });
     fieldLabel.appendChild(select);
     var citLabel = document.createElement("label");

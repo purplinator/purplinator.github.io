@@ -25,7 +25,7 @@ school applications comes next.
   <span class="sx-card__more">See the list</span>
 </a>
 
-<a class="sx-card" href="reu/01-how-to-apply.html">
+<a class="sx-card" href="reu/index.html#guides">
   <div class="sx-card__icon"><i class="bi bi-envelope-paper"></i></div>
   <h3 class="sx-card__title">How to Apply</h3>
   <p class="sx-card__text">

@@ -62,7 +62,11 @@ opportunities/            DRAFT: tracked and rendered, but every page is an empt
     _reu.ejs              template: groups entries by deadline, every label in its LABELS block,
                           and the script that regroups them by the reader's date
     index.qmd             the list page, one listing over programs.yml
-    01-how-to-apply.qmd   application guide (outline only)
+    is-it-for-me.qmd ...  nine guides for applicants (order: sets the sequence, no numbers in the
+                          URLs), placeholders live and unlinked since 2026-12-07: topics only,
+                          written later from Saxon's answers to _notes/advice-interview.md
+    _metadata.yml         the rough-draft switches for everything in reu/ (draft off, noindex,
+                          no search, no sidebar): delete at launch
   grad-school/            graduate school help (planned)
 
 scripts/

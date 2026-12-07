@@ -1,0 +1,14 @@
+---
+title: "Glossary"
+description: "Terms used on these pages and on program sites."
+order: 9
+---
+
+::: {.callout-note title="Coming soon"}
+This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
+is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+:::
+
+## What this guide will cover
+
+- Terms such as REU, NSF ETAP and research mentor
