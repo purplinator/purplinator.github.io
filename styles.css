@@ -1214,6 +1214,18 @@ body.quarto-dark b { color: #FFFFFF; }
   letter-spacing: 0;
   font-weight: 600;
 }
+/* Related fields (engineering, chemistry, ...): dashed and in nebula ink, so a
+   physics student sees the program centres on another field. The chip also
+   carries a hidden "Related field:" prefix, so colour is never the only cue.
+   Nebula ink on the card: about 6.3:1 light, 6.6:1 dark. */
+.sx-reu .sx-reu-chip--related {
+  background: transparent;
+  color: var(--sx-nebula-ink);
+  border: 1px dashed var(--sx-nebula-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
 .sx-reu .sx-reu-chip--open {
   background: var(--sx-primary);
   border-color: var(--sx-primary);
