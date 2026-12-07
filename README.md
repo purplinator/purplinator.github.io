@@ -50,14 +50,18 @@ teaching/
   physics/                worked physics problems (empty, ready for content)
 
 opportunities/            DRAFT: tracked and rendered, but every page is an empty stub
-                          until _metadata.yml loses `draft: true` (grep "OPPORTUNITIES DRAFT")
+                          until _metadata.yml loses `draft: true` (grep "OPPORTUNITIES DRAFT"),
+                          except reu/index.qmd, live as an unlinked, noindex rough draft since
+                          2026-12-06 (its own front matter turns the draft off)
   _metadata.yml           the draft switch
-  _notes/                 plan.md (read first: decisions, steps, status) and brainstorm.md
+  _notes/                 plan.md (read first: decisions, steps, status), brainstorm.md,
+                          page-spec.md (the list page's design), not rendered
   index.qmd               hub
   reu/
     programs.yml          the summer research list: one entry per program, schema at the top
-    _reu.ejs              template that groups entries by deadline (and regroups in the browser)
-    index.qmd             the list page, three listings over programs.yml
+    _reu.ejs              template: groups entries by deadline, every label in its LABELS block,
+                          and the script that regroups them by the reader's date
+    index.qmd             the list page, one listing over programs.yml
     01-how-to-apply.qmd   application guide (outline only)
   grad-school/            graduate school help (planned)
 

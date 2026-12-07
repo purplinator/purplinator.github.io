@@ -1105,49 +1105,160 @@ body.quarto-dark b { color: #FFFFFF; }
 
 /* --------------------------------------------------------------------------
    19. Opportunities: the summer research list
-   Markup comes from opportunities/reu/_reu.ejs, one .sx-reu block per group
-   (deadline ahead, passed, not announced). Chips reuse .sx-chip (section 7).
+   Markup and every label come from opportunities/reu/_reu.ejs. Every rule is
+   scoped under .sx-reu and reads the theme tokens, so dark mode needs no rules
+   of its own. Small text on the card uses --sx-ink-muted, never --sx-ink-faint
+   (on the dark card surface faint is about 4.4:1, muted about 6.8:1). Passed
+   entries keep full opacity: a plain border and the word "Closed" set them apart.
    -------------------------------------------------------------------------- */
-.sx-reu__count {
-  font-size: 0.9rem;
-  color: var(--sx-ink-faint);
-  margin: -0.25rem 0 0.75rem;
-}
-.sx-reu__empty { color: var(--sx-ink-muted); font-style: italic; }
-.sx-reu__list { list-style: none; padding: 0; margin: 0 0 2rem; }
+.sx-reu [hidden] { display: none !important; }
 
-.sx-reu-item {
+.sx-reu .sx-reu__banner {
   background: var(--sx-surface);
-  border: 1px solid var(--sx-border);
+  border: 1px solid var(--sx-border-strong);
+  border-left: 4px solid var(--sx-gold);
   border-radius: 0.75rem;
-  padding: 0.9rem 1.1rem;
-  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
 }
-.sx-reu-item__head {
+.sx-reu .sx-reu__banner p { margin: 0; }
+.sx-reu .sx-reu__banner .sx-reu__banner-title { font-weight: 700; color: var(--sx-gold-ink); margin-bottom: 0.2rem; }
+.sx-reu .sx-reu__summary { margin: 0 0 0.75rem; }
+
+.sx-reu .sx-reu__jump ul {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0 0 1rem;
 }
-.sx-reu-item__title { font-weight: 600; font-size: 1.05rem; }
-.sx-reu-item__deadline { font-size: 0.92rem; color: var(--sx-ink-muted); }
-.sx-reu-item__host { font-size: 0.92rem; color: var(--sx-ink-muted); }
-.sx-reu-item__note { margin: 0.35rem 0 0; font-size: 0.95rem; }
-.sx-reu-item__meta { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.sx-reu-item__meta .sx-chip { margin-bottom: 0; }
-.sx-reu-item__facts { margin: 0.45rem 0 0; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.sx-reu-item__checked { margin: 0.45rem 0 0; font-size: 0.82rem; color: var(--sx-ink-faint); }
-.sx-reu-item__unchecked { color: var(--sx-gold-ink); }
+.sx-reu .sx-reu__jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--sx-border-strong);
+  border-radius: 999px;
+  background: var(--sx-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sx-reu .sx-reu__jump a:hover { background: var(--sx-primary-soft); }
 
-/* Topic tags sit behind the kind chip: same shape, no fill. */
-.sx-chip--quiet {
+.sx-reu .sx-reu__legend {
+  font-size: 0.9rem;
+  color: var(--sx-ink-muted);
+  padding-left: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+.sx-reu .sx-reu__legend li { margin-bottom: 0.2rem; }
+
+.sx-reu .sx-reu__section h3 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+.sx-reu .sx-reu__count { color: var(--sx-ink-muted); font-weight: 400; font-size: 0.9em; }
+.sx-reu .sx-reu__list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+
+/* One entry: the date rail on the left, everything else beside it. Dated
+   entries get a solid left border, undated ones a dashed one, passed ones a
+   plain one, so the difference never rests on colour alone. */
+.sx-reu .sx-reu-item {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  background: var(--sx-surface);
+  border: 1px solid var(--sx-border);
+  border-left: 4px solid var(--sx-primary);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.sx-reu .sx-reu-item.is-undated { border-left: 4px dashed var(--sx-border-strong); }
+.sx-reu .sx-reu-item.is-closed { border-left: 1px solid var(--sx-border-strong); padding-left: calc(1rem + 3px); }
+
+.sx-reu .sx-reu-item__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--sx-ink-muted);
+}
+.sx-reu .sx-reu-item__date { font-size: 1.1rem; font-weight: 700; color: var(--sx-primary); }
+.sx-reu .sx-reu-item.is-closed .sx-reu-item__date { color: var(--sx-ink); }
+.sx-reu .sx-reu-item__closed { font-weight: 700; color: var(--sx-ink); }
+.sx-reu .sx-reu-item__usual { font-weight: 600; color: var(--sx-ink-muted); }
+
+.sx-reu .sx-reu-item__body { min-width: 0; }
+.sx-reu .sx-reu-item__body > p { margin: 0; }
+.sx-reu .sx-reu-item__body > .sx-reu-item__title { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.sx-reu .sx-reu-item__title a { overflow-wrap: anywhere; }
+.sx-reu .sx-reu-item__body > .sx-reu-item__host { font-size: 0.92rem; color: var(--sx-ink-muted); margin-top: 0.1rem; }
+.sx-reu .sx-reu-item__body > .sx-reu-item__note { font-size: 0.95rem; margin-top: 0.4rem; }
+.sx-reu .sx-reu-item__body > .sx-reu-item__season { font-size: 0.9rem; color: var(--sx-ink-muted); margin-top: 0.3rem; }
+
+.sx-reu .sx-reu-item__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+.sx-reu .sx-reu-item__chips .sx-chip { margin-bottom: 0; white-space: normal; }
+.sx-reu .sx-chip--quiet {
   background: transparent;
   color: var(--sx-ink-muted);
   text-transform: none;
   letter-spacing: 0;
   font-weight: 600;
 }
+.sx-reu .sx-reu-chip--open {
+  background: var(--sx-primary);
+  border-color: var(--sx-primary);
+  color: var(--sx-bg);
+  text-transform: none;
+  letter-spacing: 0;
+}
 
-/* The "passed" group stays readable but steps back. */
-.sx-reu[data-group="passed"] .sx-reu-item { opacity: 0.72; }
+.sx-reu .sx-reu-item__facts { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.9rem; }
+.sx-reu .sx-reu-item__facts li { margin: 0 0 0.15rem; }
+
+.sx-reu .sx-reu-item__body > .sx-reu-item__links { display: flex; flex-wrap: wrap; margin: 0.25rem 0 0 -0.6rem; }
+.sx-reu .sx-reu-item__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font-weight: 600;
+}
+.sx-reu .sx-reu-item__body > .sx-reu-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  font-size: 0.85rem;
+  color: var(--sx-ink-muted);
+  border-top: 1px solid var(--sx-border);
+  margin-top: 0.25rem;
+}
+.sx-reu .sx-reu-item__fix { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Under 576px the rail becomes one line above the title. */
+@media (max-width: 575.98px) {
+  .sx-reu .sx-reu-item { grid-template-columns: minmax(0, 1fr); padding-left: 0.85rem; }
+  .sx-reu .sx-reu-item.is-closed { padding-left: calc(0.85rem + 3px); }
+  .sx-reu .sx-reu-item__rail { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.35rem; }
+}
+
+/* Filters (spec section 2), inserted by the page script. */
+.sx-reu .sx-reu__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--sx-surface-alt);
+  border: 1px solid var(--sx-border);
+  border-radius: 0.75rem;
+}
+.sx-reu .sx-reu__filters label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin: 0; }
+.sx-reu .sx-reu__filters select { min-height: 44px; max-width: 100%; }
+.sx-reu .sx-reu__filters input[type="checkbox"] { width: 1.1rem; height: 1.1rem; flex: none; }
+.sx-reu .sx-reu__filters button { min-height: 44px; }
+.sx-reu .sx-reu__shown { margin: 0; font-size: 0.9rem; color: var(--sx-ink-muted); }

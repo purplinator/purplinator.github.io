@@ -13,7 +13,14 @@ longer names it), SUPPR, Harvard Banneker, LACC and UT TAURUS, now out in candid
 pages gave two new rows (fermilab-aspire, an accelerator engineering fellowship, and fermilab-nnsa-impact,
 for students at Minority Serving Institutions). fermilab-prism is out (a high school program), and so are
 the DUNE South Dakota internship (mining engineering majors only) and VFP (students join with their
-faculty member). Next: the live link pass (`check_programs.py` without `--no-net`), then step 3b. Open
+faculty member). Live link pass done the same evening (commit 6a3574d, paced per domain, robots.txt
+honoured): 384 links, 1 broken (umd-cresst, the host's certificate names cresst2.astro.umd.edu, not
+fixable here), 58 on hosts that refuse scripts and 18 that robots.txt disallows (mostly form and ETAP
+pages, to check by hand), 2 Google Forms behind a sign-in. Step 6 started early at Saxon's request
+(2026-12-06): the advisor's spec is `page-spec.md`, and the rough draft of the list page goes live that
+night, unlinked, noindex and bannered, with the rest of the section still draft. The placeholder
+paragraphs moved to `placeholder-text.md` for Saxon to rework. Next: step 3b, then the advice pages
+(`page-spec.md` section 5, Saxon first). Open
 for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical engineering, whether a dated
 Internet Archive copy of a program's own page may serve as a source (`refusals.md`, last section), and
 two scope calls he can reverse: ASPIRE is in although it takes engineering students only, and DUNE South
@@ -70,6 +77,10 @@ Saxon, 2026-12-06:
 - A real-browser test run on the 23 capture-list programs, by a researcher subagent with Claude in
   Chrome on his Mac. It stops at any bot check, CAPTCHA, login or certificate warning, and his browser
   hook refuses flagged hosts. Pages it reached are used, marked as read through Claude in Chrome.
+- Pages: organise the list by due date, with a short snippet and a link to each program, the part of
+  Juan's list he found most useful. A rough draft of the list goes live that night. Advice pages
+  (personal statements, how to look for programs, how many to apply to) come after the list. Questions
+  while he was away went to the advisor, whose calls are in `page-spec.md`, section 6 held for him.
 
 Lead and advisor, at Saxon's request, 2026-11-10:
 

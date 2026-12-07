@@ -1,26 +1,102 @@
 <%
+// ===========================================================================
+// LABELS: every word the REU list shows, in one place. Reword them here.
+// {name} marks a value filled in when the page is built or read.
+// Spec: opportunities/_notes/page-spec.md, sections 1 and 4.
+// ===========================================================================
+var LABELS = {
+  bannerTitle: "Rough draft",
+  bannerText: "This page is a rough draft and has not been fully reviewed. The program's own page is the authority for every date and requirement.",
+  summary: "{total} programs. {open} with a summer {year} deadline ahead, {unknown} with no {year} deadline posted, {passed} passed. Entries were checked between {from} and {to}.",
+  legend: [
+    "Checked: the day the program's own pages were last read.",
+    "Usually: when this program's deadline has fallen before. Its {summer} date was not posted on the day it was checked.",
+    "Citizenship, community college and year in school limits appear only when the program's page states them."
+  ],
+  headingOpen: "Deadline ahead",
+  headingUnknown: "No {year} deadline posted yet",
+  headingPassed: "Deadline passed",
+  headingOther: "Other lists",
+  sections: {
+    "nov-dec": "November or December",
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr-later": "April or later",
+    "rolling": "Rolling",
+    "none": "No usual date known",
+    "not-running": "Not running in summer {summer}"
+  },
+  count: "({n})",
+  usually: "Usually {when}",
+  notPosted: "{summer} date not posted",
+  noDate: "No date posted",
+  closed: "Deadline passed",
+  kinds: { "nsf-reu": "NSF REU", "national-lab": "National lab", "nasa": "NASA", "other": "Other" },
+  more: "+{n}",
+  etap: "Apply on ETAP",
+  awaiting: "Awaiting funding",
+  cancelled: "Not running in summer {summer}",
+  confirmed: "Confirmed for {summer}",
+  notConfirmed: "Not confirmed for {summer}",
+  noncitizensYes: "Open without U.S. citizenship or a green card",
+  noncitizensNo: "Not open without U.S. citizenship or a green card",
+  ccYes: "Open to community college students",
+  ccNo: "Not open to community college students",
+  years: "Year in school: {text}",
+  season: "Summer {summer}: {text}",
+  apply: "Apply",
+  eligibility: "Eligibility",
+  projects: "Projects",
+  linkName: "{label}: {title}",
+  checked: "Checked {date}",
+  correction: "Report a correction",
+  correctionTo: "s.stockton@tcu.edu",
+  correctionSubject: "Report a correction: {id}",
+  months: ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"],
+  monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  // Filters, added by the page script only (spec section 2).
+  filterField: "Field",
+  filterAll: "All",
+  filterCitizens: "Hide programs not open without U.S. citizenship or a green card",
+  filterShown: "{n} of {total} shown",
+  filterReset: "Show all"
+};
+
 // ---------------------------------------------------------------------------
-// Template for the REU list (opportunities/reu/index.qmd).
+// How the page is built.
 //
-// The page has three listings over the same data file, one per group, and
-// each passes `group` in template-params ("open", "passed" or "unknown").
-// This template keeps only that group's entries.
+// One listing (index.qmd) runs this template once over programs.yml. Rows
+// with last_verified null are left out. Each row lands in one of three groups
+// by the rule in groupOf(): deadline ahead (one section per month), no
+// deadline posted yet (sections by the usual time), deadline passed (flat,
+// newest first). A row with no deadline whose season_note records the close
+// ("Applications for summer 2027 closed on November 30.") counts as passed:
+// closedOn() reads that date at build time, and it travels to the script in
+// data-closed, while data-deadline stays empty.
 //
-// The site is rebuilt only on a push, so a grouping made at build time goes
-// stale as deadlines pass. The script at the bottom re-runs the same rule in
-// the reader's browser against today's date and moves entries between the
-// three lists. It reuses groupOf() through toString(), so the rule is written
-// once. Readers without JavaScript get the build-time grouping.
+// The site is rebuilt only on a push, so the build-time grouping goes stale as
+// deadlines pass. The script at the bottom re-runs the same rule against the
+// reader's date: it moves only the entries whose place changed, re-sorts the
+// lists that took entries, recounts, and hides empty sections. groupOf(),
+// placeOf() and compareItems() reach the script through toString(), so each
+// rule is written once. Readers without JavaScript get the build-time page.
 //
-// The output is wrapped in a raw HTML fence because Quarto pastes it into the
-// page as markdown, and Pandoc would otherwise read the indented HTML as
-// markdown, leave divs open and nest one group's list inside another.
+// The H2 headings are markdown, so Quarto gives them section anchors. Quarto
+// renders listing output on its own, though, so they do not reach the table of
+// contents: the jump row links them instead. Every
+// other piece is a raw HTML block, because Pandoc would read indented HTML as
+// markdown. The H3 ids are set by hand and the jump row links them.
 //
 // Quarto runs these templates with lodash, not EJS, and the two print tags are
 // the other way round: the one with a minus sign escapes HTML and the one with
-// an equals sign prints raw. Every data value uses the minus tag. The only raw
-// print is the function source in the script. (Never write a literal tag inside
-// these comments: the template parser reads it even here.)
+// an equals sign prints raw. Every data value goes through esc() or the minus
+// tag. The raw prints are the function sources and the JSON for the script.
+// (Never write a literal tag, or a dollar sign before a brace, anywhere in
+// this file: the template parser reads them even inside comments.)
 // ---------------------------------------------------------------------------
 
 function groupOf(item, today) {
@@ -28,105 +104,445 @@ function groupOf(item, today) {
   var year = Number(today.slice(0, 4));
   var month = Number(today.slice(5, 7));
   var season = month >= 8 ? year + 1 : year;
-  var deadline = item.deadline ? String(item.deadline).slice(0, 10) : "";
+  var deadline = item.deadline || "";
   if (item.status === "cancelled") return "unknown";
-  if (Number(item.summer) !== season || !deadline) return "unknown";
+  if (Number(item.summer) !== season) return "unknown";
+  // A row whose season note records the close (item.closed, from closedOn())
+  // stays passed at any date until the season rolls over.
+  if (item.closed) return "passed";
+  if (!deadline) return "unknown";
   return deadline >= today ? "open" : "passed";
 }
 
-var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function nice(d) {
-  // "2027-02-01" -> "Feb 1, 2027". Done by hand so no time zone shifts the day.
-  if (!d) return "";
-  var s = String(d).slice(0, 10).split("-");
-  return MONTHS[Number(s[1]) - 1] + " " + Number(s[2]) + ", " + s[0];
+function placeOf(item, today) {
+  // The list an entry belongs in: a month section, a usual-time section or
+  // the passed list. item.usual is already a section key (usualPlace below).
+  var g = groupOf(item, today);
+  if (g === "open") return "due-" + item.deadline.slice(0, 7);
+  if (g === "passed") return "passed";
+  if (item.status === "cancelled") return "not-running";
+  return item.usual;
 }
 
-var KIND = { "nsf-reu": "NSF REU", "national-lab": "National lab",
-             "nasa": "NASA", "other": "Other" };
-var STATUS = { "awaiting-funding": "Awaiting funding",
-               "cancelled": "Not running this summer" };
+function compareItems(kind, a, b) {
+  // a and b carry deadline, closed, order and title as strings (data-*
+  // attributes). Passed rows sort by deadline, or by the closing date.
+  var t = a.title.localeCompare(b.title);
+  if (kind === "passed") return (b.deadline || b.closed || "").localeCompare(a.deadline || a.closed || "") || t;
+  if (kind === "open") return (a.deadline || "").localeCompare(b.deadline || "") || t;
+  return (Number(a.order) - Number(b.order)) || t;
+}
 
-var group = templateParams.group;
+// The data is written in English whatever the labels say.
+var MONTH_NUM = {};
+["january", "february", "march", "april", "may", "june", "july", "august",
+ "september", "october", "november", "december"].forEach(function (m, i) { MONTH_NUM[m] = i + 1; });
+var PART = { early: 0, mid: 1, late: 2 };
+
+function closedOn(seasonNote, summer) {
+  // A page that gives no year on its date leaves `deadline` null, and the
+  // checkers record the close in season_note in exactly this form:
+  // "Applications for summer 2027 closed on November 30." Returns the closing
+  // date (August to December fall in the year before `summer`) or "".
+  var m = /^Applications for summer (\d{4}) closed on ([A-Z][a-z]+) (\d{1,2})\.$/.exec(String(seasonNote || ""));
+  if (!m || Number(m[1]) !== Number(summer)) return "";
+  var mon = MONTH_NUM[m[2].toLowerCase()], day = Number(m[3]);
+  if (!mon || day < 1 || day > 31) return "";
+  var y = mon >= 8 ? Number(summer) - 1 : Number(summer);
+  return y + "-" + String(mon).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+}
+
+function usualPlace(usual) {
+  // "late January" -> section "jan", order 2. September and other months
+  // after March go to "April or later", in calendar order.
+  if (!usual) return { key: "none", order: 0, when: "" };
+  var u = String(usual).trim();
+  if (u.toLowerCase() === "rolling") return { key: "rolling", order: 0, when: "" };
+  var bits = u.split(/\s+/);
+  var part = PART[bits[0].toLowerCase()];
+  var m = MONTH_NUM[(bits[1] || "").toLowerCase()];
+  if (part === undefined || !m) return { key: "none", order: 0, when: "" };
+  var key, idx;
+  if (m === 11 || m === 12) { key = "nov-dec"; idx = m - 11; }
+  else if (m === 1) { key = "jan"; idx = 0; }
+  else if (m === 2) { key = "feb"; idx = 0; }
+  else if (m === 3) { key = "mar"; idx = 0; }
+  else { key = "apr-later"; idx = m - 4; }
+  return { key: key, order: idx * 3 + part, when: u };
+}
+
+function ymd(v) {
+  // A YAML date may arrive as a Date or a string. Always "YYYY-MM-DD" or "".
+  if (v === null || v === undefined || v === "") return "";
+  if (Object.prototype.toString.call(v) === "[object Date]") {
+    if (isNaN(v.getTime())) return "";
+    return v.getUTCFullYear() + "-" + String(v.getUTCMonth() + 1).padStart(2, "0") +
+           "-" + String(v.getUTCDate()).padStart(2, "0");
+  }
+  var s = String(v).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+}
+
+function fill(text, values) {
+  return String(text).replace(/\{(\w+)\}/g, function (all, k) {
+    return values[k] === undefined ? all : values[k];
+  });
+}
+
+function esc(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function shortDate(d, withYear) {
+  // "2026-12-02" -> "Dec 2, 2026". Done by hand so no time zone shifts the day.
+  var s = d.split("-");
+  return LABELS.monthsShort[Number(s[1]) - 1] + " " + Number(s[2]) + (withYear ? ", " + s[0] : "");
+}
+function weekday(d) {
+  var s = d.split("-");
+  return LABELS.weekdays[new Date(Date.UTC(Number(s[0]), Number(s[1]) - 1, Number(s[2]))).getUTCDay()];
+}
+
+// ----- Build-time grouping ---------------------------------------------------
 var now = new Date();
-var today = now.getFullYear() + "-" +
-            String(now.getMonth() + 1).padStart(2, "0") + "-" +
-            String(now.getDate()).padStart(2, "0");
+var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") +
+            "-" + String(now.getDate()).padStart(2, "0");
+var buildSeason = Number(today.slice(5, 7)) >= 8 ? Number(today.slice(0, 4)) + 1 : Number(today.slice(0, 4));
 
-var mine = items.filter(function (it) { return groupOf(it, today) === group; });
-mine.sort(function (a, b) {
-  if (group === "unknown") return String(a.title).localeCompare(String(b.title));
-  return String(a.deadline).localeCompare(String(b.deadline));
+var rows = items.filter(function (it) { return ymd(it.last_verified); }).map(function (it) {
+  var u = usualPlace(it.usual_deadline);
+  return {
+    it: it,
+    id: String(it.id || ""),
+    title: String(it.title || ""),
+    deadline: ymd(it.deadline),
+    closed: closedOn(it.season_note, it.summer),
+    checked: ymd(it.last_verified),
+    summer: Number(it.summer),
+    status: it.status || "",
+    usual: u.key,
+    order: String(u.order),
+    when: u.when,
+    area: Array.isArray(it.area) ? it.area.map(String) : []
+  };
 });
+rows.forEach(function (r) { r.place = placeOf(r, today); r.group = groupOf(r, today); });
+
+var dataYear = rows.reduce(function (m, r) { return Math.max(m, r.summer || 0); }, 0) || buildSeason;
+var counts = { open: 0, unknown: 0, passed: 0 };
+rows.forEach(function (r) { counts[r.group] += 1; });
+var checkedDays = rows.map(function (r) { return r.checked; }).sort();
+var firstDay = checkedDays[0] || "", lastDay = checkedDays[checkedDays.length - 1] || "";
+var sameYear = firstDay.slice(0, 4) === lastDay.slice(0, 4);
+
+// Month sections, in date order, for the deadline-ahead group.
+var monthKeys = [];
+rows.forEach(function (r) {
+  if (r.group === "open" && monthKeys.indexOf(r.place) < 0) monthKeys.push(r.place);
+});
+monthKeys.sort();
+function monthName(place, short) {
+  var y = place.slice(4, 8), m = Number(place.slice(9, 11));
+  return (short ? LABELS.monthsShort : LABELS.months)[m - 1] + " " + y;
+}
+var UNKNOWN_KEYS = ["nov-dec", "jan", "feb", "mar", "apr-later", "rolling", "none", "not-running"];
+
+function rowsIn(place, kind) {
+  return rows.filter(function (r) { return r.place === place; })
+             .sort(function (a, b) { return compareItems(kind, a, b); });
+}
+
+function countHtml(n) {
+  return '<span class="sx-reu__count" data-count>' + esc(fill(LABELS.count, { n: n })) + '</span>';
+}
+
+function yearSpan(y) { return '<span class="sx-reu-year">' + esc(y) + '</span>'; }
+
+// ----- One entry -------------------------------------------------------------
+function entry(r) {
+  var it = r.it, h = [];
+  var closed = !!r.closed || (r.deadline && r.deadline < today);
+  var shown = r.deadline || r.closed;   // the date the rail prints
+  var cls = "sx-reu-item " + (shown ? "is-dated" : "is-undated") + (closed ? " is-closed" : "");
+  h.push('<li class="' + cls + '" id="reu-' + esc(r.id) + '"' +
+         ' data-id="' + esc(r.id) + '" data-title="' + esc(r.title) + '"' +
+         ' data-deadline="' + esc(r.deadline) + '"' + (r.closed ? ' data-closed="' + esc(r.closed) + '"' : '') +
+         ' data-summer="' + esc(r.summer) + '"' +
+         ' data-status="' + esc(r.status) + '" data-usual="' + esc(r.usual) + '"' +
+         ' data-order="' + esc(r.order) + '" data-area="' + esc(r.area.join(" ")) + '"' +
+         ' data-noncitizens="' + esc(it.noncitizens === true ? "true" : it.noncitizens === false ? "false" : "") + '">');
+
+  // Date rail.
+  h.push('<div class="sx-reu-item__rail">');
+  if (shown) {
+    h.push('<time class="sx-reu-item__date" datetime="' + esc(shown) + '">' + esc(shortDate(shown, false)) + '</time>');
+    h.push('<span class="sx-reu-item__day">' + esc(weekday(shown)) + '</span>');
+    h.push('<span class="sx-reu-item__closed"' + (closed ? '' : ' hidden') + '>' + esc(LABELS.closed) + '</span>');
+  } else if (r.usual === "rolling") {
+    h.push('<span class="sx-reu-item__usual">' + esc(LABELS.sections.rolling) + '</span>');
+  } else if (r.when) {
+    h.push('<span class="sx-reu-item__usual">' + esc(fill(LABELS.usually, { when: r.when })) + '</span>');
+    h.push('<span class="sx-reu-item__day">' + esc(fill(LABELS.notPosted, { summer: r.summer })) + '</span>');
+  } else {
+    h.push('<span class="sx-reu-item__usual">' + esc(LABELS.noDate) + '</span>');
+  }
+  h.push('</div>');
+
+  h.push('<div class="sx-reu-item__body">');
+  h.push('<p class="sx-reu-item__title"><a href="' + esc(it.url) + '">' + esc(r.title) + '</a></p>');
+  var where = [it.host, it.location].filter(Boolean).map(esc).join(" · ");
+  if (where) h.push('<p class="sx-reu-item__host">' + where + '</p>');
+  if (it.note) h.push('<p class="sx-reu-item__note">' + esc(it.note) + '</p>');
+  if (it.season_note) h.push('<p class="sx-reu-item__season">' + esc(fill(LABELS.season, { summer: r.summer, text: it.season_note })) + '</p>');
+
+  // Chips.
+  var chips = [];
+  if (LABELS.kinds[it.kind]) chips.push('<span class="sx-chip">' + esc(LABELS.kinds[it.kind]) + '</span>');
+  r.area.slice(0, 4).forEach(function (a) { chips.push('<span class="sx-chip sx-chip--quiet">' + esc(a) + '</span>'); });
+  if (r.area.length > 4) {
+    chips.push('<span class="sx-chip sx-chip--quiet" title="' + esc(r.area.slice(4).join(", ")) + '">' +
+               esc(fill(LABELS.more, { n: r.area.length - 4 })) + '</span>');
+  }
+  if (it.applies_via === "etap") chips.push('<span class="sx-chip sx-chip--quiet">' + esc(LABELS.etap) + '</span>');
+  if (r.status === "awaiting-funding") chips.push('<span class="sx-chip sx-chip--gold">' + esc(LABELS.awaiting) + '</span>');
+  if (r.status === "cancelled") chips.push('<span class="sx-chip sx-chip--gold">' + esc(fill(LABELS.cancelled, { summer: r.summer })) + '</span>');
+  if (r.status === "confirmed" && !r.deadline && !r.closed) chips.push('<span class="sx-chip sx-chip--quiet">' + esc(fill(LABELS.confirmed, { summer: r.summer })) + '</span>');
+  if (r.status === "unknown" && r.deadline) chips.push('<span class="sx-chip sx-chip--gold">' + esc(fill(LABELS.notConfirmed, { summer: r.summer })) + '</span>');
+  if (it.noncitizens === true) chips.push('<span class="sx-chip sx-reu-chip--open">' + esc(LABELS.noncitizensYes) + '</span>');
+  if (chips.length) h.push('<div class="sx-reu-item__chips">' + chips.join("") + '</div>');
+
+  // Facts the page states.
+  var facts = [];
+  if (it.noncitizens === false) facts.push(LABELS.noncitizensNo);
+  if (it.community_college === true) facts.push(LABELS.ccYes);
+  if (it.community_college === false) facts.push(LABELS.ccNo);
+  if (it.year_limits) facts.push(fill(LABELS.years, { text: it.year_limits }));
+  if (facts.length) {
+    h.push('<ul class="sx-reu-item__facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>');
+  }
+
+  // Links.
+  var links = [["apply", it.apply_url], ["eligibility", it.eligibility_url], ["projects", it.projects_url]]
+    .filter(function (p) { return p[1]; })
+    .map(function (p) {
+      return '<a class="sx-reu-item__link" href="' + esc(p[1]) + '" aria-label="' +
+             esc(fill(LABELS.linkName, { label: LABELS[p[0]], title: r.title })) + '">' + esc(LABELS[p[0]]) + '</a>';
+    });
+  if (links.length) h.push('<p class="sx-reu-item__links">' + links.join("") + '</p>');
+
+  // Foot.
+  var mail = "mailto:" + LABELS.correctionTo + "?subject=" +
+             encodeURIComponent(fill(LABELS.correctionSubject, { id: r.id }));
+  h.push('<p class="sx-reu-item__foot"><span>' +
+         fill(esc(LABELS.checked), { date: '<time datetime="' + esc(r.checked) + '">' + esc(shortDate(r.checked, true)) + '</time>' }) +
+         '</span><a class="sx-reu-item__fix" href="' + esc(mail) + '" aria-label="' +
+         esc(fill(LABELS.linkName, { label: LABELS.correction, title: r.title })) + '">' + esc(LABELS.correction) + '</a></p>');
+
+  h.push('</div></li>');
+  return h.join("");
+}
+
+function section(place, heading, kind) {
+  var list = rowsIn(place, kind);
+  return '<section class="sx-reu__section" data-section="' + esc(place) + '"' + (list.length ? '' : ' hidden') + '>' +
+         '<h3 id="' + esc(kind === "unknown" ? "usual-" + place : place) + '">' + heading + ' ' + countHtml(list.length) + '</h3>' +
+         '<ul class="sx-reu__list" data-place="' + esc(place) + '" data-kind="' + esc(kind) + '">' +
+         list.map(entry).join("") + '</ul></section>';
+}
+
+// ----- Pieces of the page -----------------------------------------------------
+var summaryHtml = fill(esc(LABELS.summary), {
+  total: '<span data-total>' + rows.length + '</span>',
+  open: '<span data-group-count="open">' + counts.open + '</span>',
+  unknown: '<span data-group-count="unknown">' + counts.unknown + '</span>',
+  passed: '<span data-group-count="passed">' + counts.passed + '</span>',
+  year: yearSpan(buildSeason),
+  from: esc(shortDate(firstDay, !sameYear)),
+  to: esc(shortDate(lastDay, true))
+});
+
+// The jump row: one link per month section, then the other two groups (their
+// H2s come from a listing, so Quarto leaves them out of the table of contents).
+var jumpHtml = monthKeys.map(function (k) {
+  var n = rows.filter(function (r) { return r.place === k; }).length;
+  return '<li data-jump="' + esc(k) + '"><a href="#' + esc(k) + '">' + esc(monthName(k, true)) + ' ' + countHtml(n) + '</a></li>';
+}).join("") +
+  '<li><a href="#reu-unknown">' + fill(esc(LABELS.headingUnknown), { year: yearSpan(buildSeason) }) +
+  ' <span class="sx-reu__count">' + fill(esc(LABELS.count), { n: '<span data-jump-count="unknown">' + counts.unknown + '</span>' }) + '</span></a></li>' +
+  '<li><a href="#reu-passed">' + esc(LABELS.headingPassed) +
+  ' <span class="sx-reu__count">' + fill(esc(LABELS.count), { n: '<span data-jump-count="passed">' + counts.passed + '</span>' }) + '</span></a></li>';
+
+var openHtml = monthKeys.map(function (k) { return section(k, esc(monthName(k, false)), "open"); }).join("") +
+  '<ul class="sx-reu__list sx-reu__catch" data-catch="open" data-kind="open" hidden></ul>';
+
+var unknownHtml = UNKNOWN_KEYS.map(function (k) {
+  return section(k, esc(fill(LABELS.sections[k], { summer: dataYear })), "unknown");
+}).join("") + '<ul class="sx-reu__list sx-reu__catch" data-catch="unknown" data-kind="unknown" hidden></ul>';
+
+var passedList = rowsIn("passed", "passed");
+var passedHtml = '<ul class="sx-reu__list" data-place="passed" data-catch="passed" data-kind="passed">' +
+  passedList.map(entry).join("") + '</ul>';
+
+// What the script needs from the build.
+var RUNTIME = {
+  count: LABELS.count, closed: LABELS.closed,
+  filterField: LABELS.filterField, filterAll: LABELS.filterAll,
+  filterCitizens: LABELS.filterCitizens, filterShown: LABELS.filterShown,
+  filterReset: LABELS.filterReset
+};
 %>
 ```{=html}
-<div class="sx-reu" data-group="<%- group %>">
-<p class="sx-reu__count"><span class="sx-reu__n"><%- mine.length %></span> <span class="sx-reu__word"><%- mine.length === 1 ? "program" : "programs" %></span></p>
-<p class="sx-reu__empty"<% if (mine.length) { %> hidden<% } %>>None right now.</p>
-<ul class="sx-reu__list">
-<% for (const it of mine) { %>
-  <li class="sx-reu-item"
-      data-title="<%- it.title %>"
-      data-deadline="<%- it.deadline ? String(it.deadline).slice(0, 10) : '' %>"
-      data-summer="<%- it.summer %>"
-      data-status="<%- it.status || '' %>">
-    <div class="sx-reu-item__head">
-      <a class="sx-reu-item__title" href="<%- it.url %>"><%- it.title %></a>
-      <span class="sx-reu-item__deadline">
-        <% if (it.deadline) { %>Summer <%- it.summer %> deadline: <strong><%- nice(it.deadline) %></strong>
-        <% } else { %>Summer <%- it.summer %> deadline: not announced<% } %>
-      </span>
-    </div>
-    <% if (it.host) { %><div class="sx-reu-item__host"><%- it.host %><% if (it.location) { %> · <%- it.location %><% } %></div><% } %>
-    <% if (it.note) { %><p class="sx-reu-item__note"><%- it.note %></p><% } %>
-    <% if (it.season_note) { %><p class="sx-reu-item__note"><%- it.season_note %></p><% } %>
-    <div class="sx-reu-item__meta">
-      <% if (it.kind && KIND[it.kind]) { %><span class="sx-chip"><%- KIND[it.kind] %></span><% } %>
-      <% for (const a of (it.area || [])) { %><span class="sx-chip sx-chip--quiet"><%- a %></span><% } %>
-      <% if (STATUS[it.status]) { %><span class="sx-chip sx-chip--gold"><%- STATUS[it.status] %></span><% } %>
-      <% if (it.applies_via === "etap") { %><span class="sx-chip sx-chip--quiet">Apply on ETAP</span><% } %>
-    </div>
-    <p class="sx-reu-item__checked">
-      <% if (it.last_verified) { %>Checked against the program page on <%- nice(it.last_verified) %>
-      <% } else { %><span class="sx-reu-item__unchecked">Not yet checked against the program page</span><% } %>
-    </p>
-  </li>
-<% } %>
-</ul>
+<div class="sx-reu sx-reu--top">
+<div class="sx-reu__banner" role="note"><p class="sx-reu__banner-title"><%- LABELS.bannerTitle %></p><p><%- LABELS.bannerText %></p></div>
+<p class="sx-reu__summary"><%= summaryHtml %></p>
+<nav class="sx-reu__jump" aria-label="<%- LABELS.headingOpen %>"><ul><%= jumpHtml %></ul></nav>
+<ul class="sx-reu__legend"><% LABELS.legend.forEach(function (line) { %><li><%- fill(line, { summer: dataYear }) %></li><% }); %></ul>
 </div>
-<% if (group === "open") { %>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  var groupOf = <%= groupOf.toString() %>;
-  var now = new Date();
-  var today = now.getFullYear() + "-" +
-              String(now.getMonth() + 1).padStart(2, "0") + "-" +
-              String(now.getDate()).padStart(2, "0");
-  var lists = {};
-  document.querySelectorAll(".sx-reu").forEach(function (box) {
-    lists[box.dataset.group] = box;
-  });
-  // Move every entry to the list today's date puts it in.
-  document.querySelectorAll(".sx-reu-item").forEach(function (li) {
-    var g = groupOf({ deadline: li.dataset.deadline, summer: li.dataset.summer,
-                      status: li.dataset.status }, today);
-    if (lists[g]) lists[g].querySelector(".sx-reu__list").appendChild(li);
-  });
-  // Re-sort, recount and show or hide the "None right now" line.
-  Object.keys(lists).forEach(function (g) {
-    var box = lists[g], ul = box.querySelector(".sx-reu__list");
-    var lis = Array.prototype.slice.call(ul.children);
-    lis.sort(function (a, b) {
-      return g === "unknown" ? a.dataset.title.localeCompare(b.dataset.title)
-                             : a.dataset.deadline.localeCompare(b.dataset.deadline);
-    });
-    lis.forEach(function (li) { ul.appendChild(li); });
-    box.querySelector(".sx-reu__n").textContent = lis.length;
-    box.querySelector(".sx-reu__word").textContent = lis.length === 1 ? "program" : "programs";
-    box.querySelector(".sx-reu__empty").hidden = lis.length > 0;
-  });
-});
-</script>
-<% } %>
 ```
+
+## <%- LABELS.headingOpen %> {#reu-ahead}
+
+```{=html}
+<div class="sx-reu sx-reu__box" data-box="open"><%= openHtml %></div>
+```
+
+## <%= fill(esc(LABELS.headingUnknown), { year: "[" + buildSeason + "]{.sx-reu-year}" }) %> {#reu-unknown}
+
+```{=html}
+<div class="sx-reu sx-reu__box" data-box="unknown"><%= unknownHtml %></div>
+```
+
+## <%- LABELS.headingPassed %> {#reu-passed}
+
+```{=html}
+<div class="sx-reu sx-reu__box" data-box="passed"><%= passedHtml %></div>
+<script>
+(function () {
+  var groupOf = <%= groupOf.toString() %>;
+  var placeOf = <%= placeOf.toString() %>;
+  var compareItems = <%= compareItems.toString() %>;
+  var L = <%= JSON.stringify(RUNTIME) %>;
+  function run() {
+    var now = new Date();
+    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") +
+                "-" + String(now.getDate()).padStart(2, "0");
+    var season = Number(today.slice(5, 7)) >= 8 ? Number(today.slice(0, 4)) + 1 : Number(today.slice(0, 4));
+    var touched = [];
+    // Move only the entries whose place changed.
+    document.querySelectorAll(".sx-reu-item").forEach(function (li) {
+      var d = li.dataset;
+      var item = { deadline: d.deadline, closed: d.closed || "", summer: d.summer, status: d.status, usual: d.usual };
+      var place = placeOf(item, today);
+      var closed = !!item.closed || (!!d.deadline && d.deadline < today);
+      li.classList.toggle("is-closed", closed);
+      var mark = li.querySelector(".sx-reu-item__closed");
+      if (mark) mark.hidden = !closed;
+      if (li.parentElement.getAttribute("data-place") === place) return;
+      var target = document.querySelector('.sx-reu [data-place="' + place + '"]') ||
+                   document.querySelector('.sx-reu [data-catch="' + groupOf(item, today) + '"]');
+      if (!target || target === li.parentElement) return;
+      target.appendChild(li);
+      if (touched.indexOf(target) < 0) touched.push(target);
+    });
+    // Re-sort the lists that took entries.
+    touched.forEach(function (ul) {
+      var kind = ul.getAttribute("data-kind");
+      Array.prototype.slice.call(ul.children)
+        .sort(function (a, b) { return compareItems(kind, a.dataset, b.dataset); })
+        .forEach(function (li) { ul.appendChild(li); });
+    });
+    recount();
+    document.querySelectorAll(".sx-reu-year").forEach(function (s) { s.textContent = season; });
+  }
+  function visible(li) { return !li.hidden; }
+  function recount() {
+    document.querySelectorAll(".sx-reu__section").forEach(function (sec) {
+      var n = Array.prototype.filter.call(sec.querySelectorAll(".sx-reu-item"), visible).length;
+      sec.hidden = n === 0;
+      sec.querySelector("[data-count]").textContent = L.count.replace("{n}", n);
+      var jump = document.querySelector('.sx-reu__jump [data-jump="' + sec.getAttribute("data-section") + '"]');
+      if (jump) {
+        jump.hidden = n === 0;
+        jump.querySelector("[data-count]").textContent = L.count.replace("{n}", n);
+      }
+    });
+    document.querySelectorAll(".sx-reu__catch").forEach(function (ul) {
+      ul.hidden = !Array.prototype.some.call(ul.children, visible);
+    });
+    ["open", "unknown", "passed"].forEach(function (g) {
+      var lis = document.querySelectorAll('.sx-reu__box[data-box="' + g + '"] .sx-reu-item');
+      var all = lis.length, shown = Array.prototype.filter.call(lis, visible).length;
+      document.querySelectorAll('[data-group-count="' + g + '"]').forEach(function (s) { s.textContent = all; });
+      document.querySelectorAll('[data-jump-count="' + g + '"]').forEach(function (s) { s.textContent = shown; });
+    });
+  }
+
+  // Filters (spec section 2). Built here, so nothing is on the page without
+  // JavaScript that cannot work without it.
+  function addFilters() {
+    var top = document.querySelector(".sx-reu--top");
+    var items = Array.prototype.slice.call(document.querySelectorAll(".sx-reu-item"));
+    if (!top || !items.length) return;
+    var tags = [];
+    items.forEach(function (li) {
+      (li.dataset.area || "").split(" ").forEach(function (t) { if (t && tags.indexOf(t) < 0) tags.push(t); });
+    });
+    tags.sort();
+    var form = document.createElement("div");
+    form.className = "sx-reu__filters";
+    var fieldLabel = document.createElement("label");
+    fieldLabel.appendChild(document.createTextNode(L.filterField));
+    var select = document.createElement("select");
+    select.className = "form-select form-select-sm";
+    [""].concat(tags).forEach(function (t) {
+      var o = document.createElement("option");
+      o.value = t; o.textContent = t || L.filterAll;
+      select.appendChild(o);
+    });
+    fieldLabel.appendChild(select);
+    var citLabel = document.createElement("label");
+    var cit = document.createElement("input");
+    cit.type = "checkbox";
+    citLabel.appendChild(cit);
+    citLabel.appendChild(document.createTextNode(L.filterCitizens));
+    var status = document.createElement("p");
+    status.className = "sx-reu__shown";
+    status.setAttribute("role", "status");
+    var reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "btn btn-sm btn-outline-secondary";
+    reset.textContent = L.filterReset;
+    form.appendChild(fieldLabel);
+    form.appendChild(citLabel);
+    form.appendChild(reset);
+    form.appendChild(status);
+    var jump = top.querySelector(".sx-reu__jump");
+    top.insertBefore(form, jump || null);
+    function apply() {
+      var field = select.value, hideClosedToNoncitizens = cit.checked, shown = 0;
+      items.forEach(function (li) {
+        var areas = (li.dataset.area || "").split(" ");
+        var hide = (field && areas.indexOf(field) < 0) ||
+                   (hideClosedToNoncitizens && li.dataset.noncitizens === "false");
+        li.hidden = !!hide;
+        if (!hide) shown += 1;
+      });
+      status.textContent = L.filterShown.replace("{n}", shown).replace("{total}", items.length);
+      recount();
+    }
+    select.addEventListener("change", apply);
+    cit.addEventListener("change", apply);
+    reset.addEventListener("click", function () { select.value = ""; cit.checked = false; apply(); select.focus(); });
+    apply();
+  }
+  function start() { run(); addFilters(); }
+  window.sxReu = { run: run, recount: recount, labels: L };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+```
+
+## <%- LABELS.headingOther %> {#reu-other}
