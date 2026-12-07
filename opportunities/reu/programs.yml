@@ -3397,3 +3397,210 @@
   last_verified: 2026-12-03
   note: "Research on nanoscale structures and devices, with training in photolithography, 3D printing and electron microscopy."
   source_url: https://www.bu.edu/photonics-programs/reu/
+
+- id: carnegie-epiic
+  title: "Earth and Planetary Science Interdisciplinary Internship at Carnegie Science (EPIIC)"
+  host: "Carnegie Science, Earth and Planets Laboratory"
+  location: "Washington, DC"
+  deadline: 2027-01-29
+  usual_deadline: "late January"
+  season_note: "Runs May 31 to August 6, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [planetary]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: https://carnegiescience.edu/about/working/interns/epiic-reu
+  url: https://carnegiescience.edu/epiic-reu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten weeks of lab research on Earth and planetary materials, meteorites, geochemistry and the search for life."
+  source_url: https://carnegiescience.edu/about/working/interns/epiic-reu
+
+- id: carnegie-cassi
+  title: "Carnegie Astrophysics Summer Student Internship Program (CASSI)"
+  host: "Carnegie Observatories"
+  location: "Pasadena, CA"
+  deadline: 2027-01-31
+  usual_deadline: "late January"
+  season_note: "The application for summer 2027 opens in December."
+  status: confirmed
+  kind: other
+  area: [astronomy, astrophysics]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://carnegiescience.edu/cassi
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week astrophysics research and instrumentation internship with a coding boot camp, for students at California colleges."
+  source_url: https://carnegiescience.edu/about/working/interns/cassi
+
+- id: umich-picasso
+  title: "Program in Climate and Space Science Observation (PICASSO)"
+  host: "University of Michigan"
+  location: "Ann Arbor, MI"
+  deadline: 2027-01-31
+  usual_deadline: "late January"
+  season_note: "The application period begins December 15, 2026."
+  status: confirmed
+  kind: nsf-reu
+  area: [space, planetary]
+  applies_via: etap
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://etap.nsf.gov/search
+  eligibility_url: https://picasso-reu.engin.umich.edu/how-to-apply/
+  projects_url: null
+  url: https://picasso-reu.engin.umich.edu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Climate and space science research: meteorology, aerosols, remote sensing, space weather and planetary atmospheres."
+  source_url: https://picasso-reu.engin.umich.edu/how-to-apply/
+
+- id: amnh-astro
+  title: "Research Experience for Undergraduates in Physical Sciences (Earth and Planetary Sciences and Astrophysics)"
+  host: "American Museum of Natural History"
+  location: "New York, NY"
+  deadline: null
+  usual_deadline: "late January"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [astrophysics, planetary]
+  applies_via: null
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: true
+  apply_url: null
+  eligibility_url: https://www.amnh.org/research/richard-gilder-graduate-school/reu-undergraduate-internships
+  projects_url: null
+  url: https://www.amnh.org/research/richard-gilder-graduate-school/reu-undergraduate-internships
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week museum-based research in astrophysics and Earth and planetary science, run with CUNY."
+  source_url: null
+
+- id: columbia-paqm
+  title: "Research Experiences for Undergraduates (REU), Columbia MRSEC"
+  host: "Columbia University"
+  location: "New York, NY"
+  deadline: 2027-02-12
+  usual_deadline: "mid February"
+  season_note: "Letters of recommendation are due by the application deadline."
+  status: confirmed
+  kind: other
+  area: [condensed-matter]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Materials research on advanced semiconductors and quantum metamaterials, run jointly with City College of New York."
+  source_url: https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu
+
+- id: jpl-sip
+  title: "JPL Summer Internship Program"
+  host: "NASA Jet Propulsion Laboratory"
+  location: "Pasadena, CA"
+  deadline: 2027-03-12
+  usual_deadline: "mid March"
+  season_note: null
+  status: confirmed
+  kind: nasa
+  area: [space]
+  applies_via: null
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/
+  projects_url: null
+  url: https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week full-time internship with a JPL scientist or engineer mentor, open to undergraduate and graduate STEM students."
+  source_url: https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/
+
+- id: odu-accelerator
+  title: "ODU/Jlab Research Experience for Undergraduates in Accelerator and Nuclear Physics"
+  host: "Old Dominion University with Jefferson Lab"
+  location: "Newport News, VA"
+  deadline: null
+  usual_deadline: "late February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [nuclear, particle]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://www.jlab.org/accelerator/reu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Research on superconducting RF structures, accelerator design and particle detectors at Jefferson Lab."
+  source_url: null
+
+- id: princeton-biophysics
+  title: "Research Experiences for Undergraduates in Molecular Biophysics"
+  host: "Princeton University"
+  location: "Princeton, NJ"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: other
+  area: [biophysics]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://reumolbiophysics.princeton.edu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: null
+  source_url: null
+
+- id: umich-biophysics
+  title: "Biophysics REU"
+  host: "University of Michigan"
+  location: "Ann Arbor, MI"
+  deadline: null
+  usual_deadline: "late February"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [biophysics]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Must have finished one year of college by the start. Not open to students graduating before the summer."
+  community_college: false
+  apply_url: https://lsa.infoready4.com/#freeformCompetitionDetail/2000934
+  eligibility_url: https://reu.biop.lsa.umich.edu/
+  projects_url: https://reu.biop.lsa.umich.edu/projects
+  url: https://reu.biop.lsa.umich.edu/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten weeks of experimental and computational biophysics research in Michigan labs, open only to students from other schools."
+  source_url: null

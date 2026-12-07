@@ -4,24 +4,25 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-04):** Steps 1 and 2 done. Step 3 reading done for every saved program: waves 1 to 4
-(b01 to b16), re-reads r01 and r02, 15 new rows (n01 to n04) for distinct programs named on saved pages,
-and 24 more (m01 to m05): 14 of the 15 materials, optics and space-science REUs Saxon added on 2026-12-03
-(uw-imod needs a person), BU's nanomanufacturing REU, which shares bu-biophotonics' application, 7
-programs that the old domain-wide blocks had kept out (now fetched), navy-nreip at its new address, and
-hawaii-ifa after its certificate fix. All checked by Opus and merged. `programs.yml` has 142 entries, 141
-verified. Only nrao-nac, whose page is gone, stays held. utaustin-mrsec, ucsb-mrsec and rice-nanotech came
-from NSF's REU site list, but their pages do not call them NSF REUs, so their kind is other.
-`refusals.md` answers Saxon's question of 2026-12-03 on why sites refused the script. Since then the
-never-ask list is per host, the fetch script carries one missing intermediate certificate
-(`scripts/certs/`), and a redirect with no Location stops it as a bot check. 23 programs need a person's
-visit, all unticked on `capture-list.md` (coe-spectroscopy, already read, is ticked).
-`scripts/capture_pages.py` (2026-12-04) makes each visit one click: it opens the page in Saxon's browser,
-and a bookmark copies the page as shown for the helper to save. Next: Saxon's capture run, then a reading
-wave for those pages. Without waiting for it: the live link pass (`check_programs.py` without
+**Status (2026-12-06):** Steps 1 and 2 done. Step 3 reading done for every saved program: waves 1 to 4
+(b01 to b16), re-reads r01 and r02, new rows n01 to n04 and m01 to m05, and c01 and c02, all checked by
+Opus and merged. `programs.yml` has 151 entries, 150 verified. Only nrao-nac, whose page is gone, stays
+held. c01 is the 8 programs a real-browser test run reached on 2026-12-06 (Saxon's request: a researcher
+subagent with Claude in Chrome on his Mac, stopping at any check). Their pages are marked in each
+manifest as read through Claude in Chrome, and three parts the researcher summarised instead of copying
+were left out. c02 is umich-biophysics at its new site. The run's other results: Saxon's browser hook
+stopped Caltech (robots.txt), Fermilab (4), Harvard Banneker, LACC, UC Merced and IMOD, and UT TAURUS timed
+out. A search found new addresses for five gone pages (candidates.md): PGGURP is now SUPPR at LPI, so
+nasa-pggurp is out and jpl-surp-planetary is SUPPR's row. 14 programs remain on `capture-list.md` for
+Saxon's run with `scripts/capture_pages.py`, each at its current address. Next: Saxon's capture run, then
+a reading wave for those pages. Without waiting for it: the live link pass (`check_programs.py` without
 `--no-net`), then step 3b. Open for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical
 engineering, and whether a dated Internet Archive copy of a program's own page may serve as a source
-(`refusals.md`, last section). The 8 SPS policy, outreach and history positions stay under
+(`refusals.md`, last section). Found on 2026-12-06, his to fix: his agent guard lets read-only agents write
+only under /tmp/claude-504/s/, not where Claude Code puts this Mac's session scratchpads, and the
+researcher summarised parts of saved page files (its agent file should say to copy page text exactly). Standing notes:
+utaustin-mrsec, ucsb-mrsec and rice-nanotech came from NSF's REU site list, but their pages do not call
+them NSF REUs, so their kind is other. The 8 SPS policy, outreach and history positions stay under
 sps-internships, and the Breakthrough Listen sites in Europe wait with the other international programs
 (Later).
 
@@ -64,6 +65,12 @@ Saxon, 2026-12-03:
   Our own blocks were narrowed to the hosts that refuse, moved addresses were found, and a person's
   visit covers the rest. Saxon asked for a helper to make those visits fast: `scripts/capture_pages.py`
   (built 2026-12-04).
+
+Saxon, 2026-12-06:
+
+- A real-browser test run on the 23 capture-list programs, by a researcher subagent with Claude in
+  Chrome on his Mac. It stops at any bot check, CAPTCHA, login or certificate warning, and his browser
+  hook refuses flagged hosts. Pages it reached are used, marked as read through Claude in Chrome.
 
 Lead and advisor, at Saxon's request, 2026-11-10:
 
@@ -193,6 +200,8 @@ Reader batches from `--plan-batches 200`, four per wave. Batch files are `source
 | m03 | 5 | nau-astro, utaustin-mrsec, colostate-lasers, ucsb-mrsec, unh-earth-space, rice-nanotech | done | done | 2026-12-03 |
 | m04 | 5 | columbia-nevis, columbia-nanonyc, binghamton-energy, wisc-cmre | done | done | 2026-12-03 |
 | m05 | 5 | navy-nreip, hawaii-ifa, bu-nanomanufacturing | done | done | 2026-12-03 |
+| c01 | browser | carnegie-epiic, carnegie-cassi, umich-picasso, amnh-astro, columbia-paqm, jpl-sip, odu-accelerator, princeton-biophysics | done | done | 2026-12-06 |
+| c02 | 6 | umich-biophysics | done | done | 2026-12-06 |
 
 ### 3b. The watcher (right after step 3, added 2026-11-10)
 
