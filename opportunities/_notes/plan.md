@@ -17,10 +17,15 @@ faculty member). Live link pass done the same evening (commit 6a3574d, paced per
 honoured): 384 links, 1 broken (umd-cresst, the host's certificate names cresst2.astro.umd.edu, not
 fixable here), 58 on hosts that refuse scripts and 18 that robots.txt disallows (mostly form and ETAP
 pages, to check by hand), 2 Google Forms behind a sign-in. Step 6 started early at Saxon's request
-(2026-12-06): the advisor's spec is `page-spec.md`, and the rough draft of the list page goes live that
-night, unlinked, noindex and bannered, with the rest of the section still draft. The placeholder
-paragraphs moved to `placeholder-text.md` for Saxon to rework. Next: step 3b, then the advice pages
-(`page-spec.md` section 5, Saxon first). Open
+(2026-12-06): the advisor's spec is `page-spec.md`, and the rough draft of the list page went live that
+night (commit 8027b05, checked live: 159 entries, noindex, hub still blank, no link in from the site),
+with the rest of the section still draft. The placeholder paragraphs moved to `placeholder-text.md` for
+Saxon to rework. The pre-push review's open items, none blocking: a jump link logs a TypeError from
+quarto-listing.js (scrolling works), the builder's test script (session scratchpad, not kept) printed
+results without asserting them, and the local `_site` holds the held-back research/ and notes/ pages, so
+never `quarto publish` from it (CI does not build them). The Rice nanotech apply link was a Google
+redirect wrapper, unwrapped to the address inside it. Next: step 3b, then the advice pages
+(`page-spec.md` section 5, Saxon first, questions in `advice-interview.md`). Open
 for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical engineering, whether a dated
 Internet Archive copy of a program's own page may serve as a source (`refusals.md`, last section), and
 two scope calls he can reverse: ASPIRE is in although it takes engineering students only, and DUNE South
