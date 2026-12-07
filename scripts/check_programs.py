@@ -11,8 +11,10 @@ line each:
     * a flag that is not true, false or null
     * a date that is not YYYY-MM-DD, or a usual_deadline in the wrong form
     * an expected_deadline on a row that has a deadline, or outside the
-      application season of its summer (the window the deadline warning uses)
-    * an expected_cycle that is not a year before summer, or an
+      application season of its summer (August to December of the year before,
+      January to July of the summer's year)
+    * an expected_cycle that is not one of the two summers before, an
+      expected_deadline on a cancelled row, or an
       expected_cycle or expected_source with no expected_deadline
     * an email address or phone number in note or season_note (the repo is
       public, and people's contact details never go in it)
@@ -279,8 +281,11 @@ def main() -> int:
                 err("expected_cycle is set but expected_deadline is not")
             if not isinstance(cycle, int) or isinstance(cycle, bool):
                 err(f"expected_cycle '{cycle}' should be a year such as 2026, or null")
-            elif isinstance(e.get("summer"), int) and cycle >= e["summer"]:
-                err(f"expected_cycle {cycle} is not before summer {e['summer']}")
+            elif isinstance(e.get("summer"), int) and cycle not in (e["summer"] - 1, e["summer"] - 2):
+                err(f"expected_cycle {cycle} is not one of the two summers before {e['summer']} "
+                    "(older dates stay as usual_deadline only, plan.md step 3c)")
+        if expected and e.get("status") == "cancelled":
+            err("expected_deadline is set on a cancelled row (a program that is not running gets none)")
         if e.get("expected_source") and e.get("expected_deadline") is None:
             err("expected_source is set but expected_deadline is not")
 
@@ -304,9 +309,9 @@ def main() -> int:
                 warn(f"still on summer {summer}, the season is {now_season}")
             if deadline and not in_season(deadline, summer):
                 warn(f"deadline {deadline} is an odd year for summer {summer}")
-            if expected and not in_season(expected, summer):
-                err(f"expected_deadline {expected} is outside the season of summer {summer} "
-                    f"({summer - 1} or {summer})")
+            if expected and expected.year != (summer - 1 if expected.month >= 8 else summer):
+                err(f"expected_deadline {expected} is not in the season of summer {summer} "
+                    f"(August to December {summer - 1}, January to July {summer})")
 
         for key, store in seen.items():
             v = e.get(key)

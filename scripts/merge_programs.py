@@ -15,7 +15,9 @@ with a comment saying why, so it stays out of the CSV but keeps its links.
 
 This script, not the agent, sets three fields:
 
-    last_verified    the oldest fetch date among the pages the evidence cites
+    last_verified    the oldest fetch date among the pages the evidence cites, leaving out
+                     the pages cited only for expected_deadline and expected_cycle, and
+                     archived copies (web.archive.org) altogether
                      (the main page if it cites none)
     source_url       the address of the page the deadline quote came from
     expected_source  the address of the page the expected_deadline quote came
@@ -67,6 +69,11 @@ from fetch_program_pages import PAGES, in_rows  # noqa: E402
 
 EXTRA = {"evidence", "review", "wanted"}
 SET_HERE = {"last_verified", "source_url", "expected_source"}
+# Evidence for these fields is about an earlier cycle by design (often a dated archived copy), so
+# its pages do not count toward last_verified, the day the season fields were last read.
+HISTORICAL = {"expected_deadline", "expected_cycle"}
+# A dated archived copy is never the program's own page read that day, whatever it is cited for.
+ARCHIVED = re.compile(r"^https?://web\.archive\.org/")
 # Portal entry pages a program's own pages may not link, accepted anyway
 # (Saxon, 2026-12-02: ETAP's search beats ETAP's home page as an apply link).
 PORTAL_ENTRY = {"https://etap.nsf.gov/search"}
@@ -90,13 +97,20 @@ def squash(text: str) -> str:
 
 
 def date_quote_problems(field: str, date: dt.date, quote: str) -> list[str]:
-    """What a quote for a month and day lacks. The day must stand alone
-    (1 or 01 or 1st, not the 1 inside 15 or 2026)."""
+    """What a quote for a month and day lacks. The day must sit next to the
+    month ("February 15", "Feb. 15th", "15 February", "15th of February"), so
+    an 11 in "11:59 PM" or a 1 in "$1,000" does not count. A numeric U.S. date
+    (2/15 or 02/15/2025) holds both."""
     problems = []
+    if re.search(rf"(?<!\d)0?{date.month}/0?{date.day}(?!\d)", quote):
+        return problems
+    month = MONTH_RE[date.month].pattern
     if not MONTH_RE[date.month].search(quote):
         problems.append(f"{field} quote does not contain the month {MONTHS[date.month - 1]}")
-    if not re.search(rf"(?<!\d)0?{date.day}(?!\d)", quote):
-        problems.append(f"{field} quote does not contain the day {date.day}")
+    elif not (re.search(rf"{month}\.?,?\s+0?{date.day}(?:st|nd|rd|th)?(?!\d)", quote) or
+              re.search(rf"(?<!\d)0?{date.day}(?:st|nd|rd|th)?\s+(?:of\s+)?{month}", quote)):
+        problems.append(f"{field} quote does not give the day {date.day} next to the month "
+                        f"(\"{MONTHS[date.month - 1]} {date.day}\" or \"{date.day} {MONTHS[date.month - 1]}\")")
     return problems
 
 
@@ -136,7 +150,8 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
         if len(q) < 8 or q not in texts[n]:
             problems.append(f"quote for {field} is not word for word on page {n}: \"{item['quote'][:80]}\"")
             continue
-        cited.append(n)
+        if field not in HISTORICAL and not ARCHIVED.search(pages[n].get("final_url", "")):
+            cited.append(n)
 
     needs = []
     if e.get("deadline") is not None:

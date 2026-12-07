@@ -296,6 +296,20 @@ Order of work:
    copy's date, then read with `step3c-brief.md` (expected fields only) and checked.
 4. The page shows expected deadlines in the month timeline (`page-spec.md` section 7).
 
+Rules settled in the pass (the lead's, 2026-12-07, Saxon may reverse them):
+
+- An expected date copies only the last two summers (2025 or 2026). An older date stays as
+  `usual_deadline` only (indiana-physics and njit-spaceweather had only 2024 dates).
+- An extension never replaces the original date ("extended to March 15": March 1 stands).
+- A program cancelled for 2027, or on pause, gets no expected date (cornell-astro, umd-trend).
+- "Apply before February 1" is not a February 1 deadline, so no expected date (purdue-physics keeps
+  "late January").
+- `last_verified` counts only the program's own pages: the merge leaves out pages cited only for the
+  expected fields, and archived copies altogether. A merge now replaces a row where it stands.
+- Results so far: x01 (36 from verified quotes), x02 (3 from archived copies), x03 (4 full re-reads:
+  berkeley-seti posted February 1, 2027, cornell-astro will not run in 2027). The archive pass has 22
+  programs left, about 20 requests a day.
+
 ### 4. Saxon's review (about 30 minutes)
 
 He spot-checks about 10 entries and clears the "needs a human" list.

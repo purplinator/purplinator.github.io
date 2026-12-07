@@ -2,17 +2,21 @@
 // ===========================================================================
 // LABELS: every word the REU list shows, in one place. Reword them here.
 // {name} marks a value filled in when the page is built or read.
-// Spec: opportunities/_notes/page-spec.md, sections 1 and 4.
+// Spec: opportunities/_notes/page-spec.md, sections 1, 4 and 7.
 // ===========================================================================
 var LABELS = {
   bannerTitle: "Rough draft",
   bannerText: "This page is a rough draft and has not been fully reviewed. The program's own page is the authority for every date and requirement.",
-  summary: "{total} programs. {open} with a summer {year} deadline ahead, {unknown} with no {year} deadline posted, {passed} passed. Entries were checked between {from} and {to}.",
+  summary: "{total} programs. {posted} with a summer {year} deadline posted, {expected} with an expected deadline, {none} with no upcoming date known, {passed} passed. Entries were checked between {from} and {to}.",
   legend: [
     "Checked: the day the program's own pages were last read.",
     "Usually: when this program's deadline has fallen before. Its {summer} date was not posted on the day it was checked.",
     "Citizenship, community college and year in school limits appear only when the program's page states them."
   ],
+  // These two legend lines show only when some entry needs them.
+  legendExpected: "Expected: the program's most recent deadline, moved to {summer}, shown when no {summer} date is posted or the page gives the date without a year. Programs often keep the same date. Check the program's page.",
+  legendArchive: "*: read from a dated archived copy of the program's page, not the current page.",
+  archiveSr: " (from a dated archived copy of the program's page)",
   headingOpen: "Deadline ahead",
   headingUnknown: "No {year} deadline posted yet",
   headingPassed: "Deadline passed",
@@ -28,10 +32,16 @@ var LABELS = {
     "not-running": "Not running in summer {summer}"
   },
   count: "({n})",
+  countMonth: "({posted} posted, {expected} expected)",
   usually: "Usually {when}",
   notPosted: "{summer} date not posted",
   noDate: "No date posted",
   closed: "Deadline passed",
+  expected: "Expected",
+  expectedPast: "Expected {date}, now past",
+  basedOn: "Based on the summer {cycle} deadline",
+  noYear: "Date posted without a year",
+  archiveMark: "*",
   kinds: { "nsf-reu": "NSF REU", "national-lab": "National lab", "nasa": "NASA", "other": "Other" },
   more: "+{n}",
   etap: "Apply on ETAP",
@@ -63,7 +73,12 @@ var LABELS = {
   filterAll: "All",
   filterCitizens: "Hide programs not open without U.S. citizenship or a green card",
   filterShown: "{n} of {total} shown",
-  filterReset: "Show all"
+  filterReset: "Show all",
+  filterPosted: "Show only posted deadlines",
+  // Under "Other lists". creditLink is the part of the sentence that links.
+  credit: "This list was inspired by Juan Cabanela's REU list (Minnesota State University Moorhead, last updated February 2023), now offline.",
+  creditLink: "Juan Cabanela's REU list",
+  creditUrl: "https://web.archive.org/web/20230927051031/http://jupyter.mnstate.edu/reulist/"
 };
 
 // ---------------------------------------------------------------------------
@@ -77,6 +92,12 @@ var LABELS = {
 // ("Applications for summer 2027 closed on November 30.") counts as passed:
 // closedOn() reads that date at build time, and it travels to the script in
 // data-closed, while data-deadline stays empty.
+//
+// Expected deadlines (spec section 7): a row with no posted deadline but an
+// expected_deadline sits in the month timeline beside the posted ones, posted
+// first on the same day. Once its date is behind the reader's date it moves
+// to its usual-time section in the no-deadline group, never to passed. It
+// travels to the script in data-expected.
 //
 // The site is rebuilt only on a push, so the build-time grouping goes stale as
 // deadlines pass. The script at the bottom re-runs the same rule against the
@@ -110,26 +131,33 @@ function groupOf(item, today) {
   // A row whose season note records the close (item.closed, from closedOn())
   // stays passed at any date until the season rolls over.
   if (item.closed) return "passed";
-  if (!deadline) return "unknown";
-  return deadline >= today ? "open" : "passed";
+  if (deadline) return deadline >= today ? "open" : "passed";
+  // An expected date is a guess: ahead while it is ahead, then back to the
+  // no-deadline group, never passed.
+  if (item.expected && item.expected >= today) return "open";
+  return "unknown";
 }
 
 function placeOf(item, today) {
   // The list an entry belongs in: a month section, a usual-time section or
   // the passed list. item.usual is already a section key (usualPlace below).
   var g = groupOf(item, today);
-  if (g === "open") return "due-" + item.deadline.slice(0, 7);
+  if (g === "open") return "due-" + (item.deadline || item.expected).slice(0, 7);
   if (g === "passed") return "passed";
   if (item.status === "cancelled") return "not-running";
   return item.usual;
 }
 
 function compareItems(kind, a, b) {
-  // a and b carry deadline, closed, order and title as strings (data-*
-  // attributes). Passed rows sort by deadline, or by the closing date.
+  // a and b carry deadline, expected, closed, order and title as strings
+  // (data-* attributes). Passed rows sort by deadline, or by the closing date.
+  // Month sections sort by date, posted before expected on the same day.
   var t = a.title.localeCompare(b.title);
   if (kind === "passed") return (b.deadline || b.closed || "").localeCompare(a.deadline || a.closed || "") || t;
-  if (kind === "open") return (a.deadline || "").localeCompare(b.deadline || "") || t;
+  if (kind === "open") {
+    return (a.deadline || a.expected || "").localeCompare(b.deadline || b.expected || "") ||
+           ((a.deadline ? 0 : 1) - (b.deadline ? 0 : 1)) || t;
+  }
   return (Number(a.order) - Number(b.order)) || t;
 }
 
@@ -219,6 +247,10 @@ var rows = items.filter(function (it) { return ymd(it.last_verified); }).map(fun
     title: String(it.title || ""),
     deadline: ymd(it.deadline),
     closed: closedOn(it.season_note, it.summer),
+    // expected_deadline counts only when no deadline is posted (schema rule).
+    expected: ymd(it.deadline) ? "" : ymd(it.expected_deadline),
+    cycle: it.expected_cycle === null || it.expected_cycle === undefined ? "" : String(it.expected_cycle),
+    archived: /^https?:\/\/web\.archive\.org\//.test(String(it.expected_source || "")),
     checked: ymd(it.last_verified),
     summer: Number(it.summer),
     status: it.status || "",
@@ -231,11 +263,13 @@ var rows = items.filter(function (it) { return ymd(it.last_verified); }).map(fun
 rows.forEach(function (r) { r.place = placeOf(r, today); r.group = groupOf(r, today); });
 
 var dataYear = rows.reduce(function (m, r) { return Math.max(m, r.summer || 0); }, 0) || buildSeason;
-var counts = { open: 0, unknown: 0, passed: 0 };
-rows.forEach(function (r) { counts[r.group] += 1; });
-var checkedDays = rows.map(function (r) { return r.checked; }).sort();
-var firstDay = checkedDays[0] || "", lastDay = checkedDays[checkedDays.length - 1] || "";
-var sameYear = firstDay.slice(0, 4) === lastDay.slice(0, 4);
+var counts = { open: 0, unknown: 0, passed: 0, posted: 0, expected: 0 };
+rows.forEach(function (r) {
+  counts[r.group] += 1;
+  if (r.group === "open") counts[r.deadline ? "posted" : "expected"] += 1;
+});
+var anyExpected = rows.some(function (r) { return r.expected && !r.closed; });
+var anyArchived = rows.some(function (r) { return r.expected && !r.closed && r.archived; });
 
 // Month sections, in date order, for the deadline-ahead group.
 var monthKeys = [];
@@ -257,6 +291,11 @@ function rowsIn(place, kind) {
 function countHtml(n) {
   return '<span class="sx-reu__count" data-count>' + esc(fill(LABELS.count, { n: n })) + '</span>';
 }
+function monthCountHtml(list) {
+  var posted = list.filter(function (r) { return r.deadline; }).length;
+  return '<span class="sx-reu__count" data-count>' +
+         esc(fill(LABELS.countMonth, { posted: posted, expected: list.length - posted })) + '</span>';
+}
 
 function yearSpan(y) { return '<span class="sx-reu-year">' + esc(y) + '</span>'; }
 
@@ -265,10 +304,12 @@ function entry(r) {
   var it = r.it, h = [];
   var closed = !!r.closed || (r.deadline && r.deadline < today);
   var shown = r.deadline || r.closed;   // the date the rail prints
-  var cls = "sx-reu-item " + (shown ? "is-dated" : "is-undated") + (closed ? " is-closed" : "");
+  var expected = !shown && r.expected;  // an expected date, never on a closed row
+  var cls = "sx-reu-item " + (shown ? "is-dated" : expected ? "is-expected" : "is-undated") + (closed ? " is-closed" : "");
   h.push('<li class="' + cls + '" id="reu-' + esc(r.id) + '"' +
          ' data-id="' + esc(r.id) + '" data-title="' + esc(r.title) + '"' +
          ' data-deadline="' + esc(r.deadline) + '"' + (r.closed ? ' data-closed="' + esc(r.closed) + '"' : '') +
+         (expected ? ' data-expected="' + esc(r.expected) + '"' : '') +
          ' data-summer="' + esc(r.summer) + '"' +
          ' data-status="' + esc(r.status) + '" data-usual="' + esc(r.usual) + '"' +
          ' data-order="' + esc(r.order) + '" data-area="' + esc(r.area.join(" ")) + '"' +
@@ -280,6 +321,16 @@ function entry(r) {
     h.push('<time class="sx-reu-item__date" datetime="' + esc(shown) + '">' + esc(shortDate(shown, false)) + '</time>');
     h.push('<span class="sx-reu-item__day">' + esc(weekday(shown)) + '</span>');
     h.push('<span class="sx-reu-item__closed"' + (closed ? '' : ' hidden') + '>' + esc(LABELS.closed) + '</span>');
+  } else if (expected) {
+    // No weekday: it moves from year to year. Two forms, the script picks one.
+    var past = r.expected < today;
+    var when = '<time class="sx-reu-item__date" datetime="' + esc(r.expected) + '">' + esc(shortDate(r.expected, false)) + '</time>';
+    h.push('<span class="sx-reu-item__exp"' + (past ? ' hidden' : '') + '><span class="sx-reu-item__expword">' +
+           esc(LABELS.expected) + '</span>' + when + '</span>');
+    h.push('<span class="sx-reu-item__exppast"' + (past ? '' : ' hidden') + '>' + fill(esc(LABELS.expectedPast), { date: when }) + '</span>');
+    h.push('<span class="sx-reu-item__basis">' + esc(r.cycle ? fill(LABELS.basedOn, { cycle: r.cycle }) : LABELS.noYear) +
+           (r.archived ? '<span class="sx-reu-item__star" aria-hidden="true">' + esc(LABELS.archiveMark) + '</span>' +
+            '<span class="visually-hidden">' + esc(LABELS.archiveSr) + '</span>' : '') + '</span>');
   } else if (r.usual === "rolling") {
     h.push('<span class="sx-reu-item__usual">' + esc(LABELS.sections.rolling) + '</span>');
   } else if (r.when) {
@@ -346,28 +397,42 @@ function entry(r) {
 
 function section(place, heading, kind) {
   var list = rowsIn(place, kind);
-  return '<section class="sx-reu__section" data-section="' + esc(place) + '"' + (list.length ? '' : ' hidden') + '>' +
-         '<h3 id="' + esc(kind === "unknown" ? "usual-" + place : place) + '">' + heading + ' ' + countHtml(list.length) + '</h3>' +
+  return '<section class="sx-reu__section" data-section="' + esc(place) + '" data-kind="' + esc(kind) + '"' + (list.length ? '' : ' hidden') + '>' +
+         '<h3 id="' + esc(kind === "unknown" ? "usual-" + place : place) + '">' + heading + ' ' +
+         (kind === "open" ? monthCountHtml(list) : countHtml(list.length)) + '</h3>' +
          '<ul class="sx-reu__list" data-place="' + esc(place) + '" data-kind="' + esc(kind) + '">' +
          list.map(entry).join("") + '</ul></section>';
 }
 
 // ----- Pieces of the page -----------------------------------------------------
+var checkedDays = rows.map(function (r) { return r.checked; }).filter(Boolean).sort();
+var firstDay = checkedDays[0] || "", lastDay = checkedDays[checkedDays.length - 1] || "";
+var sameYear = firstDay.slice(0, 4) === lastDay.slice(0, 4);
 var summaryHtml = fill(esc(LABELS.summary), {
   total: '<span data-total>' + rows.length + '</span>',
-  open: '<span data-group-count="open">' + counts.open + '</span>',
-  unknown: '<span data-group-count="unknown">' + counts.unknown + '</span>',
+  posted: '<span data-group-count="posted">' + counts.posted + '</span>',
+  expected: '<span data-group-count="expected">' + counts.expected + '</span>',
+  none: '<span data-group-count="unknown">' + counts.unknown + '</span>',
   passed: '<span data-group-count="passed">' + counts.passed + '</span>',
   year: yearSpan(buildSeason),
   from: esc(shortDate(firstDay, !sameYear)),
   to: esc(shortDate(lastDay, true))
 });
 
+var legendLines = LABELS.legend.slice();
+if (anyExpected) legendLines.push(LABELS.legendExpected);
+if (anyArchived) legendLines.push(LABELS.legendArchive);
+
+var creditText = esc(LABELS.credit), creditLink = esc(LABELS.creditLink);
+var creditHtml = creditText.indexOf(creditLink) >= 0 && creditLink
+  ? creditText.replace(creditLink, '<a href="' + esc(LABELS.creditUrl) + '">' + creditLink + '</a>')
+  : '<a href="' + esc(LABELS.creditUrl) + '">' + creditText + '</a>';
+
 // The jump row: one link per month section, then the other two groups (their
 // H2s come from a listing, so Quarto leaves them out of the table of contents).
 var jumpHtml = monthKeys.map(function (k) {
-  var n = rows.filter(function (r) { return r.place === k; }).length;
-  return '<li data-jump="' + esc(k) + '"><a href="#' + esc(k) + '">' + esc(monthName(k, true)) + ' ' + countHtml(n) + '</a></li>';
+  var list = rows.filter(function (r) { return r.place === k; });
+  return '<li data-jump="' + esc(k) + '"><a href="#' + esc(k) + '">' + esc(monthName(k, true)) + ' ' + monthCountHtml(list) + '</a></li>';
 }).join("") +
   '<li><a href="#reu-unknown">' + fill(esc(LABELS.headingUnknown), { year: yearSpan(buildSeason) }) +
   ' <span class="sx-reu__count">' + fill(esc(LABELS.count), { n: '<span data-jump-count="unknown">' + counts.unknown + '</span>' }) + '</span></a></li>' +
@@ -387,7 +452,8 @@ var passedHtml = '<ul class="sx-reu__list" data-place="passed" data-catch="passe
 
 // What the script needs from the build.
 var RUNTIME = {
-  count: LABELS.count, closed: LABELS.closed,
+  count: LABELS.count, countMonth: LABELS.countMonth, closed: LABELS.closed,
+  filterPosted: LABELS.filterPosted,
   filterField: LABELS.filterField, filterAll: LABELS.filterAll,
   filterCitizens: LABELS.filterCitizens, filterShown: LABELS.filterShown,
   filterReset: LABELS.filterReset
@@ -398,7 +464,7 @@ var RUNTIME = {
 <div class="sx-reu__banner" role="note"><p class="sx-reu__banner-title"><%- LABELS.bannerTitle %></p><p><%- LABELS.bannerText %></p></div>
 <p class="sx-reu__summary"><%= summaryHtml %></p>
 <nav class="sx-reu__jump" aria-label="<%- LABELS.headingOpen %>"><ul><%= jumpHtml %></ul></nav>
-<ul class="sx-reu__legend"><% LABELS.legend.forEach(function (line) { %><li><%- fill(line, { summer: dataYear }) %></li><% }); %></ul>
+<ul class="sx-reu__legend"><% legendLines.forEach(function (line) { %><li><%- fill(line, { summer: dataYear }) %></li><% }); %></ul>
 </div>
 ```
 
@@ -433,12 +499,20 @@ var RUNTIME = {
     // Move only the entries whose place changed.
     document.querySelectorAll(".sx-reu-item").forEach(function (li) {
       var d = li.dataset;
-      var item = { deadline: d.deadline, closed: d.closed || "", summer: d.summer, status: d.status, usual: d.usual };
+      var item = { deadline: d.deadline, closed: d.closed || "", expected: d.expected || "",
+                   summer: d.summer, status: d.status, usual: d.usual };
       var place = placeOf(item, today);
       var closed = !!item.closed || (!!d.deadline && d.deadline < today);
       li.classList.toggle("is-closed", closed);
       var mark = li.querySelector(".sx-reu-item__closed");
       if (mark) mark.hidden = !closed;
+      // An expected date behind the reader's date reads "Expected Nov 30, now past".
+      var exp = li.querySelector(".sx-reu-item__exp"), expPast = li.querySelector(".sx-reu-item__exppast");
+      if (exp && expPast) {
+        var past = !!item.expected && item.expected < today;
+        exp.hidden = past;
+        expPast.hidden = !past;
+      }
       if (li.parentElement.getAttribute("data-place") === place) return;
       var target = document.querySelector('.sx-reu [data-place="' + place + '"]') ||
                    document.querySelector('.sx-reu [data-catch="' + groupOf(item, today) + '"]');
@@ -457,15 +531,23 @@ var RUNTIME = {
     document.querySelectorAll(".sx-reu-year").forEach(function (s) { s.textContent = season; });
   }
   function visible(li) { return !li.hidden; }
+  function isExpected(li) { return !!li.dataset.expected && !li.dataset.deadline && !li.dataset.closed; }
   function recount() {
     document.querySelectorAll(".sx-reu__section").forEach(function (sec) {
-      var n = Array.prototype.filter.call(sec.querySelectorAll(".sx-reu-item"), visible).length;
+      var lis = Array.prototype.filter.call(sec.querySelectorAll(".sx-reu-item"), visible);
+      var n = lis.length;
       sec.hidden = n === 0;
-      sec.querySelector("[data-count]").textContent = L.count.replace("{n}", n);
+      if (sec.getAttribute("data-kind") === "open") {
+        var posted = lis.filter(function (li) { return !!li.dataset.deadline; }).length;
+        sec.querySelector("[data-count]").textContent =
+          L.countMonth.replace("{posted}", posted).replace("{expected}", n - posted);
+      } else {
+        sec.querySelector("[data-count]").textContent = L.count.replace("{n}", n);
+      }
       var jump = document.querySelector('.sx-reu__jump [data-jump="' + sec.getAttribute("data-section") + '"]');
       if (jump) {
         jump.hidden = n === 0;
-        jump.querySelector("[data-count]").textContent = L.count.replace("{n}", n);
+        jump.querySelector("[data-count]").textContent = sec.querySelector("[data-count]").textContent;
       }
     });
     document.querySelectorAll(".sx-reu__catch").forEach(function (ul) {
@@ -477,6 +559,11 @@ var RUNTIME = {
       document.querySelectorAll('[data-group-count="' + g + '"]').forEach(function (s) { s.textContent = all; });
       document.querySelectorAll('[data-jump-count="' + g + '"]').forEach(function (s) { s.textContent = shown; });
     });
+    // The summary splits the timeline into posted and expected.
+    var ahead = document.querySelectorAll('.sx-reu__box[data-box="open"] .sx-reu-item');
+    var nPosted = Array.prototype.filter.call(ahead, function (li) { return !!li.dataset.deadline; }).length;
+    document.querySelectorAll('[data-group-count="posted"]').forEach(function (s) { s.textContent = nPosted; });
+    document.querySelectorAll('[data-group-count="expected"]').forEach(function (s) { s.textContent = ahead.length - nPosted; });
   }
 
   // Filters (spec section 2). Built here, so nothing is on the page without
@@ -507,6 +594,16 @@ var RUNTIME = {
     cit.type = "checkbox";
     citLabel.appendChild(cit);
     citLabel.appendChild(document.createTextNode(L.filterCitizens));
+    // "Show only posted deadlines" hides the entries whose date is expected,
+    // wherever they sit. Offered only when the list has any.
+    var postedLabel = null, postedOnly = null;
+    if (items.some(isExpected)) {
+      postedLabel = document.createElement("label");
+      postedOnly = document.createElement("input");
+      postedOnly.type = "checkbox";
+      postedLabel.appendChild(postedOnly);
+      postedLabel.appendChild(document.createTextNode(L.filterPosted));
+    }
     var status = document.createElement("p");
     status.className = "sx-reu__shown";
     status.setAttribute("role", "status");
@@ -516,6 +613,7 @@ var RUNTIME = {
     reset.textContent = L.filterReset;
     form.appendChild(fieldLabel);
     form.appendChild(citLabel);
+    if (postedLabel) form.appendChild(postedLabel);
     form.appendChild(reset);
     form.appendChild(status);
     var jump = top.querySelector(".sx-reu__jump");
@@ -525,7 +623,8 @@ var RUNTIME = {
       items.forEach(function (li) {
         var areas = (li.dataset.area || "").split(" ");
         var hide = (field && areas.indexOf(field) < 0) ||
-                   (hideClosedToNoncitizens && li.dataset.noncitizens === "false");
+                   (hideClosedToNoncitizens && li.dataset.noncitizens === "false") ||
+                   (postedOnly && postedOnly.checked && isExpected(li));
         li.hidden = !!hide;
         if (!hide) shown += 1;
       });
@@ -534,7 +633,12 @@ var RUNTIME = {
     }
     select.addEventListener("change", apply);
     cit.addEventListener("change", apply);
-    reset.addEventListener("click", function () { select.value = ""; cit.checked = false; apply(); select.focus(); });
+    if (postedOnly) postedOnly.addEventListener("change", apply);
+    reset.addEventListener("click", function () {
+      select.value = ""; cit.checked = false;
+      if (postedOnly) postedOnly.checked = false;
+      apply(); select.focus();
+    });
     apply();
   }
   function start() { run(); addFilters(); }
@@ -546,3 +650,7 @@ var RUNTIME = {
 ```
 
 ## <%- LABELS.headingOther %> {#reu-other}
+
+```{=html}
+<div class="sx-reu"><p class="sx-reu__credit"><%= creditHtml %></p></div>
+```

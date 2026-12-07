@@ -891,13 +891,13 @@
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: null
-  status: unknown
+  season_note: "Not offered in 2027, expected to return in 2028."
+  status: cancelled
   kind: nsf-reu
   area: [astronomy, planetary]
   applies_via: own
   noncitizens: false
-  year_limits: "Must have finished first year of college by the summer. Not open to students graduating before the summer."
+  year_limits: "Must have finished one year of college by June. Must still be an undergraduate in the fall after the program."
   community_college: null
   apply_url: https://experience.cornell.edu/opportunities/astrophysics-and-planetary-science-research-cornell-university
   eligibility_url: https://astro.cornell.edu/undergraduate-research
@@ -1545,27 +1545,27 @@
   title: "Breakthrough Listen Summer Undergraduate Research Internships"
   host: "University of California, Berkeley"
   location: "Berkeley, CA"
-  deadline: null
+  deadline: 2027-02-01
   usual_deadline: "early February"
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: null
-  status: unknown
+  season_note: "Runs June 7 to August 13, 2027."
+  status: confirmed
   kind: nsf-reu
   area: [astronomy, computational]
   applies_via: own
   noncitizens: true
   year_limits: "Sophomores, juniors and seniors only (at the time of application)."
   community_college: null
-  apply_url: null
+  apply_url: https://forms.gle/EHMWmV6Ciqk5cYZv6
   eligibility_url: http://seti.berkeley.edu/Internship.html
   projects_url: null
   url: http://seti.berkeley.edu/Internship.html
   summer: 2027
   last_verified: 2026-12-02
   note: "Search for technosignatures in radio telescope data, heavy on software and signal processing, with sister sites in Europe."
-  source_url: null
+  source_url: http://seti.berkeley.edu/Internship.html
 
 
 
@@ -2185,9 +2185,9 @@
   location: "Cambridge, MA"
   deadline: null
   usual_deadline: "early February"
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  expected_deadline: "2027-02-10"
+  expected_cycle: 2026
+  expected_source: https://web.archive.org/web/20260201025807/https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program
   season_note: "Application portal likely opens in early December 2026. Exact dates to come."
   status: confirmed
   kind: nsf-reu
@@ -2496,10 +2496,10 @@
   host: "University of Kansas"
   location: "Lawrence, KS"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "mid February"
+  expected_deadline: 2027-02-15
+  expected_cycle: 2025
+  expected_source: https://web.archive.org/web/20250203080405/https://physastroreu.ku.edu/
   season_note: "Applications open in January 2027."
   status: confirmed
   kind: nsf-reu
@@ -2705,7 +2705,7 @@
   location: "Spearfish, SD"
   deadline: null
   usual_deadline: "late February"
-  expected_deadline: "2027-02-28"
+  expected_deadline: 2027-02-28
   expected_cycle: null
   expected_source: https://www.bhsu.edu/university-resources/research/reu.html
   season_note: null
@@ -2716,7 +2716,7 @@
   noncitizens: null
   year_limits: null
   community_college: null
-  apply_url: https://etap.nsf.gov/award/7547/opportunity/11437
+  apply_url: https://etap.nsf.gov/award/7547/opportunity/12360
   eligibility_url: null
   projects_url: https://www.bhsu.edu/university-resources/research/reu_projects.html
   url: https://www.bhsu.edu/university-resources/research/reu.html
@@ -3094,10 +3094,10 @@
   host: "Los Alamos National Laboratory"
   location: "Los Alamos, NM"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "late December"
+  expected_deadline: "2026-12-31"
+  expected_cycle: 2026
+  expected_source: https://web.archive.org/web/20260120174933/https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates
   season_note: null
   status: confirmed
   kind: national-lab

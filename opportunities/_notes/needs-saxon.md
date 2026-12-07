@@ -9,6 +9,11 @@ the lead records the decision in `plan.md`. Most urgent first.
    dates sit in the month timeline beside confirmed ones, marked "Expected" with a dashed edge and the
    date they copy ("based on the summer 2026 deadline"). The alternative is a separate section under
    the confirmed dates. Which do you want?
+   Built that way on 2026-12-07, so this is a look at the live page and a yes or no.
+1b. **Rules the lead set for expected dates (2026-12-07), any of which you can reverse:** only the
+   last two summers are copied (a 2024 date stays "usually"), an extension never replaces the
+   original date, the "best consideration" date wins over a later official close, and a program
+   cancelled or on pause for 2027 gets no expected date. Details in `plan.md`, step 3c.
 2. **Internet Archive limit.** Your `pfetch_hosts.json` caps web.archive.org at 20 requests a day.
    The archive pass needs about two per program, for roughly 30 to 40 programs. At 20 a day that is
    three or four days. Raise the cap for this pass (your file, agents cannot edit it), or keep 20 and
