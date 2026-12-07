@@ -1173,7 +1173,8 @@ body.quarto-dark b { color: #FFFFFF; }
   padding: 0.85rem 1rem 0.25rem;
   margin-bottom: 0.75rem;
 }
-.sx-reu .sx-reu-item.is-undated { border-left: 4px dashed var(--sx-border-strong); }
+.sx-reu .sx-reu-item.is-undated,
+.sx-reu .sx-reu-item.is-expected { border-left: 4px dashed var(--sx-border-strong); }
 .sx-reu .sx-reu-item.is-closed { border-left: 1px solid var(--sx-border-strong); padding-left: calc(1rem + 3px); }
 
 .sx-reu .sx-reu-item__rail {
@@ -1188,6 +1189,13 @@ body.quarto-dark b { color: #FFFFFF; }
 .sx-reu .sx-reu-item.is-closed .sx-reu-item__date { color: var(--sx-ink); }
 .sx-reu .sx-reu-item__closed { font-weight: 700; color: var(--sx-ink); }
 .sx-reu .sx-reu-item__usual { font-weight: 600; color: var(--sx-ink-muted); }
+/* Expected dates (spec section 7): the word, the date in muted ink, no weekday. */
+.sx-reu .sx-reu-item.is-expected .sx-reu-item__date { color: var(--sx-ink-muted); }
+.sx-reu .sx-reu-item__exp { display: flex; flex-direction: column; gap: 0.1rem; }
+.sx-reu .sx-reu-item__expword,
+.sx-reu .sx-reu-item__exppast { font-weight: 600; color: var(--sx-ink-muted); }
+.sx-reu .sx-reu-item__star { font-weight: 700; }
+.sx-reu .sx-reu__credit { margin: 0 0 0.75rem; }
 
 .sx-reu .sx-reu-item__body { min-width: 0; }
 .sx-reu .sx-reu-item__body > p { margin: 0; }
@@ -1243,6 +1251,7 @@ body.quarto-dark b { color: #FFFFFF; }
   .sx-reu .sx-reu-item { grid-template-columns: minmax(0, 1fr); padding-left: 0.85rem; }
   .sx-reu .sx-reu-item.is-closed { padding-left: calc(0.85rem + 3px); }
   .sx-reu .sx-reu-item__rail { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.35rem; }
+  .sx-reu .sx-reu-item__exp { flex-direction: row; align-items: baseline; gap: 0.4rem; }
 }
 
 /* Filters (spec section 2), inserted by the page script. */
