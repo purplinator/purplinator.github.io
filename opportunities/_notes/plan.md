@@ -24,7 +24,7 @@ Saxon to rework. The pre-push review's open items, none blocking: a jump link lo
 quarto-listing.js (scrolling works), the builder's test script (session scratchpad, not kept) printed
 results without asserting them, and the local `_site` holds the held-back research/ and notes/ pages, so
 never `quarto publish` from it (CI does not build them). The Rice nanotech apply link was a Google
-redirect wrapper, unwrapped to the address inside it. Next: step 3b, then the advice pages
+redirect wrapper, unwrapped to the address inside it. Step 3c (2026-12-07, Saxon's request): expected deadlines are live (commit 1173c7e): 72 posted, 39 expected, 45 with no upcoming date, 3 passed. The archive pass has 22 programs left (about 20 requests a day), and what the work needs from Saxon is in `needs-saxon.md`. Next: the rest of the archive pass, step 3b, then the advice pages
 (`page-spec.md` section 5, Saxon first, questions in `advice-interview.md`). Open
 for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical engineering, whether a dated
 Internet Archive copy of a program's own page may serve as a source (`refusals.md`, last section), and
