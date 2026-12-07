@@ -3398,28 +3398,6 @@
   note: "Research on nanoscale structures and devices, with training in photolithography, 3D printing and electron microscopy."
   source_url: https://www.bu.edu/photonics-programs/reu/
 
-- id: carnegie-epiic
-  title: "Earth and Planetary Science Interdisciplinary Internship at Carnegie Science (EPIIC)"
-  host: "Carnegie Science, Earth and Planets Laboratory"
-  location: "Washington, DC"
-  deadline: 2027-01-29
-  usual_deadline: "late January"
-  season_note: "Runs May 31 to August 6, 2027."
-  status: confirmed
-  kind: nsf-reu
-  area: [planetary]
-  applies_via: null
-  noncitizens: null
-  year_limits: null
-  community_college: null
-  apply_url: null
-  eligibility_url: null
-  projects_url: https://carnegiescience.edu/about/working/interns/epiic-reu
-  url: https://carnegiescience.edu/epiic-reu
-  summer: 2027
-  last_verified: 2026-12-06
-  note: "Ten weeks of lab research on Earth and planetary materials, meteorites, geochemistry and the search for life."
-  source_url: https://carnegiescience.edu/about/working/interns/epiic-reu
 
 - id: carnegie-cassi
   title: "Carnegie Astrophysics Summer Student Internship Program (CASSI)"
@@ -3604,3 +3582,233 @@
   last_verified: 2026-12-06
   note: "Ten weeks of experimental and computational biophysics research in Michigan labs, open only to students from other schools."
   source_url: null
+
+- id: fermilab-qcipu
+  title: "Quantum Computing Internship for Physics Undergraduates Program (QCIPU)"
+  host: "Fermi National Accelerator Laboratory"
+  location: "Batavia, IL"
+  deadline: 2027-01-16
+  usual_deadline: "mid January"
+  season_note: null
+  status: confirmed
+  kind: national-lab
+  area: [computational]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://fermilab.wd5.myworkdayjobs.com/en-US/FermilabCareers/details/Quantum-Computing-Internship-for-Physics-Undergraduates-Program--QCIPU----Summer-2027_R_010003
+  eligibility_url: https://internships.fnal.gov/quantum-computing-internship-for-physics-undergraduates-program/
+  projects_url: null
+  url: https://internships.fnal.gov/quantum-computing-internship-for-physics-undergraduates-program/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Three-week course in Python and Qiskit for simulating physics on quantum computers, ending with a run on IBM hardware."
+  source_url: https://internships.fnal.gov/quantum-computing-internship-for-physics-undergraduates-program/
+
+- id: fermilab-uscms
+  title: "US CMS Undergraduate Internship"
+  host: "Fermi National Accelerator Laboratory"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: national-lab
+  area: [particle, computational]
+  applies_via: own
+  noncitizens: null
+  year_limits: "Must have completed at least one year of college."
+  community_college: null
+  apply_url: https://academicjobsonline.org/ajo/jobs/31396
+  eligibility_url: https://internships.fnal.gov/u-s-cms-undergraduate-internship/
+  projects_url: null
+  url: https://internships.fnal.gov/u-s-cms-undergraduate-internship/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week project with a mentor at a US CMS institution, in instrumentation, technology or computing for the LHC."
+  source_url: null
+
+- id: fermilab-aspire
+  title: "Advancing Scholars in Physics and Innovative Research in Engineering (ASPIRE)"
+  host: "Fermi National Accelerator Laboratory"
+  location: "Batavia, IL"
+  deadline: null
+  usual_deadline: null
+  season_note: "Application dates are still to be announced."
+  status: confirmed
+  kind: national-lab
+  area: [particle]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Juniors and seniors only, enrolled full time for the whole 15- to 18-month appointment."
+  community_college: false
+  apply_url: https://fermilab.wd5.myworkdayjobs.com/en-US/FermilabCareers
+  eligibility_url: https://internships.fnal.gov/https-fermilab-wd5-myworkdayjobs-com-en-us-fermilabcareers-details-aspire-fellowship_r_007434qaspire/
+  projects_url: null
+  url: https://internships.fnal.gov/https-fermilab-wd5-myworkdayjobs-com-en-us-fermilabcareers-details-aspire-fellowship_r_007434qaspire/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Paid accelerator engineering fellowship at Fermilab for engineering students, spread over 15 to 18 months."
+  source_url: null
+
+- id: fermilab-nnsa-impact
+  title: "NNSA Impact Internship Program (NNSA-IMPACT)"
+  host: "Fermi National Accelerator Laboratory"
+  location: "Batavia, IL"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: national-lab
+  area: [physics-general]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: https://www.zintellect.com/Account/ApplicantRegister/27345
+  eligibility_url: https://internships.fnal.gov/undergraduate-programs/minority-serving-institutions-internship-program-msiip/
+  projects_url: null
+  url: https://internships.fnal.gov/undergraduate-programs/minority-serving-institutions-internship-program-msiip/
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Summer or year-long internships with NNSA and national labs for students at Minority Serving Institutions, all majors."
+  source_url: null
+
+- id: uw-imod
+  title: "IMOD Research Experience for Undergraduates"
+  host: "University of Washington"
+  location: "Seattle, WA"
+  deadline: 2027-03-01
+  usual_deadline: "early March"
+  season_note: "Applications opened December 1, 2026."
+  status: confirmed
+  kind: nsf-reu
+  area: [optics, condensed-matter]
+  applies_via: own
+  noncitizens: false
+  year_limits: null
+  community_college: true
+  apply_url: https://imod.fillout.com/2027imodreu
+  eligibility_url: https://imod-stc.org/imod-reu-application-open/
+  projects_url: https://imod-stc.org/reu_faculty_host_list/
+  url: https://imod-stc.org/reu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Research in one IMOD lab on quantum photonic materials and printable optoelectronic devices, with shared virtual seminars."
+  source_url: https://imod-stc.org/imod-reu-application-open/
+
+- id: caltech-surf
+  title: "Summer Undergraduate Research Fellowships (SURF)"
+  host: "California Institute of Technology"
+  location: "Pasadena, CA"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: confirmed
+  kind: other
+  area: [physics-general]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf/application_information
+  eligibility_url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements
+  projects_url: http://announcements.surf.caltech.edu/index.cfm?event=ShowAOPublicList&inFrame=&type=SURF&formType=AO_CIT
+  url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week in-person research in any field, built around a student proposal developed with a faculty mentor, as in a grant."
+  source_url: null
+
+- id: ucmerced-physics
+  title: "UC Merced Physics REU"
+  host: "University of California, Merced"
+  location: "Merced, CA"
+  deadline: null
+  usual_deadline: null
+  season_note: "Not accepting applications yet."
+  status: awaiting-funding
+  kind: nsf-reu
+  area: [physics-general]
+  applies_via: etap
+  noncitizens: false
+  year_limits: "Must still be an undergraduate in the fall after the program."
+  community_college: null
+  apply_url: null
+  eligibility_url: https://physics.ucmerced.edu/PhysicsREU
+  projects_url: https://physics.ucmerced.edu/REUprojects
+  url: https://physics.ucmerced.edu/PhysicsREU
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Research in biophysics, soft matter, condensed matter and solar energy, AMO and quantum optics, and astrophysics groups."
+  source_url: null
+
+- id: umd-cresst
+  title: "CRESST II Summer Student Research Program"
+  host: "University of Maryland and NASA Goddard Space Flight Center"
+  location: "Greenbelt, MD"
+  deadline: null
+  usual_deadline: null
+  season_note: null
+  status: unknown
+  kind: nasa
+  area: [space]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: null
+  projects_url: null
+  url: https://cresst2.umd.edu/opportunities/summerintern.html
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Space-related data analysis, observation and hardware work in research groups at Goddard."
+  source_url: null
+
+- id: msu-physics
+  title: "REU Summer Internship Program"
+  host: "Michigan State University"
+  location: "East Lansing, MI"
+  deadline: null
+  usual_deadline: "rolling"
+  season_note: null
+  status: unknown
+  kind: nsf-reu
+  area: [physics-general]
+  applies_via: null
+  noncitizens: false
+  year_limits: null
+  community_college: null
+  apply_url: null
+  eligibility_url: https://pa.msu.edu/undergraduate-program/reu-program.aspx
+  projects_url: null
+  url: https://pa.msu.edu/undergraduate-program/reu-program.aspx
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "Ten-week internships in accelerator, astrophysics, biophysics, condensed matter, nuclear, particle and education research groups."
+  source_url: null
+
+- id: carnegie-epiic
+  title: "Earth and Planetary Science Interdisciplinary Internship at Carnegie Science (EPIIC)"
+  host: "Carnegie Science, Earth and Planets Laboratory"
+  location: "Washington, DC"
+  deadline: 2027-01-29
+  usual_deadline: "late January"
+  season_note: "Runs May 31 to August 6, 2027."
+  status: confirmed
+  kind: nsf-reu
+  area: [planetary, astronomy]
+  applies_via: null
+  noncitizens: true
+  year_limits: "Not open to students graduating before the summer."
+  community_college: true
+  apply_url: null
+  eligibility_url: https://carnegiescience.edu/about/working/interns/epiic-reu
+  projects_url: https://carnegiescience.edu/about/working/interns/epiic-reu
+  url: https://carnegiescience.edu/epiic-reu
+  summer: 2027
+  last_verified: 2026-12-06
+  note: "In-person research with Carnegie mentors in Earth, planetary and astronomical sciences, including high-pressure physics."
+  source_url: https://carnegiescience.edu/about/working/interns/epiic-reu

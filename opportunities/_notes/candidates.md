@@ -117,7 +117,7 @@ Count: 10
 |---|---|---|---|---|---|---|
 | in | doe-suli | Science Undergraduate Laboratory Internships (SULI) | U.S. Department of Energy national laboratories | Several sites | https://science.osti.gov/wdts/suli | DOE WDTS, Juan 2023. Juan's separate Fermilab SULI and PPPL SULI entries are part of this |
 | in | doe-cci | Community College Internships (CCI) | U.S. Department of Energy national laboratories | Several sites | https://science.osti.gov/wdts/cci | DOE WDTS |
-| in | fermilab-prism | Program for Research Innovation and STEM Mentorship (PRISM) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/fermilab-program-for-research-innovation-and-stem-mentorship-prism/ | Fermilab undergraduate programs page |
+| out | fermilab-prism | Program for Research Innovation and STEM Mentorship (PRISM) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/fermilab-program-for-research-innovation-and-stem-mentorship-prism/ | Fermilab undergraduate programs page. Out 2026-12-06: a high school program (seniors and recent graduates), not open to undergraduates |
 | in | fermilab-qcipu | Quantum Computing Internship for Physics Undergrads (QCIPU) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/quantum-computing-internship-for-physics-undergraduates-program/ | Fermilab undergraduate programs page |
 | in | fermilab-uscms | U.S. CMS Undergraduate Internship | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/u-s-cms-undergraduate-internship/ | Fermilab undergraduate programs page. The same page also lists a computational science internship and an LBNF/DUNE far site internship, left out |
 | in | lanl-undergrad | Undergraduate Student Internship Program | Los Alamos National Laboratory | Los Alamos, NM | https://www.lanl.gov/engage/collaboration/student-programs/undergrad | LANL student programs |
@@ -156,7 +156,7 @@ Count: 46. Physics or astronomy next door: solar and space physics, planetary sc
 | in | amnh-astro | Earth and Planetary Science and Astrophysics REU | American Museum of Natural History | New York, NY | https://www.amnh.org/research/richard-gilder-graduate-school/reu-undergraduate-internships (address updated 2026-12-06, the old one redirects to the general Fellowships page) | NSF 2348998 (GEO), Juan 2023. Planetary and astrophysics |
 | in | carnegie-epiic | Earth and Planetary Science Interdisciplinary Internships at Carnegie (EPIIC) | Carnegie Science, Earth and Planets Laboratory | Washington, DC | https://carnegiescience.edu/epiic-reu | NSF 2244322 (GEO), search. Planetary . Address updated 2026-12-03 (address-hunt.md) |
 | in | lpi-intern | LPI Summer Intern Program in Planetary Science | Lunar and Planetary Institute (USRA) | Houston, TX | https://www.lpi.usra.edu/lpiintern/ | Juan 2023. Planetary |
-| in | jpl-surp-planetary | Summer Undergraduate Program for Planetary Research (SUPPR) | Lunar and Planetary Institute (USRA) | not checked | https://www.lpi.usra.edu/suppr/ (2026-12-06: the JPL page is 404. Search results say NASA's PGGURP was renamed SUPPR and LPI runs it. lpi.usra.edu refused the researcher, so not yet read) | search. Planetary |
+| out | jpl-surp-planetary | Summer Undergraduate Program for Planetary Research (SUPPR) | Lunar and Planetary Institute (USRA) | not checked | https://www.lpi.usra.edu/suppr/ (2026-12-06: the JPL page is 404. Search results say NASA's PGGURP was renamed SUPPR and LPI runs it. lpi.usra.edu refused the researcher, so not yet read) | search. Planetary. Out: SUPPR: no page on 2026-12-06 (JPL 404, LPI's /suppr/ a dead end on Saxon's capture run) |
 | out | nasa-pggurp | NASA Planetary Geology and Geophysics Undergraduate Research Program | NASA Jet Propulsion Laboratory | not checked | https://www.jpl.nasa.gov/edu/intern/apply/nasa-planetary-geology-and-geophysics-undergraduate-research-program/ (2026-12-06: 404. Renamed SUPPR, so it is jpl-surp-planetary's row) | search. Planetary |
 | in | nasa-space-grant | NASA Space Grant (state consortia, one row for all) | NASA | Several sites | https://www.nasa.gov/learning-resources/national-space-grant-college-and-fellowship-project/ | search. Each state consortium runs its own programs |
 | in | maglab-reu | National MagLab REU | National High Magnetic Field Laboratory | Tallahassee, FL | https://nationalmaglab.org/education/college-students/reu | NSF 2128556 (DMR, part of the MagLab award), Juan 2023. Materials physics |
@@ -190,7 +190,7 @@ Count: 46. Physics or astronomy next door: solar and space physics, planetary sc
 | in | aapm-sfp | Summer Undergraduate Fellowship Program | American Association of Physicists in Medicine | Several sites | https://aapm.secure-platform.com/gaf/page/SFP | Saxon (AAPM fellowships page), Juan 2023. Medical physics |
 | in | aapm-dream | DREAM: Driving Recruitment through Education and Mentoring | American Association of Physicists in Medicine | Several sites | https://aapm.secure-platform.com/gaf/page/dream | Saxon (AAPM fellowships page). Medical physics |
 | in | princeton-biophysics | Summer Research in Molecular Biophysics REU | Princeton University | Princeton, NJ | https://reumolbiophysics.princeton.edu (not loaded, 403) | Juan 2023. Biophysics |
-| in | lacc-cure | Consortium for Undergraduate Research Experiences (CURE) | Los Angeles City College | Los Angeles, CA | https://www.lacc.edu/academics/pathways/stem/physics-engineering-dept/cure (not loaded, 403) | Juan 2023 (address changed). Astronomy and planetary, LA-area community college students |
+| out | lacc-cure | Consortium for Undergraduate Research Experiences (CURE) | Los Angeles City College | Los Angeles, CA | https://www.lacc.edu/academics/pathways/stem/physics-engineering-dept/cure (not loaded, 403) | Juan 2023 (address changed). Astronomy and planetary, LA-area community college students. Out: no page on 2026-12-06: a dead end on Saxon's capture run |
 | in | ucmerced-physics | Physics REU at UC Merced | University of California, Merced | Merced, CA | https://physics.ucmerced.edu/PhysicsREU (not loaded, 403) | Juan 2023. NSF award 2150531 ended 2025-02-28 |
 
 ## Added 2026-11-11 (AAS list and NSF search export, from Saxon)
@@ -200,16 +200,16 @@ pass missed. Main pages are as those sources give them, not loaded yet. Step 3 c
 
 | Include | ID | Program | Host | Location | Main page | Found via |
 |---|---|---|---|---|---|---|
-| in | harvard-banneker | Banneker Institute | Harvard University | Cambridge, MA | https://bannekerinstitute.fas.harvard.edu/program | AAS |
+| out | harvard-banneker | Banneker Institute | Harvard University | Cambridge, MA | https://bannekerinstitute.fas.harvard.edu/program | AAS. Out: no page on 2026-12-06: a dead end on Saxon's capture run |
 | in | carnegie-cassi | Carnegie Astrophysics Summer Student Internship (CASSI) | Carnegie Observatories | Pasadena, CA | https://carnegiescience.edu/cassi | AAS . Address updated 2026-12-03 (old host redirects to a general page; address-hunt.md) |
 | out | carnegie-epl-surf | Summer Undergraduate Research Internship | Carnegie Science, Earth and Planets Laboratory | Washington, DC | https://epl.carnegiescience.edu/summer-undergraduate-research-internship | AAS. May be the same program as carnegie-epiic, step 3 decides . Out (lead, 2026-12-03): renamed EPIIC in 2024, the same program as carnegie-epiic (address-hunt.md) |
 | in | umd-cresst | CRESST Summer Internship Program | University of Maryland and NASA Goddard | Greenbelt, MD | https://cresst2.umd.edu/opportunities/summerintern.html (2026-12-06: the old host is gone. This one, from a search result, serves a certificate for cresst2.astro.umd.edu, so a person must open it) | AAS |
 | in | yale-hoffleit | Dorrit Hoffleit Undergraduate Research Scholarship | Yale University | New Haven, CT | https://astronomy.yale.edu/undergraduate-program/research/dorrit-hoffleit-undergraduate-research-scholarship | AAS. May be for Yale students only, step 3 decides |
-| in | fermilab-leeteng | Lee Teng Undergraduate Internship | Argonne National Laboratory and Fermilab | Several sites | https://internships.fnal.gov/lee-teng-undergraduate-internship/ | AAS |
+| out | fermilab-leeteng | Lee Teng Undergraduate Internship | Argonne National Laboratory and Fermilab | Several sites | https://internships.fnal.gov/lee-teng-undergraduate-internship/ | AAS. Out: no page on 2026-12-06: Saxon's capture run found a dead end, and Fermilab's internships index no longer names it |
 | in | nrao-nac | National Astronomy Consortium (NAC) | National Radio Astronomy Observatory | Several sites | https://science.nrao.edu/opportunities/student-programs/nac/goals | AAS |
 | out | nasa-goddard-sesi | Science and Engineering Student Internship (SESI) in heliophysics | NASA Goddard Space Flight Center | Greenbelt, MD | http://sesi.gsfc.nasa.gov/ | AAS (listed both for undergraduates and for high school students) . Out (lead, 2026-12-03): sesi.gsfc.nasa.gov is gone from DNS and no current page was found (address-hunt.md) |
 | in | navy-nreip | Naval Research Enterprise Internship Program (NREIP) | U.S. Navy research laboratories | Several sites | https://www.onr.navy.mil/Education-Outreach/undergraduate-graduate/NREIP-naval-internship | AAS . Address updated 2026-12-03 (nreip.asee.org gone from DNS; address-hunt.md) |
-| in | utexas-taurus | TAURUS | University of Texas at Austin and McDonald Observatory | Austin, TX | https://sites.cns.utexas.edu/taurus/home | AAS |
+| out | utexas-taurus | TAURUS | University of Texas at Austin and McDonald Observatory | Austin, TX | https://sites.cns.utexas.edu/taurus/home | AAS. Out: no public page on 2026-12-06: a login wall, then a dead end on Saxon's capture run |
 | in | iastate-launch | LAUNCH Space | Iowa State University (Iowa Space Grant) | Ames, IA | https://www.iaspacegrant.org/events/launch_space/ | NSF search export (astronomy and space, engineering) |
 | in | umich-physics | Summer Undergraduate Research in Physics | University of Michigan | Ann Arbor, MI | http://reu.physics.lsa.umich.edu | NSF search export. NSF award ended 2026-04-30. Saxon can ask his Michigan contacts |
 | in | umich-cern | University of Michigan CERN REU | University of Michigan | Geneva, Switzerland | http://www.um-cern-reu.org | NSF search export. NSF award ended 2026-05-31 |
@@ -273,6 +273,17 @@ and the scope may widen further later. Main pages as NSF's export gives them. St
 | out | bu-materials | BU Materials Science REU (MSE) | Boston University | Boston, MA | https://www.bu.edu/photonics-programs/reu/programs/ | bu-biophotonics pages (BU-funded sister REU) . Out (lead, 2026-12-03): listed under "Past REU Programs (not currently offered)" on its own page |
 | out | bu-pursue | Photonics Undergraduate Research Summer Experience (PURSuE) | Boston University Photonics Center | Boston, MA | https://www.bu.edu/photonics-programs/reu/programs/ | bu-biophotonics pages (for rising seniors; may be past) . Out (lead, 2026-12-03): listed under "Past REU Programs (not currently offered)" on its own page |
 
+
+## Added 2026-12-06 (Saxon's capture run of the Fermilab internships site)
+
+Saxon saved every Fermilab internship page he found. Two are distinct programs a student can apply to.
+
+| Include | ID | Program | Host | Location | Main page | Found via |
+|---|---|---|---|---|---|---|
+| in | fermilab-aspire | Advancing Scholars in Physics and Innovative Research in Engineering (ASPIRE) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/https-fermilab-wd5-myworkdayjobs-com-en-us-fermilabcareers-details-aspire-fellowship_r_007434qaspire/ | Saxon's capture run. Accelerator engineering fellowship for undergraduate and master's students |
+| in | fermilab-nnsa-impact | NNSA Impact Internship Program (NNSA-IMPACT) | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/undergraduate-programs/minority-serving-institutions-internship-program-msiip/ | Saxon's capture run. For students at Minority Serving Institutions, all majors |
+| out | fermilab-dune-sd | LBNF/DUNE Internship, South Dakota | Fermi National Accelerator Laboratory | Lead, SD | https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/ | Saxon's capture run. Out: for mining and related engineering majors only |
+| out | fermilab-vfp | Visiting Faculty Program, Student | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/visiting-faculty-program-student-vfp/ | Saxon's capture run. Out: students take part only with their faculty member |
 ## Needs a human
 
 Sites that refused automated reading or could not be read. Per the rule, a domain that answered 403 or 429 got no further requests. No retries after a 403.

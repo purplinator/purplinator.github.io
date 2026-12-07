@@ -4,23 +4,22 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
-**Status (2026-12-06):** Steps 1 and 2 done. Step 3 reading done for every saved program: waves 1 to 4
-(b01 to b16), re-reads r01 and r02, new rows n01 to n04 and m01 to m05, and c01 and c02, all checked by
-Opus and merged. `programs.yml` has 151 entries, 150 verified. Only nrao-nac, whose page is gone, stays
-held. c01 is the 8 programs a real-browser test run reached on 2026-12-06 (Saxon's request: a researcher
-subagent with Claude in Chrome on his Mac, stopping at any check). Their pages are marked in each
-manifest as read through Claude in Chrome, and three parts the researcher summarised instead of copying
-were left out. c02 is umich-biophysics at its new site. The run's other results: Saxon's browser hook
-stopped Caltech (robots.txt), Fermilab (4), Harvard Banneker, LACC, UC Merced and IMOD, and UT TAURUS timed
-out. A search found new addresses for five gone pages (candidates.md): PGGURP is now SUPPR at LPI, so
-nasa-pggurp is out and jpl-surp-planetary is SUPPR's row. 14 programs remain on `capture-list.md` for
-Saxon's run with `scripts/capture_pages.py`, each at its current address. Next: Saxon's capture run, then
-a reading wave for those pages. Without waiting for it: the live link pass (`check_programs.py` without
-`--no-net`), then step 3b. Open for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical
-engineering, and whether a dated Internet Archive copy of a program's own page may serve as a source
-(`refusals.md`, last section). Found on 2026-12-06, his to fix: his agent guard lets read-only agents write
-only under /tmp/claude-504/s/, not where Claude Code puts this Mac's session scratchpads, and the
-researcher summarised parts of saved page files (its agent file should say to copy page text exactly). Standing notes:
+**Status (2026-12-06, evening):** Steps 1 and 2 done. Step 3 done: every program with a readable page is
+read, checked by Opus and merged (waves b01 to b16, re-reads r01 and r02, new rows n01 to n04 and m01 to
+m05, and c01 to c04 from the browser test run and Saxon's capture run). `programs.yml` has 160 entries,
+159 verified. Only nrao-nac, whose page is gone, stays held. `capture-list.md` is empty. Saxon's capture
+run (2026-12-06) found dead ends for Lee Teng (he could not find it anywhere, and Fermilab's index no
+longer names it), SUPPR, Harvard Banneker, LACC and UT TAURUS, now out in candidates.md. His Fermilab
+pages gave two new rows (fermilab-aspire, an accelerator engineering fellowship, and fermilab-nnsa-impact,
+for students at Minority Serving Institutions). fermilab-prism is out (a high school program), and so are
+the DUNE South Dakota internship (mining engineering majors only) and VFP (students join with their
+faculty member). Next: the live link pass (`check_programs.py` without `--no-net`), then step 3b. Open
+for Saxon: CELL-MET (BU's cardiac tissue REU), left out as biomedical engineering, whether a dated
+Internet Archive copy of a program's own page may serve as a source (`refusals.md`, last section), and
+two scope calls he can reverse: ASPIRE is in although it takes engineering students only, and DUNE South
+Dakota is out. Found on 2026-12-06, his to fix: his agent guard lets read-only agents write only under
+/tmp/claude-504/s/, not where Claude Code puts this Mac's session scratchpads, and the researcher
+summarised parts of saved page files (its agent file should say to copy page text exactly). Standing notes:
 utaustin-mrsec, ucsb-mrsec and rice-nanotech came from NSF's REU site list, but their pages do not call
 them NSF REUs, so their kind is other. The 8 SPS policy, outreach and history positions stay under
 sps-internships, and the Breakthrough Listen sites in Europe wait with the other international programs
@@ -202,6 +201,8 @@ Reader batches from `--plan-batches 200`, four per wave. Batch files are `source
 | m05 | 5 | navy-nreip, hawaii-ifa, bu-nanomanufacturing | done | done | 2026-12-03 |
 | c01 | browser | carnegie-epiic, carnegie-cassi, umich-picasso, amnh-astro, columbia-paqm, jpl-sip, odu-accelerator, princeton-biophysics | done | done | 2026-12-06 |
 | c02 | 6 | umich-biophysics | done | done | 2026-12-06 |
+| c03 | capture | fermilab-qcipu, fermilab-uscms, fermilab-aspire, fermilab-nnsa-impact | done | done | 2026-12-06 |
+| c04 | capture | uw-imod, caltech-surf, ucmerced-physics, umd-cresst, msu-physics, carnegie-epiic (re-read) | done | done | 2026-12-06 |
 
 ### 3b. The watcher (right after step 3, added 2026-11-10)
 
