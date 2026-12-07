@@ -10,11 +10,17 @@ line each:
     * a kind, status, applies_via or area tag outside the vocabulary
     * a flag that is not true, false or null
     * a date that is not YYYY-MM-DD, or a usual_deadline in the wrong form
+    * an expected_deadline on a row that has a deadline, or outside the
+      application season of its summer (the window the deadline warning uses)
+    * an expected_cycle that is not a year before summer, or an
+      expected_cycle or expected_source with no expected_deadline
     * an email address or phone number in note or season_note (the repo is
       public, and people's contact details never go in it)
-    * on verified entries: a missing required field, or a deadline with no
-      source_url
-    * a link that fails to load (skip with --no-net)
+    * on verified entries: a missing required field, a deadline with no
+      source_url, or an expected_deadline with no expected_source
+    * a link that fails to load (skip with --no-net). Internet Archive copies
+      (web.archive.org) are never requested: a snapshot does not change, and
+      the archive's request limit is kept for fetching.
 
   warnings
     * entries not verified yet (they stay out of the CSV)
@@ -54,9 +60,11 @@ import fetch_program_pages as fpp  # noqa: E402  (registrable domains, the refus
 
 DATA = Path(__file__).resolve().parent.parent / "opportunities/reu/programs.yml"
 
-# Every key an entry may have, in CSV order (source_url is YAML only).
+# Every key an entry may have, in CSV order (expected_source and source_url
+# are YAML only).
 KEYS = [
     "id", "title", "host", "location", "deadline", "usual_deadline",
+    "expected_deadline", "expected_cycle", "expected_source",
     "season_note", "status", "kind", "area", "applies_via", "noncitizens",
     "year_limits", "community_college", "apply_url", "eligibility_url",
     "projects_url", "url", "summer", "last_verified", "note", "source_url",
@@ -68,7 +76,8 @@ REQUIRED_VERIFIED = [
     "host", "location", "status", "kind", "area",
 ]
 FLAGS = ["noncitizens", "community_college"]
-URL_KEYS = ["url", "apply_url", "eligibility_url", "projects_url", "source_url"]
+URL_KEYS = ["url", "apply_url", "eligibility_url", "projects_url", "source_url",
+            "expected_source"]
 
 KINDS = {"nsf-reu", "national-lab", "nasa", "other"}
 STATUSES = {"confirmed", "awaiting-funding", "cancelled", "unknown"}
@@ -89,6 +98,16 @@ USUAL_RE = re.compile(r"^(rolling|(early|mid|late) (" + "|".join(MONTHS) + "))$"
 def season(today: dt.date) -> int:
     """Next summer, rolling over on August 1. Same rule as _reu.ejs."""
     return today.year + 1 if today.month >= 8 else today.year
+
+
+def in_season(date: dt.date, summer: int) -> bool:
+    """The application season of a summer: its own year or the year before."""
+    return date.year in (summer - 1, summer)
+
+
+def archived(url: str) -> bool:
+    """An Internet Archive copy rather than the program's own page."""
+    return host_of(url) == "web.archive.org"
 
 
 def as_date(value) -> dt.date | None:
@@ -247,9 +266,23 @@ def main() -> int:
         try:
             deadline = as_date(e.get("deadline"))
             checked = as_date(e.get("last_verified"))
+            expected = as_date(e.get("expected_deadline"))
         except ValueError as exc:
             err(f"bad date ({exc})")
-            deadline = checked = None
+            deadline = checked = expected = None
+
+        cycle = e.get("expected_cycle")
+        if expected and e.get("deadline") is not None:
+            err("expected_deadline is set but so is deadline (expected is only for rows with no deadline)")
+        if cycle is not None:
+            if e.get("expected_deadline") is None:
+                err("expected_cycle is set but expected_deadline is not")
+            if not isinstance(cycle, int) or isinstance(cycle, bool):
+                err(f"expected_cycle '{cycle}' should be a year such as 2026, or null")
+            elif isinstance(e.get("summer"), int) and cycle >= e["summer"]:
+                err(f"expected_cycle {cycle} is not before summer {e['summer']}")
+        if e.get("expected_source") and e.get("expected_deadline") is None:
+            err("expected_source is set but expected_deadline is not")
 
         if checked is None:
             warn("not verified yet, so it stays out of the CSV")
@@ -260,6 +293,8 @@ def main() -> int:
                     err(f"verified but missing '{k}'")
             if deadline and not e.get("source_url"):
                 err("verified deadline has no source_url")
+            if expected and not e.get("expected_source"):
+                err("verified expected_deadline has no expected_source")
             if (today - checked).days > args.stale:
                 warn(f"last checked {checked}, over {args.stale} days ago")
 
@@ -267,8 +302,11 @@ def main() -> int:
         if isinstance(summer, int):
             if summer < now_season:
                 warn(f"still on summer {summer}, the season is {now_season}")
-            if deadline and deadline.year not in (summer - 1, summer):
+            if deadline and not in_season(deadline, summer):
                 warn(f"deadline {deadline} is an odd year for summer {summer}")
+            if expected and not in_season(expected, summer):
+                err(f"expected_deadline {expected} is outside the season of summer {summer} "
+                    f"({summer - 1} or {summer})")
 
         for key, store in seen.items():
             v = e.get(key)
@@ -278,7 +316,7 @@ def main() -> int:
                 store[v] = i
 
         for k in URL_KEYS:
-            if e.get(k):
+            if e.get(k) and not archived(e[k]):
                 links.setdefault(e[k], []).append(f"{tag} {k}")
 
     if not args.no_net and links:

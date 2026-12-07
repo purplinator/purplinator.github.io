@@ -13,19 +13,25 @@ An entry missing a field that verified rows require (host, location, status,
 kind or area, usually because no page could be read) is written unverified,
 with a comment saying why, so it stays out of the CSV but keeps its links.
 
-This script, not the agent, sets two fields:
+This script, not the agent, sets three fields:
 
-    last_verified  the oldest fetch date among the pages the evidence cites
-                   (the main page if it cites none)
-    source_url     the address of the page the deadline quote came from
+    last_verified    the oldest fetch date among the pages the evidence cites
+                     (the main page if it cites none)
+    source_url       the address of the page the deadline quote came from
+    expected_source  the address of the page the expected_deadline quote came
+                     from (a web.archive.org address for an archived copy)
 
 It refuses a batch entry when:
   * the id is not a row marked `in` in candidates.md
   * a key is outside the schema
   * a quote is not word for word in the page it names (spacing ignored)
   * a deadline quote does not contain the deadline's year
-  * a deadline, a non-null flag, a status other than unknown, a season_note,
-    a year_limits or (with no deadline) a usual_deadline has no evidence
+  * an expected_deadline quote does not contain the date's month (its name or
+    usual abbreviation) and day, or, when expected_cycle is set, neither that
+    quote nor a second one under expected_cycle contains that year
+  * a deadline, an expected_deadline, a non-null flag, a status other than
+    unknown, a season_note, a year_limits or (with no deadline) a
+    usual_deadline has no evidence
   * a link is not one the program's saved pages show
   * note or season_note carries an email address or a phone number
 
@@ -56,15 +62,22 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_programs import DATA, FLAGS, KEYS, REQUIRED_VERIFIED, URL_KEYS  # noqa: E402
+from check_programs import DATA, FLAGS, KEYS, MONTHS, REQUIRED_VERIFIED, URL_KEYS, as_date  # noqa: E402
 from fetch_program_pages import PAGES, in_rows  # noqa: E402
 
 EXTRA = {"evidence", "review", "wanted"}
-SET_HERE = {"last_verified", "source_url"}
+SET_HERE = {"last_verified", "source_url", "expected_source"}
 # Portal entry pages a program's own pages may not link, accepted anyway
 # (Saxon, 2026-12-02: ETAP's search beats ETAP's home page as an apply link).
 PORTAL_ENTRY = {"https://etap.nsf.gov/search"}
 CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
+# A month as pages write it: the full name or the usual abbreviation (Feb,
+# Sept), capitalized or in capitals, so the verb "may" is not read as May.
+MONTH_RE = {
+    i: re.compile(r"\b(?:" + "|".join(f"{w}|{w.upper()}" for w in
+                  dict.fromkeys([m, m[:3], "Sept" if m == "September" else m[:3]])) + r")\b")
+    for i, m in enumerate(MONTHS, 1)
+}
 
 
 def squash(text: str) -> str:
@@ -74,6 +87,17 @@ def squash(text: str) -> str:
                                          "”": '"', "–": "-", "—": "-",
                                          " ": " "}))
     return " ".join(text.split())
+
+
+def date_quote_problems(field: str, date: dt.date, quote: str) -> list[str]:
+    """What a quote for a month and day lacks. The day must stand alone
+    (1 or 01 or 1st, not the 1 inside 15 or 2026)."""
+    problems = []
+    if not MONTH_RE[date.month].search(quote):
+        problems.append(f"{field} quote does not contain the month {MONTHS[date.month - 1]}")
+    if not re.search(rf"(?<!\d)0?{date.day}(?!\d)", quote):
+        problems.append(f"{field} quote does not contain the day {date.day}")
+    return problems
 
 
 def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
@@ -122,6 +146,24 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
             problems.append(f"deadline quote does not contain the year {year}")
     elif e.get("usual_deadline") is not None:
         needs.append("usual_deadline")
+    expected = None
+    if e.get("expected_deadline") is not None:
+        needs.append("expected_deadline")
+        try:
+            expected = as_date(e["expected_deadline"])
+        except ValueError:
+            problems.append(f"expected_deadline '{e['expected_deadline']}' is not a YYYY-MM-DD date")
+        item = ev.get("expected_deadline")
+        if expected and isinstance(item, dict):
+            quote = str(item.get("quote", ""))
+            problems += date_quote_problems("expected_deadline", expected, quote)
+            cycle = e.get("expected_cycle")
+            if cycle is not None:
+                second = ev.get("expected_cycle")
+                quotes = [quote] + ([str(second.get("quote", ""))] if isinstance(second, dict) else [])
+                if not any(str(cycle) in q for q in quotes):
+                    problems.append(f"no quote for expected_deadline or expected_cycle contains "
+                                    f"the year {cycle}")
     needs += [k for k in FLAGS if e.get(k) is not None]
     if e.get("status") not in (None, "unknown"):
         needs.append("status")
@@ -134,7 +176,7 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
 
     for k in URL_KEYS:
         v = e.get(k)
-        if v and k != "source_url" and v not in known_urls and v not in every and v not in PORTAL_ENTRY:
+        if v and k not in SET_HERE and v not in known_urls and v not in every and v not in PORTAL_ENTRY:
             problems.append(f"{k} {v} is not a link on the saved pages")
     for k in ("note", "season_note"):
         if e.get(k) and CONTACT.search(str(e[k])):
@@ -146,6 +188,10 @@ def check_entry(e: dict, known: set[str]) -> tuple[list[str], dict]:
     out["source_url"] = None
     if e.get("deadline") is not None and "deadline" in ev and ev["deadline"].get("page") in pages:
         out["source_url"] = pages[ev["deadline"]["page"]]["final_url"]
+    out["expected_source"] = None
+    item = ev.get("expected_deadline")
+    if e.get("expected_deadline") is not None and isinstance(item, dict) and item.get("page") in pages:
+        out["expected_source"] = pages[item["page"]]["final_url"]
     # An entry missing a field every verified row needs (host, location,
     # status, kind, area: usually a program with no readable pages) is kept,
     # with its links, but unverified, so it stays out of the CSV. A missing
@@ -283,11 +329,13 @@ def main() -> int:
             sys.stdout.writelines(difflib.unified_diff(
                 current[e["id"]].splitlines(True), render(e).splitlines(True), "programs.yml", "batch"))
             new_ids.discard(e["id"])
-    pieces = [(pid, block) for pid, block in split_blocks(text) if pid not in new_ids]
-    body = "".join(block for _, block in pieces).rstrip("\n") + "\n"
-    for e in accepted:
-        if e["id"] in new_ids:
-            body += "\n" + render(e)
+    # A replaced entry keeps its place in the file, so a merge's diff shows only what changed.
+    # Entries the file does not hold yet go at the end.
+    taking = {e["id"]: e for e in accepted if e["id"] in new_ids}
+    body = "".join(render(taking.pop(pid)) if pid in taking else block
+                   for pid, block in split_blocks(text)).rstrip("\n") + "\n"
+    for e in taking.values():
+        body += "\n" + render(e)
 
     with tempfile.NamedTemporaryFile("w", suffix=".yml", delete=False) as tmp:
         tmp.write(body)

@@ -87,6 +87,17 @@ Saxon, 2026-12-06:
   (personal statements, how to look for programs, how many to apply to) come after the list. Questions
   while he was away went to the advisor, whose calls are in `page-spec.md`, section 6 held for him.
 
+Saxon, 2026-12-07:
+
+- Juan Cabanela's list is gone, but the page credits it as a source of inspiration.
+- A dated Internet Archive copy may serve as a source, marked on the page as an archived copy (an
+  asterisk, "source*"): secondary, not the program's own current page, so the page shows the
+  uncertainty. The program's own page still wins wherever both exist.
+- Expected deadlines: programs tend to keep the same date every year, so when no 2027 date can be
+  confirmed but an earlier deadline is known, the page shows it as an expected deadline, clearly not a
+  confirmed one. See step 3c.
+- Take another shot at the dates of the undated programs (step 3c).
+
 Lead and advisor, at Saxon's request, 2026-11-10:
 
 - One workbook that is both the reference and the tracker, in Google Sheets only (no separate .xlsx).
@@ -247,6 +258,43 @@ Most valuable November to February, so it is built before the workbook, not afte
   checker (reuse its `check_host`), and it honours each domain's robots.txt, including any Crawl-delay
   longer than 3 seconds. A page robots.txt disallows goes to "needs a human" instead of being fetched.
 - The same signal feeds a "recently updated" banner on the list page in step 6.
+
+### 3c. Date pass and expected deadlines (Saxon, 2026-12-07)
+
+Why: 87 of 159 verified rows had no 2027 deadline. Their readers' notes (2026-12-07 count): 47 pages
+showed only the 2026 cycle's dates, 12 gave a date with no year (so the year rule left `deadline`
+null), 6 showed an older cycle, 5 showed no date, 16 other.
+
+New fields, after `usual_deadline` in the schema (the lead's design, from Saxon's decision):
+
+- `expected_deadline`: YYYY-MM-DD in the `summer` season, or null. Set only when `deadline` is null:
+  the most recent deadline a source states for this program, moved to this season with the same month
+  and day. Not a promise, and the page says so.
+- `expected_cycle`: the summer whose deadline it copies (2026, 2025), or null when the page gave the
+  date without a year.
+- `expected_source`: where that date was read, required with `expected_deadline`: the program's own
+  page, or a `web.archive.org` address for an archived copy (the page marks those with an asterisk).
+- `usual_deadline` stays as the coarse fallback. The year rule for `deadline` does not change.
+
+Order of work:
+
+1. Back up the 83 targets' page folders to `sources/pages-before-3c/` (a refetch writes a fresh
+   manifest), then refetch the 73 whose hosts take scripts. The 10 read from Saxon's captures keep
+   their pages. Done 2026-12-07.
+   The new pages were then appended after the old ones (old numbering kept, so existing evidence
+   still points at the right page), and the fresh fetch is kept in `sources/pages-3c-fetch/`.
+2. Result of the refetch: no new 2027 deadline on any of the 73 (50 barely changed since Dec 2 to 3).
+   So the full re-read by readers was dropped. Instead, 42 rows already had a verified
+   `usual_deadline` quote holding an exact date (27 with the year, 15 without): a script derived their
+   expected fields from those quotes (`sources/batches/x01-expected.tsv` and `x01-expected-check.md`),
+   and one Opus checker reviews the table against the pages before it is applied.
+3. Internet Archive pass for the other 41 (no specific date on any page we hold):
+   `scripts/archive_pages.py`, one request per program through `pfetch` (the Wayback address with a
+   target date of 2026-01-15 redirects to the nearest copy), so the archive's limit holds (20 a day in
+   `~/.claude/tools/pfetch_hosts.json`, Saxon's setting, counted for archive.org too). Results in
+   `sources/archive-log.tsv`. Copies are saved like hand-saved pages with the archive address and the
+   copy's date, then read with `step3c-brief.md` (expected fields only) and checked.
+4. The page shows expected deadlines in the month timeline (`page-spec.md` section 7).
 
 ### 4. Saxon's review (about 30 minutes)
 

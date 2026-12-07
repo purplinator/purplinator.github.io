@@ -30,6 +30,25 @@
 #                                                              fallback that stays useful in a year nobody
 #                                                              checks. Null when no page gives a date of any
 #                                                              year (Saxon, 2026-12-02: list it anyway).
+#   expected_deadline  Expected deadline                  -    YYYY-MM-DD in the application season of
+#                                                              `summer` (that year or the year before), or
+#                                                              null. Only when `deadline` is null: the most
+#                                                              recent deadline a page states, moved to this
+#                                                              season with the same month and day. A guess
+#                                                              from past years, never a confirmed date, so
+#                                                              the CSV prints it in its own column and never
+#                                                              under Deadline.
+#   expected_cycle     Expected from                      -    the summer whose deadline it copies (2026,
+#                                                              2025), always before `summer`. null = the
+#                                                              page gave the date without a year, printed
+#                                                              "Date without a year". Only with
+#                                                              `expected_deadline`.
+#   expected_source    (not in the CSV)                   *    where the expected deadline was read: the
+#                                                              program's own page, or a web.archive.org
+#                                                              address, which marks an archived copy. Set
+#                                                              by merge_programs.py from the evidence, never
+#                                                              by a reader. Required when `expected_deadline`
+#                                                              is set on a verified entry.
 #   season_note        Season note                        -    this summer only ("letters due Jan 25");
 #                                                              cleared at rollover
 #   status             Status                             yes  confirmed | awaiting-funding | cancelled | unknown
@@ -80,8 +99,8 @@
 # over on August 1. An entry for this season with a deadline today or later is
 # "deadline ahead", one whose deadline has gone by is "deadline passed", and
 # everything else is "not announced yet". At the August rollover, bump `summer`
-# and clear `deadline`, `season_note` and `source_url`. Entries are removed only
-# then, never mid-season.
+# and clear `deadline`, `season_note`, `source_url` and the three expected
+# fields. Entries are removed only then, never mid-season.
 # ============================================================================
 
 # ----------------------------------------------------------------------------
@@ -107,6 +126,9 @@
   location: "New York, NY"
   deadline: 2027-01-31
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs June 1 to August 6, 2027. Letters go through a separate form."
   status: confirmed
   kind: nsf-reu
@@ -130,6 +152,9 @@
   location: "Several sites"
   deadline: 2027-03-01
   usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Summer 2027 session runs June 7 to Aug. 13."
   status: confirmed
   kind: nasa
@@ -153,6 +178,9 @@
   location: "Several sites"
   deadline: 2027-02-09
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Decision notifications by March 3, 2027."
   status: confirmed
   kind: other
@@ -176,6 +204,9 @@
   location: "Washington, DC"
   deadline: 2027-01-31
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Program scheduled June 1 to August 6, 2027, and first round offers can be accepted until March 2027."
   status: confirmed
   kind: nsf-reu
@@ -199,6 +230,9 @@
   location: "Stony Brook, NY"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Application review begins January 15, 2027."
   status: unknown
   kind: nsf-reu
@@ -223,6 +257,9 @@
   location: "Several sites"
   deadline: 2027-01-06
   usual_deadline: "early January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: national-lab
@@ -248,6 +285,9 @@
   location: "Provo, UT"
   deadline: 2027-02-06
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Recommendation letters are due the same day as the application."
   status: awaiting-funding
   kind: nsf-reu
@@ -271,6 +311,9 @@
   location: "Several sites"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "First offers go out around March 1, 2027, and the process stays open until positions are filled."
   status: confirmed
   kind: nsf-reu
@@ -296,6 +339,9 @@
   location: "Pasadena, CA"
   deadline: null
   usual_deadline: "early January"
+  expected_deadline: "2027-01-08"
+  expected_cycle: null
+  expected_source: https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information
   season_note: "The 2027 award has program dates June 14 through August 20, and notices go out on a rolling basis in early March."
   status: confirmed
   kind: other
@@ -319,6 +365,9 @@
   location: "La Serena, Chile"
   deadline: 2026-09-09
   usual_deadline: "early September"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs in the Chilean summer, January to March 2027, not in the northern summer."
   status: confirmed
   kind: nsf-reu
@@ -342,6 +391,9 @@
   location: "Baton Rouge, LA"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The summer 2027 program runs May 24 to July 31, 2027."
   status: confirmed
   kind: nsf-reu
@@ -366,6 +418,9 @@
   location: "Cambridge, MA"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications are scheduled to open by January 10, 2027."
   status: awaiting-funding
   kind: other
@@ -389,6 +444,9 @@
   location: "Nantucket, MA"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -412,6 +470,9 @@
   location: "Several sites"
   deadline: 2027-01-08
   usual_deadline: "early January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -435,6 +496,9 @@
   location: "Rochester, NY"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-29"
+  expected_cycle: null
+  expected_source: https://www.pas.rochester.edu/undergraduate/reu/index.html
   season_note: "Applications open December 7, 2026."
   status: confirmed
   kind: nsf-reu
@@ -458,6 +522,9 @@
   location: "Rochester, NY"
   deadline: null
   usual_deadline: "rolling"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -481,6 +548,9 @@
   location: "Fargo, ND"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-17"
+  expected_cycle: 2026
+  expected_source: https://www.ndsu.edu/dber/reu-program
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -504,6 +574,9 @@
   location: "Columbus, OH"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-19"
+  expected_cycle: 2026
+  expected_source: https://cem.osu.edu/undergraduates/reu
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -527,6 +600,9 @@
   location: "Minneapolis, MN"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-31"
+  expected_cycle: null
+  expected_source: https://cse.umn.edu/physics/reu-program/reu-application
   season_note: "Letters of recommendation are due February 7."
   status: confirmed
   kind: nsf-reu
@@ -551,6 +627,9 @@
   location: "Boulder, CO"
   deadline: 2027-02-03
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The letter of recommendation is due on the same day as the application."
   status: confirmed
   kind: nsf-reu
@@ -574,6 +653,9 @@
   location: "Boulder, CO"
   deadline: 2027-01-24
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The first round of offers is expected around the beginning of March."
   status: confirmed
   kind: nsf-reu
@@ -597,6 +679,9 @@
   location: "Several sites"
   deadline: 2027-01-26
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Letters of recommendation are due January 29, 2027."
   status: confirmed
   kind: national-lab
@@ -620,6 +705,9 @@
   location: "Rochester, NY"
   deadline: 2027-02-26
   usual_deadline: "late February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The program runs May 24 to July 30, 2027."
   status: awaiting-funding
   kind: nsf-reu
@@ -643,6 +731,9 @@
   location: "Rochester, NY"
   deadline: 2027-01-27
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The program is nine weeks in residence, May 30 to July 30, 2027, with a paid remote session in spring 2027."
   status: confirmed
   kind: nsf-reu
@@ -667,6 +758,9 @@
   location: "Davis, CA"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: cancelled
   kind: nsf-reu
@@ -690,6 +784,9 @@
   location: "Baltimore, MD"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-31"
+  expected_cycle: 2026
+  expected_source: https://www.stsci.edu/opportunities/space-astronomy-summer-program/application-information
   season_note: "Applications open in January 2027."
   status: confirmed
   kind: national-lab
@@ -713,6 +810,9 @@
   location: "Newark, NJ"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -736,6 +836,9 @@
   location: "Santa Cruz, CA"
   deadline: null
   usual_deadline: "early December"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications for summer 2027 closed on December 1."
   status: confirmed
   kind: nsf-reu
@@ -759,6 +862,9 @@
   location: "Mountain View, CA"
   deadline: 2027-01-28
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -782,6 +888,9 @@
   location: "Ithaca, NY"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -805,6 +914,9 @@
   location: "Ithaca, NY"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-28"
+  expected_cycle: 2025
+  expected_source: https://www.classe.cornell.edu/StudentOpportunities/ReuProgram.html
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -829,6 +941,9 @@
   location: "New Brunswick, NJ"
   deadline: 2027-02-15
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -853,6 +968,9 @@
   location: "Coral Gables, FL"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -876,6 +994,9 @@
   location: "Several sites"
   deadline: 2027-01-06
   usual_deadline: "early January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: national-lab
@@ -899,6 +1020,9 @@
   location: "Ames, IA"
   deadline: 2027-01-08
   usual_deadline: "early January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -922,6 +1046,9 @@
   location: "Several sites"
   deadline: 2027-01-08
   usual_deadline: "early January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -946,6 +1073,9 @@
   location: "Urbana, IL"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-30"
+  expected_cycle: 2026
+  expected_source: https://physics.illinois.edu/research/reu
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -969,6 +1099,9 @@
   location: "Urbana, IL"
   deadline: 2027-01-22
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Program runs May 25 to July 30, 2027, and the application opens November 15, 2026."
   status: confirmed
   kind: nsf-reu
@@ -992,6 +1125,9 @@
   location: "Salt Lake City, UT"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The application portal opens November 9, 2026, and the 2027 program runs May 27 to July 31."
   status: confirmed
   kind: nsf-reu
@@ -1015,6 +1151,9 @@
   location: "Toledo, OH"
   deadline: null
   usual_deadline: "mid May"
+  expected_deadline: "2027-05-11"
+  expected_cycle: 2026
+  expected_source: https://www.utoledo.edu/nsm/physast/programs/reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1038,6 +1177,9 @@
   location: "Fayetteville, AR"
   deadline: 2027-02-15
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -1061,6 +1203,9 @@
   location: "Notre Dame, IN"
   deadline: 2027-02-22
   usual_deadline: "late February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "First-round offers at domestic sites must be accepted or declined by March 3, 2027."
   status: awaiting-funding
   kind: nsf-reu
@@ -1085,6 +1230,9 @@
   location: "Wooster, OH"
   deadline: 2027-02-15
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Recommendation letters should be received by February 22."
   status: confirmed
   kind: nsf-reu
@@ -1108,6 +1256,9 @@
   location: "Houston, TX"
   deadline: 2026-12-14
   usual_deadline: "mid December"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Notification of selections is in March 2027."
   status: confirmed
   kind: other
@@ -1131,6 +1282,9 @@
   location: "Evanston, IL"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The Summer 2027 application goes live on or before December 9, 2026."
   status: confirmed
   kind: nsf-reu
@@ -1155,6 +1309,9 @@
   location: "Madison, WI"
   deadline: 2027-02-10
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The application portal opens in November 2026."
   status: confirmed
   kind: nsf-reu
@@ -1178,6 +1335,9 @@
   location: "Madison, WI"
   deadline: 2027-02-10
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -1201,6 +1361,9 @@
   location: "Several sites"
   deadline: 2027-01-12
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications may still be reviewed after January 12 until positions are filled."
   status: confirmed
   kind: nsf-reu
@@ -1224,6 +1387,9 @@
   location: "Gainesville, FL"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "First-round admittance letters go out March 1, 2027."
   status: confirmed
   kind: nsf-reu
@@ -1248,6 +1414,9 @@
   location: "Westford, MA"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: awaiting-funding
   kind: nsf-reu
@@ -1271,6 +1440,9 @@
   location: "Washington, DC"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-20"
+  expected_cycle: 2026
+  expected_source: https://physics.georgetown.edu/reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1294,6 +1466,9 @@
   location: "Durham, NC"
   deadline: 2027-01-28
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications opened November 16, 2026."
   status: confirmed
   kind: nsf-reu
@@ -1317,6 +1492,9 @@
   location: "Bayside, NY"
   deadline: null
   usual_deadline: "mid April"
+  expected_deadline: "2027-04-15"
+  expected_cycle: 2026
+  expected_source: https://www.qcc.cuny.edu/physics/reu.html
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1341,6 +1519,9 @@
   location: "Huntsville, AL"
   deadline: 2027-03-08
   usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications open January 1, 2027."
   status: confirmed
   kind: nsf-reu
@@ -1366,6 +1547,9 @@
   location: "Berkeley, CA"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1391,6 +1575,9 @@
   location: "Lexington, KY"
   deadline: null
   usual_deadline: "mid March"
+  expected_deadline: "2027-03-15"
+  expected_cycle: null
+  expected_source: https://pa.as.uky.edu/sites/default/files/REU_flyer_2027.pdf
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -1414,6 +1601,9 @@
   location: "Santa Barbara, CA"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-08"
+  expected_cycle: 2026
+  expected_source: https://reu.physics.ucsb.edu/application
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1437,6 +1627,9 @@
   location: "Blacksburg, VA"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-20"
+  expected_cycle: 2026
+  expected_source: https://www.phys.vt.edu/Undergraduate/REU/apply.html
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1461,6 +1654,9 @@
   location: "Norman, OK"
   deadline: null
   usual_deadline: "rolling"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The 2027 program is listed for May 31 to July 30."
   status: unknown
   kind: nsf-reu
@@ -1484,6 +1680,9 @@
   location: "Pullman, WA"
   deadline: 2027-02-07
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Letters of recommendation are due by February 7, 2027."
   status: confirmed
   kind: nsf-reu
@@ -1510,6 +1709,9 @@
   location: "Washington, DC"
   deadline: 2027-03-31
   usual_deadline: "late March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -1533,6 +1735,9 @@
   location: "Geneva, Switzerland"
   deadline: 2027-01-11
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -1557,6 +1762,9 @@
   location: "Several sites"
   deadline: 2027-02-10
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Offers from faculty begin March 1."
   status: confirmed
   kind: other
@@ -1580,6 +1788,9 @@
   location: "College Park, MD"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1605,6 +1816,9 @@
   location: "Several sites"
   deadline: 2027-02-09
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Mentor matching is March 22 to 26, 2027."
   status: confirmed
   kind: other
@@ -1628,6 +1842,9 @@
   location: "Washington, DC"
   deadline: 2027-01-15
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications open November 2, 2026, and require SPS membership."
   status: confirmed
   kind: other
@@ -1651,6 +1868,9 @@
   location: "Richmond, VA"
   deadline: null
   usual_deadline: "late March"
+  expected_deadline: "2027-03-31"
+  expected_cycle: 2026
+  expected_source: https://egr.vcu.edu/departments/mechanical-nuclear-engineering/magnetics-reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1674,6 +1894,9 @@
   location: "Bethlehem, PA"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -1698,6 +1921,9 @@
   location: "Fort Worth, TX"
   deadline: 2027-02-20
   usual_deadline: "late February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Program dates are tentative: May 30 through July 30, 2027."
   status: confirmed
   kind: nsf-reu
@@ -1721,6 +1947,9 @@
   location: "College Station, TX"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-06"
+  expected_cycle: 2026
+  expected_source: https://cyclotron.tamu.edu/reu-archive/apply.php
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1744,6 +1973,9 @@
   location: "St. Louis, MO"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-28"
+  expected_cycle: 2026
+  expected_source: https://physics.washu.edu/reu
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1767,6 +1999,9 @@
   location: "Richardson, TX"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-16"
+  expected_cycle: 2026
+  expected_source: https://sites.utdallas.edu/reuphysics/apply/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1793,6 +2028,9 @@
   location: "Stillwater, OK"
   deadline: null
   usual_deadline: "early March"
+  expected_deadline: "2027-03-03"
+  expected_cycle: 2026
+  expected_source: https://physicsreu.okstate.edu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1816,6 +2054,9 @@
   location: "Livermore, CA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: national-lab
@@ -1839,6 +2080,9 @@
   location: "Columbus, OH"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -1862,6 +2106,9 @@
   location: "University Park, PA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications are reviewed starting February 15."
   status: awaiting-funding
   kind: nsf-reu
@@ -1886,6 +2133,9 @@
   location: null
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: null
   kind: null
@@ -1909,6 +2159,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Application opens in November 2026, with a deadline in January 2027."
   status: confirmed
   kind: nsf-reu
@@ -1932,6 +2185,9 @@
   location: "Cambridge, MA"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Application portal likely opens in early December 2026. Exact dates to come."
   status: confirmed
   kind: nsf-reu
@@ -1955,6 +2211,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nasa
@@ -1978,6 +2237,9 @@
   location: "Piscataway, NJ"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2001,6 +2263,9 @@
   location: "Atlanta, GA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2024,6 +2289,9 @@
   location: "Albuquerque, NM"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2047,6 +2315,9 @@
   location: "Gainesville, FL"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2070,6 +2341,9 @@
   location: "New Haven, CT"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: other
@@ -2093,6 +2367,9 @@
   location: "Commerce, TX"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-28"
+  expected_cycle: 2026
+  expected_source: https://www.etamu.edu/physics-and-autonomy/reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2116,6 +2393,9 @@
   location: "Berkeley, CA"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-21"
+  expected_cycle: 2025
+  expected_source: https://www.ssl.berkeley.edu/assure/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2139,6 +2419,9 @@
   location: "Bloomington, IN"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2162,6 +2445,9 @@
   location: "Bozeman, MT"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: other
@@ -2185,6 +2471,9 @@
   location: "Austin, TX"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2208,6 +2497,9 @@
   location: "Lawrence, KS"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications open in January 2027."
   status: confirmed
   kind: nsf-reu
@@ -2231,6 +2523,9 @@
   location: "Manhattan, KS"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Information regarding the 2027 program will be posted in December 2026."
   status: unknown
   kind: nsf-reu
@@ -2254,6 +2549,9 @@
   location: "Los Alamos, NM"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: national-lab
@@ -2277,6 +2575,9 @@
   location: "Orlando, FL"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2300,6 +2601,9 @@
   location: "Pittsburgh, PA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2323,6 +2627,9 @@
   location: "Tempe, AZ"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2346,6 +2653,9 @@
   location: "Columbia, SC"
   deadline: 2027-03-01
   usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -2369,6 +2679,9 @@
   location: "Huntington, WV"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: awaiting-funding
   kind: nsf-reu
@@ -2392,6 +2705,9 @@
   location: "Spearfish, SD"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-28"
+  expected_cycle: null
+  expected_source: https://www.bhsu.edu/university-resources/research/reu.html
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2415,6 +2731,9 @@
   location: "Livermore, CA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: national-lab
@@ -2438,6 +2757,9 @@
   location: "Atlanta, GA"
   deadline: 2027-02-15
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The program runs May 24 to July 30, 2027."
   status: awaiting-funding
   kind: nsf-reu
@@ -2461,6 +2783,9 @@
   location: "Cedar Rapids, IA"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-06"
+  expected_cycle: null
+  expected_source: https://www.coe.edu/academics/coe-difference-centers-and-programs/nsf-research-experiences
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2484,6 +2809,9 @@
   location: "Boston, MA"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-03"
+  expected_cycle: 2025
+  expected_source: https://sites.bu.edu/physics-resources/physics-reu/apply/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2507,6 +2835,9 @@
   location: "Several sites"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "First offers go out about March 1, 2027."
   status: confirmed
   kind: other
@@ -2530,6 +2861,9 @@
   location: "Green Bank, WV"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -2553,6 +2887,9 @@
   location: "Green Bank, WV"
   deadline: 2027-02-01
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -2576,6 +2913,9 @@
   location: "Pasadena, CA"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-22"
+  expected_cycle: null
+  expected_source: https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information
   season_note: null
   status: confirmed
   kind: nasa
@@ -2599,6 +2939,9 @@
   location: "Washington, DC"
   deadline: 2027-01-15
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "SPS applications open Nov. 2, 2026."
   status: confirmed
   kind: other
@@ -2622,6 +2965,9 @@
   location: "Washington, DC"
   deadline: 2027-01-15
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "SPS applications open Nov. 2, 2026."
   status: confirmed
   kind: other
@@ -2645,6 +2991,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Summer 2027 dates and positions are to be posted in spring 2027."
   status: unknown
   kind: nasa
@@ -2668,6 +3017,9 @@
   location: "University Park, PA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications are reviewed starting Feb 15."
   status: awaiting-funding
   kind: nsf-reu
@@ -2691,6 +3043,9 @@
   location: "Several sites"
   deadline: 2027-02-09
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Decisions by March 3, 2027."
   status: confirmed
   kind: other
@@ -2714,6 +3069,9 @@
   location: "Provo, UT"
   deadline: 2027-02-06
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs May 31 to August 6, 2027."
   status: awaiting-funding
   kind: other
@@ -2737,6 +3095,9 @@
   location: "Los Alamos, NM"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: national-lab
@@ -2760,6 +3121,9 @@
   location: "Atlanta, GA"
   deadline: null
   usual_deadline: "early March"
+  expected_deadline: "2027-03-01"
+  expected_cycle: null
+  expected_source: https://physics-astro.gsu.edu/undergraduate-research/
   season_note: null
   status: unknown
   kind: other
@@ -2783,6 +3147,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: other
@@ -2806,6 +3173,9 @@
   location: "Madison, WI"
   deadline: 2027-02-10
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs June 1 to August 7."
   status: confirmed
   kind: nsf-reu
@@ -2829,6 +3199,9 @@
   location: "Urbana, IL"
   deadline: 2027-01-22
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications open November 15, 2026."
   status: confirmed
   kind: other
@@ -2852,6 +3225,9 @@
   location: "University Park, PA"
   deadline: null
   usual_deadline: "rolling"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2875,6 +3251,9 @@
   location: "Paris, France"
   deadline: 2027-01-18
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Passport must be valid through December 1, 2027, and in hand by January 18, 2027."
   status: confirmed
   kind: nsf-reu
@@ -2898,6 +3277,9 @@
   location: "Ann Arbor, MI"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-31"
+  expected_cycle: 2025
+  expected_source: https://reu.physics.lsa.umich.edu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2921,6 +3303,9 @@
   location: "Ann Arbor, MI"
   deadline: 2027-01-18
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Program runs May 23 to July 31, 2027 and requires full-time availability the whole time."
   status: confirmed
   kind: nsf-reu
@@ -2944,6 +3329,9 @@
   location: "West Lafayette, IN"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2967,6 +3355,9 @@
   location: "La Jolla, CA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2989,7 +3380,10 @@
   host: "South Dakota School of Mines and Technology"
   location: "Rapid City, SD"
   deadline: null
-  usual_deadline: "mid March"
+  usual_deadline: "early March"
+  expected_deadline: "2027-03-01"
+  expected_cycle: 2026
+  expected_source: https://www.sdsmt.edu/academics/academic-departments/assets/materials-and-metallurgical-engineering/REU_application_2026_Fillable.pdf
   season_note: null
   status: confirmed
   kind: nsf-reu
@@ -3013,6 +3407,9 @@
   location: "Cleveland, OH"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-16"
+  expected_cycle: 2026
+  expected_source: https://artsandsciences.csuohio.edu/physics/application-for-summer-2026
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3036,6 +3433,9 @@
   location: "Tallahassee, FL"
   deadline: null
   usual_deadline: "mid February"
+  expected_deadline: "2027-02-14"
+  expected_cycle: 2025
+  expected_source: https://www.chem.fsu.edu/reu-application/
   season_note: null
   status: unknown
   kind: other
@@ -3059,6 +3459,9 @@
   location: "Boston, MA"
   deadline: 2027-03-15
   usual_deadline: "mid March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications are accepted from December 15 to March 15."
   status: confirmed
   kind: nsf-reu
@@ -3082,6 +3485,9 @@
   location: "Morgantown, WV"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3105,6 +3511,9 @@
   location: "Flagstaff, AZ"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-01"
+  expected_cycle: 2026
+  expected_source: https://in.nau.edu/astro-reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3128,6 +3537,9 @@
   location: "Austin, TX"
   deadline: 2027-02-02
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Expected to run May 25 to July 23, 2027."
   status: confirmed
   kind: other
@@ -3151,6 +3563,9 @@
   location: "Several sites"
   deadline: 2027-01-31
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs June 1 through August 6, 2027, at Colorado State and UC Berkeley."
   status: confirmed
   kind: nsf-reu
@@ -3174,6 +3589,9 @@
   location: "Santa Barbara, CA"
   deadline: 2027-02-12
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs June 14 to August 13, 2027."
   status: confirmed
   kind: other
@@ -3197,6 +3615,9 @@
   location: "Durham, NH"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: cancelled
   kind: nsf-reu
@@ -3220,6 +3641,9 @@
   location: "Houston, TX"
   deadline: 2027-02-15
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs May 24 to July 30, 2027."
   status: awaiting-funding
   kind: other
@@ -3243,6 +3667,9 @@
   location: "Irvington, NY"
   deadline: null
   usual_deadline: "early February"
+  expected_deadline: "2027-02-06"
+  expected_cycle: 2026
+  expected_source: https://www.nevis.columbia.edu/reu/
   season_note: "The page says to check back in January 2027 for the 2027 program details."
   status: unknown
   kind: nsf-reu
@@ -3266,6 +3693,9 @@
   location: "New York, NY"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3289,6 +3719,9 @@
   location: "Binghamton, NY"
   deadline: null
   usual_deadline: "mid March"
+  expected_deadline: "2027-03-15"
+  expected_cycle: 2026
+  expected_source: https://www.binghamton.edu/physics/undergraduate/reu/
   season_note: "The page says to check back in early 2027 for information about the upcoming summer."
   status: unknown
   kind: nsf-reu
@@ -3312,6 +3745,9 @@
   location: "Madison, WI"
   deadline: 2027-02-10
   usual_deadline: "early February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs June 1 to August 7, 2027."
   status: confirmed
   kind: nsf-reu
@@ -3335,6 +3771,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: "late November"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications for summer 2027 closed on November 30."
   status: confirmed
   kind: other
@@ -3358,6 +3797,9 @@
   location: "Honolulu, HI"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Program runs June 5 to August 14, 2027."
   status: confirmed
   kind: nsf-reu
@@ -3381,6 +3823,9 @@
   location: "Boston, MA"
   deadline: 2027-03-15
   usual_deadline: "mid March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications are accepted from December 15 to March 15."
   status: confirmed
   kind: nsf-reu
@@ -3405,6 +3850,9 @@
   location: "Pasadena, CA"
   deadline: 2027-01-31
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The application for summer 2027 opens in December."
   status: confirmed
   kind: other
@@ -3428,6 +3876,9 @@
   location: "Ann Arbor, MI"
   deadline: 2027-01-31
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "The application period begins December 15, 2026."
   status: confirmed
   kind: nsf-reu
@@ -3451,6 +3902,9 @@
   location: "New York, NY"
   deadline: null
   usual_deadline: "late January"
+  expected_deadline: "2027-01-31"
+  expected_cycle: null
+  expected_source: https://www.amnh.org/research/richard-gilder-graduate-school/reu-undergraduate-internships
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3474,6 +3928,9 @@
   location: "New York, NY"
   deadline: 2027-02-12
   usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Letters of recommendation are due by the application deadline."
   status: confirmed
   kind: other
@@ -3497,6 +3954,9 @@
   location: "Pasadena, CA"
   deadline: 2027-03-12
   usual_deadline: "mid March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: nasa
@@ -3520,6 +3980,9 @@
   location: "Newport News, VA"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-21"
+  expected_cycle: 2026
+  expected_source: https://www.jlab.org/accelerator/reu
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3543,6 +4006,9 @@
   location: "Princeton, NJ"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: other
@@ -3566,6 +4032,9 @@
   location: "Ann Arbor, MI"
   deadline: null
   usual_deadline: "late February"
+  expected_deadline: "2027-02-28"
+  expected_cycle: 2026
+  expected_source: https://reu.biop.lsa.umich.edu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3589,6 +4058,9 @@
   location: "Batavia, IL"
   deadline: 2027-01-16
   usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: national-lab
@@ -3612,6 +4084,9 @@
   location: "Several sites"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: national-lab
@@ -3635,6 +4110,9 @@
   location: "Batavia, IL"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Application dates are still to be announced."
   status: confirmed
   kind: national-lab
@@ -3658,6 +4136,9 @@
   location: "Batavia, IL"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: national-lab
@@ -3681,6 +4162,9 @@
   location: "Seattle, WA"
   deadline: 2027-03-01
   usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Applications opened December 1, 2026."
   status: confirmed
   kind: nsf-reu
@@ -3704,6 +4188,9 @@
   location: "Pasadena, CA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: confirmed
   kind: other
@@ -3727,6 +4214,9 @@
   location: "Merced, CA"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Not accepting applications yet."
   status: awaiting-funding
   kind: nsf-reu
@@ -3750,6 +4240,9 @@
   location: "Greenbelt, MD"
   deadline: null
   usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nasa
@@ -3773,6 +4266,9 @@
   location: "East Lansing, MI"
   deadline: null
   usual_deadline: "rolling"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -3796,6 +4292,9 @@
   location: "Washington, DC"
   deadline: 2027-01-29
   usual_deadline: "late January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
   season_note: "Runs May 31 to August 6, 2027."
   status: confirmed
   kind: nsf-reu

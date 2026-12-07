@@ -143,3 +143,31 @@ has never applied. Every advice claim is his. Pages stay drafts until he says.
   this season, with `last_verified` set to the copy's date and the archive address in the evidence.
 - ASPIRE (engineering students only) in, DUNE South Dakota (mining engineering) out. Question: keep
   ASPIRE with its note, or apply one test to every row: could a physics or astronomy major apply?
+
+## 7. Expected deadlines and archived copies (Saxon, 2026-12-07)
+
+Saxon's decision: a deadline that cannot be confirmed for 2027 but is known from an earlier cycle shows
+as an expected deadline, and a dated Internet Archive copy may serve as a marked, secondary source. The
+lead's default layout, open for Saxon to change (`needs-saxon.md`, item 1):
+
+- One timeline. Each month section holds posted and expected entries together, by date, posted first
+  on the same day. The month heading counts both: "January 2027 (26 posted, 18 expected)". The H2
+  stays "Deadline ahead".
+- Expected entry rail: the word "Expected", the date ("Feb 3") without a weekday (the weekday moves
+  from year to year), dashed left border, date in muted ink, and one line saying what it rests on:
+  "Based on the summer 2026 deadline", or "Date posted without a year". When `expected_source` is a
+  web.archive.org address, add an asterisk after that line.
+- An expected date that has passed by the reader's date, with no posted 2027 deadline, moves to the
+  "No 2027 deadline posted" group under its usual-time section, its rail reading "Expected Nov 30, now
+  past". It is never shown as passed or closed, since nothing confirms that.
+- The no-deadline group keeps only rows with neither date, plus those past expected dates and the
+  cancelled rows.
+- Summary, computed: "{total} programs. {posted} with a summer 2027 deadline posted, {expected} with an
+  expected deadline, {none} with no date known yet, {passed} passed." (wording for Saxon to change).
+- Legend lines: "Expected: the 2027 date is not posted yet. This is the program's most recent
+  deadline, and programs often keep the same date. Check the program's page." and "*: read from a
+  dated archived copy of the program's page, not the current page."
+- Filter (stretch): a checkbox "Show only posted deadlines".
+- Credit, in the LABELS block for Saxon to reword, under "Other lists": "This list was inspired by
+  Juan Cabanela's REU list (Minnesota State University Moorhead, last updated February 2023), now
+  offline.", linking the archived copy named in `plan.md` (Goal).
