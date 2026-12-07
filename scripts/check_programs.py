@@ -45,7 +45,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import urllib.robotparser
+
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_program_pages as fpp  # noqa: E402  (registrable domains, the refused-hosts list)
 
 DATA = Path(__file__).resolve().parent.parent / "opportunities/reu/programs.yml"
 
@@ -107,10 +112,14 @@ if _EXTRA.exists():
     SSL_CONTEXT.load_verify_locations(cafile=str(_EXTRA))
 
 USER_AGENT = "Mozilla/5.0 (compatible; saxonstockton.com link check)"
-# Politeness (Saxon, 2026-11-10: never flood a domain). Requests to one host go
-# one at a time, at least --gap seconds apart. Different hosts run side by side,
-# at most MAX_HOSTS_AT_ONCE of them. A 403 or 429 stops all further requests to
-# that host for this run.
+# Politeness (Saxon, 2026-11-10: never flood a domain). Requests to one
+# registrable domain (columbia.edu, nasa.gov) go one at a time, at least
+# max(--gap, MIN_GAP) seconds apart, robots.txt included. Different domains run
+# side by side, at most MAX_HOSTS_AT_ONCE of them. A 403 or 429 stops all further
+# requests to that domain for this run. Hosts on fetch_program_pages.HUMAN_ONLY
+# (they refused scripts before) are never asked, and a page robots.txt disallows
+# is not fetched: both are reported as "check by hand".
+MIN_GAP = 5.0
 MAX_HOSTS_AT_ONCE = 6
 
 
@@ -133,20 +142,56 @@ def host_of(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
-def check_host(urls: list[str], gap: float) -> list[tuple[str, str | None, bool]]:
-    """Fetch one host's URLs in order, gap seconds apart, stopping on 403 or 429."""
-    results, stopped = [], None
-    for n, url in enumerate(urls):
-        if stopped:
-            results.append((url, f"not checked, host answered {stopped} earlier", True))
+def check_domain(urls: list[str], gap: float) -> list[tuple[str, str | None, bool]]:
+    """Check one registrable domain's URLs in order, one request at a time, gap seconds
+    apart (robots.txt requests included), stopping on 403 or 429."""
+    results, stopped, robots = [], None, {}
+    last = [0.0]
+
+    def wait():
+        pause = last[0] + gap - time.monotonic()
+        if pause > 0:
+            time.sleep(pause)
+        last[0] = time.monotonic()
+
+    for url in urls:
+        if fpp.human_only(url):
+            results.append((url, "not checked, this host refuses scripts (check by hand)", True))
             continue
-        if n:
-            time.sleep(gap)
+        if stopped:
+            results.append((url, f"not checked, the domain answered {stopped} earlier", True))
+            continue
+        parts = urllib.parse.urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        if origin not in robots:
+            wait()
+            rp = urllib.robotparser.RobotFileParser()
+            _, problem, _ = fetch_robots(origin + "/robots.txt", rp)
+            robots[origin] = rp if problem is None else None
+        rp = robots[origin]
+        if rp is not None and not rp.can_fetch(USER_AGENT, url):
+            results.append((url, "not checked, robots.txt disallows it (check by hand)", True))
+            continue
+        wait()
         result = fetch(url)
         results.append(result)
         if result[1] in ("HTTP 403", "HTTP 429"):
             stopped = result[1]
     return results
+
+
+def fetch_robots(url: str, rp) -> tuple[str, str | None, bool]:
+    """Read one robots.txt into rp. A missing file allows everything."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=20, context=SSL_CONTEXT) as resp:
+            rp.parse(resp.read(500_000).decode("utf-8", "replace").splitlines())
+            return url, None, False
+    except urllib.error.HTTPError as e:
+        rp.parse([] if e.code == 404 else ["User-agent: *", "Disallow: /"])
+        return url, None, False
+    except Exception as e:  # timeouts, DNS, TLS: the page check reports the problem
+        return url, type(e).__name__, False
 
 
 def main() -> int:
@@ -237,11 +282,11 @@ def main() -> int:
                 links.setdefault(e[k], []).append(f"{tag} {k}")
 
     if not args.no_net and links:
-        by_host: dict[str, list[str]] = {}
+        by_domain: dict[str, list[str]] = {}
         for url in links:
-            by_host.setdefault(host_of(url), []).append(url)
+            by_domain.setdefault(fpp.domain_of(url), []).append(url)
         with ThreadPoolExecutor(max_workers=MAX_HOSTS_AT_ONCE) as pool:
-            batches = pool.map(lambda urls: check_host(urls, max(args.gap, 3.0)), by_host.values())
+            batches = pool.map(lambda urls: check_domain(urls, max(args.gap, MIN_GAP)), by_domain.values())
             for url, problem, soft in (r for batch in batches for r in batch):
                 if problem:
                     where = "; ".join(links[url])
