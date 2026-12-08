@@ -1,5 +1,9 @@
 [
   {
+    "listing": "/undergrad/reu/index.html",
+    "items": []
+  },
+  {
     "listing": "/teaching/python/index.html",
     "items": [
       "/teaching/python/00-what-is-a-programming-language.html",
@@ -20,10 +24,6 @@
       "/teaching/labs/lab-guides/10-oscillations.html",
       "/teaching/labs/lab-guides/11-speed-of-sound.html"
     ]
-  },
-  {
-    "listing": "/opportunities/reu/index.html",
-    "items": []
   },
   {
     "listing": "/teaching/labs/index.html",
