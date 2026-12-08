@@ -49,11 +49,11 @@ teaching/
   math/                   mathematics lessons (empty, ready for content)
   physics/                worked physics problems (empty, ready for content)
 
-undergrad/                Undergrad Support (named 2026-12-08, was opportunities/): live as an
-                          unlinked, noindex rough draft, nothing links to it until launch
-                          (grep "UNDERGRAD DRAFT")
-  _metadata.yml           the rough-draft switches for every page in the section (noindex, no
-                          search, no sidebar, no page navigation): delete its draft lines at launch
+undergrad/                Undergrad Support (named 2026-12-08, was opportunities/), launched
+                          2026-12-08: navbar, footer, search. Placeholder pages keep themselves
+                          out of search (grep "PLACEHOLDER" and delete those lines when written)
+  _metadata.yml           section defaults: every page shows the `undergrad` sidebar, whose items
+                          are listed by hand in _quarto.yml (add a guide there when it is written)
   _notes/                 plan.md (read first: decisions, steps, status), brainstorm.md,
                           page-spec.md (the list page's design), not rendered
   index.qmd               hub
@@ -63,7 +63,7 @@ undergrad/                Undergrad Support (named 2026-12-08, was opportunities
                           and the script that regroups them by the reader's date
     index.qmd             the list page, one listing over programs.yml
     is-it-for-me.qmd ...  nine guides for applicants (order: sets the sequence, no numbers in the
-                          URLs), placeholders live and unlinked since 2026-12-07: topics only,
+                          URLs), placeholders live since 2026-12-07, noindex: topics only,
                           written later from Saxon's answers to _notes/advice-interview.md
   grad-school/            graduate school help: a "work in progress" placeholder with topics
 

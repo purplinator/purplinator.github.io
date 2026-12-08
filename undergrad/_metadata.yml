@@ -1,17 +1,13 @@
 # Defaults for every page in Undergrad Support (undergrad/): the hub, the REU
 # list and its guides, and the graduate school placeholder.
-
-# UNDERGRAD DRAFT: rough draft live and unlinked since 2026-12-06 (the REU list),
-# whole section since 2026-12-08. Every page renders and is public at its address,
-# but stays out of search, carries noindex, and shows no sidebar or page
-# navigation. Nothing links to the section yet.
 #
-# To launch: delete the five lines below, then uncomment every entry marked
-# "UNDERGRAD DRAFT" (grep -rn "UNDERGRAD DRAFT" .).
-search: false
-sidebar: false
-page-navigation: false
-header-includes: |
-  <meta name="robots" content="noindex">
+# Launched 2026-12-08: in the navbar and footer, indexed, in site search.
+# Pages that are still placeholders keep themselves out of search and add a
+# noindex line in their own front matter (marked PLACEHOLDER). Delete those
+# lines when a page is written.
+
+# Every page here, the guides included, shows this section's sidebar
+# (defined in _quarto.yml, id undergrad).
+sidebar: undergrad
 
 footnotes-hover: true

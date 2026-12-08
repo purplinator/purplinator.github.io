@@ -9,9 +9,9 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
    two summers are copied (a 2024 date stays "usually"), an extension never replaces the original
    date, the "best consideration" date wins over a later official close, and a program cancelled or on
    pause for 2027 gets no expected date. Details in `plan.md`, step 3c.
-2. **Launch.** The whole section (hub, list, guides, graduate school placeholder) is live but unlinked
-   and noindex. When should it get its navbar link ("Undergrad Support"), be shared with SPS chapters
-   and TCU physics undergraduates, and should the CSV and workbook be published then?
+2. **Sharing.** The section is launched (2026-12-08, your go-ahead: navbar, footer, indexed). When
+   should it be shared with SPS chapters and TCU physics undergraduates, and should the CSV and
+   workbook be published then?
 
 ## Writing (yours, no model drafts it)
 

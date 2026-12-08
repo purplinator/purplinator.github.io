@@ -1,7 +1,7 @@
 ---
 title: "Undergrad Support"
 subtitle: "Resources for undergraduates in physics and astronomy"
-description: "Summer research programs, guides to applying, and graduate school help in progress."
+description: "Summer research programs in physics and astronomy, and graduate school help in progress."
 # The address this section had before 2026-12-08.
 aliases:
   - /opportunities/index.html
@@ -16,8 +16,8 @@ aliases:
   <div class="sx-card__icon"><i class="bi bi-calendar-check"></i></div>
   <h3 class="sx-card__title">Summer Research Programs (REUs)</h3>
   <p class="sx-card__text">
-    REUs, national lab internships and other paid summer research in physics
-    and astronomy, sorted by deadline, with guides to applying.
+    REUs, national lab internships and other summer research programs in
+    physics and astronomy, sorted by deadline.
   </p>
   <span class="sx-card__more">See the list</span>
 </a>

@@ -5,6 +5,11 @@ order: 4
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/reu/season.html
+# PLACEHOLDER: kept out of search until the page is written. Delete these
+# three lines (and this comment) then.
+search: false
+header-includes: |
+  <meta name="robots" content="noindex">
 ---
 
 ::: {.callout-note title="Coming soon"}

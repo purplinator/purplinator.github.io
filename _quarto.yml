@@ -13,7 +13,7 @@
 #     python/            "Python from Scratch" tutorial series
 #     math/              mathematics lessons
 #     physics/           worked textbook problems
-#   undergrad/           Undergrad Support (rough draft, unlinked until launch)
+#   undergrad/           Undergrad Support (launched 2026-12-08)
 #     reu/               summer research list, rendered from reu/programs.yml, and guides
 #     grad-school/       graduate school help (work in progress)
 #   notes/               personal notes: travel, random thoughts (blog-style listing)
@@ -35,7 +35,6 @@ project:
   render:
     - "*.qmd"
     - "teaching/**/*.qmd"
-    # Rendered and public, but unlinked and noindex for now: see undergrad/_metadata.yml.
     - "undergrad/**/*.qmd"
     # HELD BACK (see .gitignore): restore these two lines to publish the sections.
     # - "research/**/*.qmd"
@@ -76,9 +75,8 @@ website:
       #   href: research/index.qmd
       - text: "Teaching"
         href: teaching/index.qmd
-      # UNDERGRAD DRAFT: uncomment at launch.
-      # - text: "Undergrad Support"
-      #   href: undergrad/index.qmd
+      - text: "Undergrad Support"
+        href: undergrad/index.qmd
       - text: "CV"
         href: cv.qmd
       - text: "About"
@@ -147,22 +145,20 @@ website:
           contents:
             - auto: "teaching/physics/*"
 
-    # Hidden while undergrad/_metadata.yml sets `sidebar: false` (UNDERGRAD DRAFT).
+    # Explicit items, not auto globs: a guide joins the sidebar when it is
+    # written, so readers see doors that open, not placeholders. Every page in
+    # undergrad/ shows this sidebar through `sidebar: undergrad` in
+    # undergrad/_metadata.yml, listed here or not.
     - id: undergrad
       title: "Undergrad Support"
       style: docked
-      collapse-level: 2
       contents:
         - text: "Overview"
           href: undergrad/index.qmd
-        - section: "Summer Research Programs"
+        - text: "Summer Research Programs"
           href: undergrad/reu/index.qmd
-          contents:
-            - auto: "undergrad/reu/*"
-        - section: "Graduate School"
+        - text: "Graduate School (work in progress)"
           href: undergrad/grad-school/index.qmd
-          contents:
-            - auto: "undergrad/grad-school/*"
 
   page-footer:
     background: light
@@ -170,9 +166,8 @@ website:
       © 2026 Saxon Stockton · Built with [Quarto](https://quarto.org)
     # HELD BACK (see .gitignore): the full line was
     #   [Research](/research/) · [Teaching](/teaching/) · [CV](/cv.html) · [About](/about.html) · [Notes](/notes/)
-    # UNDERGRAD DRAFT: add [Undergrad Support](/undergrad/) after Teaching at launch.
     center: |
-      [Teaching](/teaching/) · [CV](/cv.html) · [About](/about.html)
+      [Teaching](/teaching/) · [Undergrad Support](/undergrad/) · [CV](/cv.html) · [About](/about.html)
     right:
       - icon: github
         href: https://github.com/purplinator

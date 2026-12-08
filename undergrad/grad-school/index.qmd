@@ -7,6 +7,11 @@ description: "Help with applying to graduate programs in physics and astronomy. 
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/grad-school/index.html
+# PLACEHOLDER: kept out of search until the page is written. Delete these
+# three lines (and this comment) then.
+search: false
+header-includes: |
+  <meta name="robots" content="noindex">
 ---
 
 ::: {.callout-note title="Work in progress"}

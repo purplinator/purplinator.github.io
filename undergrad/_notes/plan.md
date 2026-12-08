@@ -7,6 +7,11 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
+**Status (2026-12-08, night):** Launched at Saxon's word: navbar and footer link, hub and list
+indexed, docked sidebar, `/reu/` short alias, placeholders noindex. Push 2 (accessibility, eligibility
+filters, glossary, hub doors) and three held guide drafts follow the advisor's plan of that night,
+recorded under Decided.
+
 **Status (2026-12-08):** The section is now Undergrad Support at `/undergrad/` (Saxon, 2026-12-08, see
 Decided): hub, the REU list and its guides at `/undergrad/reu/`, and the graduate school placeholder,
 all live as one unlinked, noindex rough draft switched by `undergrad/_metadata.yml`. The old addresses
@@ -125,6 +130,17 @@ Saxon, 2026-12-08, answering the structure questions:
 - The list opens on every field by default (it already did: the Field filter starts at All).
 - Teaching stays as it is. Its empty sections are his to fill when he gets to them.
 
+Saxon, 2026-12-08, night, before bed: get the section up and running today. Add it to the navbar and
+make the changes the lead or the advisor think best: typical decisions are theirs. His priorities, in
+order: (1) student-forward, what best helps a student and levels the exclusionary academic playing
+field, (2) ease of use, readability, accessibility, (3) effective and personable communication. The
+advice guides may wait for him, but models may draft them first for his review. The advisor's plan that
+night (adopted by the lead): launch in two pushes, switches first. Facts go live (a fact-checked
+glossary under the list's "Rough draft" banner), advice in his voice is held as drafts in
+`_notes/advice/` for his morning read (is-it-for-me, season, letters), because unreviewed advice under
+his name is trusted most by the students least able to check it. Placeholders stay noindex and out of
+the sidebar until written. The list keeps its "Rough draft" banner.
+
 Lead and advisor, at Saxon's request, 2026-11-10:
 
 - One workbook that is both the reference and the tracker, in Google Sheets only (no separate .xlsx).
@@ -155,9 +171,9 @@ Lead and advisor, at Saxon's request, 2026-11-10:
 - Notes are one factual line in our own words. Never copy Juan's descriptions or anyone else's.
 - At the August 1 rollover: bump `summer`, clear `deadline`, `season_note` and `source_url`. Remove an
   entry only then, never mid-season.
-- Nothing is committed, pushed, published or shared without Saxon's go-ahead. Every page under
-  `undergrad/` stays an unlinked, noindex rough draft until he says to launch (see
-  `undergrad/_metadata.yml`).
+- Nothing is committed, pushed, published or shared without Saxon's go-ahead. He gave it for the
+  launch on 2026-12-08 (navbar, footer, indexing). Sharing the section with people stays his act.
+  Placeholder pages stay out of search until written (their own PLACEHOLDER lines).
 - Anything written in his name (page text, the How to use tab) follows `~/TCU/voice-card.md` and is
   scaffolding for him to rewrite. Run `python collab/voice_check.py <file> --tells` from `~/TCU`.
 

@@ -2,11 +2,14 @@
 title: "Summer Research Programs"
 subtitle: "Physics and astronomy REUs and internships, sorted by deadline"
 description: "A curated list of summer research programs for undergraduates in physics and astronomy, with deadlines, eligibility and the date each entry was last checked."
-# The rough-draft switches (noindex, no search, sidebar or page navigation) are
-# in ../_metadata.yml, for every page in the section.
-# The address this page had before 2026-12-08.
+# The section's defaults (its sidebar) are in ../_metadata.yml.
+# Aliases: the address before 2026-12-08, and the short one for sharing,
+# saxonstockton.com/reu/.
 aliases:
   - /opportunities/reu/index.html
+  - /reu/index.html
+# One heading below the list, so an "On this page" box would hold one item.
+toc: false
 # One listing over the data file. _reu.ejs does all the grouping, prints every
 # label on the page (its LABELS block) and carries the script that regroups the
 # list by the reader's date. The data and its schema are in programs.yml.
@@ -30,12 +33,12 @@ listing:
 
 ## Guides for applicants {#guides}
 
-- [Is a Summer Research Program for Me?](is-it-for-me.qmd)
-- [How to Look for Programs](finding-programs.qmd)
-- [How Many Programs to Apply To](how-many.qmd)
-- [The Application Season, Month by Month](season.qmd)
-- [What an Application Contains](application.qmd)
-- [Personal Statements](personal-statements.qmd)
-- [Letters of Recommendation](letters.qmd)
-- [After You Apply](after-you-apply.qmd)
-- [Glossary](glossary.qmd)
+- [Is a Summer Research Program for Me?](is-it-for-me.qmd) (coming soon)
+- [How to Look for Programs](finding-programs.qmd) (coming soon)
+- [How Many Programs to Apply To](how-many.qmd) (coming soon)
+- [The Application Season, Month by Month](season.qmd) (coming soon)
+- [What an Application Contains](application.qmd) (coming soon)
+- [Personal Statements](personal-statements.qmd) (coming soon)
+- [Letters of Recommendation](letters.qmd) (coming soon)
+- [After You Apply](after-you-apply.qmd) (coming soon)
+- [Glossary](glossary.qmd) (coming soon)
