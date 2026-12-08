@@ -348,8 +348,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/favicon.svg" alt="" class="navbar-logo light-content">
-    <img src="../images/favicon.svg" alt="" class="navbar-logo dark-content">
+    <img src="../images/favicon.svg" alt="Saxon Stockton, home" class="navbar-logo light-content">
+    <img src="../images/favicon.svg" alt="Saxon Stockton, home" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Saxon Stockton</span>
@@ -439,6 +439,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../undergrad/reu/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../undergrad/grad-school/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Graduate School (work in progress)</span></a>
   </div>
@@ -454,6 +460,48 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
+<!-- Skip link (added 2026-12-08, accessibility). The first Tab on every page
+     lands here, so keyboard and screen reader users can jump past the navbar.
+     It targets the page's <main> (#quarto-document-content). The home page has
+     a custom layout without one, so the script falls back to #quarto-content.
+     The script also names the footer's icon-only links (Quarto gives them none). -->
+<a class="visually-hidden-focusable sx-skip-link" href="#quarto-document-content">Skip to main content</a>
+<script>
+  (function () {
+    var link = document.querySelector(".sx-skip-link");
+    if (!link) return;
+    // Quarto places this include after the navbar. Move the link to the very
+    // start of <body>, so it is the first thing Tab reaches.
+    document.body.insertBefore(link, document.body.firstChild);
+    // Icon-only links in Quarto's footer have no name for screen readers, and
+    // their icons are role="img" without one. Name the link, hide the icon.
+    var names = { "bi-github": "GitHub", "bi-envelope": "Email" };
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("a").forEach(function (a) {
+        if (a.textContent.trim() || a.getAttribute("aria-label")) return;
+        var icon = a.querySelector("i.bi");
+        if (!icon) return;
+        Object.keys(names).forEach(function (cls) {
+          if (icon.classList.contains(cls)) {
+            a.setAttribute("aria-label", names[cls]);
+            icon.setAttribute("aria-hidden", "true");
+            icon.removeAttribute("role");
+          }
+        });
+      });
+    });
+    link.addEventListener("click", function (e) {
+      var target = document.getElementById("quarto-document-content") ||
+                   document.getElementById("quarto-content") ||
+                   document.querySelector("main, h1");
+      if (!target) return;
+      e.preventDefault();
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus();
+      target.scrollIntoView();
+    });
+  })();
+</script>
 
 
 
@@ -461,21 +509,54 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- The intro is Saxon's to write. The scaffolding paragraph that stood here is in
      _notes/placeholder-text.md. -->
+<!-- Doors by situation (advisor's launch plan, 2026-12-08). Each opens on
+     something that exists: the list, the list with an eligibility filter on
+     (#noncitizens, #community-college), the glossary, the grad placeholder. -->
 <div class="sx-cards">
 <a class="sx-card" href="reu/index.html">
-  <div class="sx-card__icon"><i class="bi bi-calendar-check"></i></div>
-  <h3 class="sx-card__title anchored">Summer Research Programs (REUs)</h3>
+  <div class="sx-card__icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">Summer Research Programs (REUs)</h2>
   <p class="sx-card__text">
-    REUs, national lab internships and other summer research programs in
-    physics and astronomy, sorted by deadline.
+    REUs (Research Experiences for Undergraduates), national lab internships
+    and other summer research programs in physics and astronomy, sorted by
+    deadline.
   </p>
   <span class="sx-card__more">See the list</span>
 </a>
 
+<a class="sx-card" href="reu/glossary.html">
+  <div class="sx-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">New to Summer Research?</h2>
+  <p class="sx-card__text">
+    Some programs say outright that you do not need research experience.
+    Start with plain definitions of the words programs use.
+  </p>
+  <span class="sx-card__more">Read the glossary</span>
+</a>
+
+<a class="sx-card" href="reu/index.html#noncitizens">
+  <div class="sx-card__icon"><i class="bi bi-globe-americas" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">Not a U.S. Citizen or Permanent Resident?</h2>
+  <p class="sx-card__text">
+    The list, showing only the programs whose pages say you can apply.
+  </p>
+  <span class="sx-card__more">See those programs</span>
+</a>
+
+<a class="sx-card" href="reu/index.html#community-college">
+  <div class="sx-card__icon"><i class="bi bi-building" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">At a Community College?</h2>
+  <p class="sx-card__text">
+    The list, leaving out the few programs whose pages say community
+    college students cannot apply.
+  </p>
+  <span class="sx-card__more">See those programs</span>
+</a>
+
 <a class="sx-card" href="grad-school/index.html">
-  <div class="sx-card__icon"><i class="bi bi-mortarboard"></i></div>
+  <div class="sx-card__icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
   <span class="sx-chip sx-chip--gold">Work in progress</span>
-  <h3 class="sx-card__title anchored">Graduate School</h3>
+  <h2 class="sx-card__title no-anchor">Graduate School</h2>
   <p class="sx-card__text">
     Choosing programs, fellowships, statements and the application timeline.
   </p>

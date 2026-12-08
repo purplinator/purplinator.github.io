@@ -425,8 +425,8 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../../images/favicon.svg" alt="" class="navbar-logo light-content">
-    <img src="../../images/favicon.svg" alt="" class="navbar-logo dark-content">
+    <img src="../../images/favicon.svg" alt="Saxon Stockton, home" class="navbar-logo light-content">
+    <img src="../../images/favicon.svg" alt="Saxon Stockton, home" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Saxon Stockton</span>
@@ -656,6 +656,48 @@ window.Quarto = {
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
+<!-- Skip link (added 2026-12-08, accessibility). The first Tab on every page
+     lands here, so keyboard and screen reader users can jump past the navbar.
+     It targets the page's <main> (#quarto-document-content). The home page has
+     a custom layout without one, so the script falls back to #quarto-content.
+     The script also names the footer's icon-only links (Quarto gives them none). -->
+<a class="visually-hidden-focusable sx-skip-link" href="#quarto-document-content">Skip to main content</a>
+<script>
+  (function () {
+    var link = document.querySelector(".sx-skip-link");
+    if (!link) return;
+    // Quarto places this include after the navbar. Move the link to the very
+    // start of <body>, so it is the first thing Tab reaches.
+    document.body.insertBefore(link, document.body.firstChild);
+    // Icon-only links in Quarto's footer have no name for screen readers, and
+    // their icons are role="img" without one. Name the link, hide the icon.
+    var names = { "bi-github": "GitHub", "bi-envelope": "Email" };
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("a").forEach(function (a) {
+        if (a.textContent.trim() || a.getAttribute("aria-label")) return;
+        var icon = a.querySelector("i.bi");
+        if (!icon) return;
+        Object.keys(names).forEach(function (cls) {
+          if (icon.classList.contains(cls)) {
+            a.setAttribute("aria-label", names[cls]);
+            icon.setAttribute("aria-hidden", "true");
+            icon.removeAttribute("role");
+          }
+        });
+      });
+    });
+    link.addEventListener("click", function (e) {
+      var target = document.getElementById("quarto-document-content") ||
+                   document.getElementById("quarto-content") ||
+                   document.querySelector("main, h1");
+      if (!target) return;
+      e.preventDefault();
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus();
+      target.scrollIntoView();
+    });
+  })();
+</script>
 
 
 
@@ -665,7 +707,7 @@ window.Quarto = {
 <p>Each page below takes one topic and goes through it properly, with the reasoning left in. Start with the one that matches your question. If nothing here covers it, email me at <a href="mailto:s.stockton@tcu.edu">s.stockton@tcu.edu</a> and I will add a page.</p>
 <div id="listing-topics" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="TGFi" data-listing-file-modified-sort="1796717580488" data-listing-reading-time-sort="20" data-listing-word-count-sort="3934">
+<div class="g-col-1" data-index="0" data-categories="TGFi" data-listing-file-modified-sort="1796719714350" data-listing-reading-time-sort="20" data-listing-word-count-sort="3934">
 <a href="../../teaching/labs/01-uncertainty.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -683,7 +725,7 @@ Measurement Uncertainty
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="TGFi" data-listing-file-modified-sort="1796717580488" data-listing-reading-time-sort="11" data-listing-word-count-sort="2055">
+<div class="g-col-1" data-index="1" data-categories="TGFi" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="11" data-listing-word-count-sort="2055">
 <a href="../../teaching/labs/02-lab-report-format.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -709,7 +751,7 @@ How a Lab Gets Turned In
 <p>One page per lab: the question, what each job writes, the columns and graphs, and the conclusion sentence by sentence. Read <a href="../../teaching/labs/02-lab-report-format.html">How a Lab Gets Turned In</a> first if this is your first lab; the per-lab pages assume it.</p>
 <div id="listing-guides" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580488" data-listing-reading-time-sort="7" data-listing-word-count-sort="1309">
+<div class="g-col-1" data-index="0" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="7" data-listing-word-count-sort="1309">
 <a href="../../teaching/labs/lab-guides/04-friction-flat.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -727,7 +769,7 @@ Lab 4: Friction on a Flat Surface
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="TWFqb3IlMjBsYWI=" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="7" data-listing-word-count-sort="1292">
+<div class="g-col-1" data-index="1" data-categories="TWFqb3IlMjBsYWI=" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="7" data-listing-word-count-sort="1292">
 <a href="../../teaching/labs/lab-guides/05-friction-incline.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -745,7 +787,7 @@ Lab 5: Friction on an Incline
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="8" data-listing-word-count-sort="1416">
+<div class="g-col-1" data-index="2" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="8" data-listing-word-count-sort="1416">
 <a href="../../teaching/labs/lab-guides/06-spring-constant.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -763,7 +805,7 @@ Lab 6: The Spring Constant, Two Ways
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="18" data-listing-word-count-sort="3458">
+<div class="g-col-1" data-index="3" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="18" data-listing-word-count-sort="3458">
 <a href="../../teaching/labs/lab-guides/07-impulse-momentum.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -781,7 +823,7 @@ Lab 7: Impulse and Momentum
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="17" data-listing-word-count-sort="3247">
+<div class="g-col-1" data-index="4" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="17" data-listing-word-count-sort="3247">
 <a href="../../teaching/labs/lab-guides/08-torque-rotation.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -799,7 +841,7 @@ Lab 8: Balanced and Unbalanced Torque
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="TWFqb3IlMjBsYWI=" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="29" data-listing-word-count-sort="5678">
+<div class="g-col-1" data-index="5" data-categories="TWFqb3IlMjBsYWI=" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="29" data-listing-word-count-sort="5678">
 <a href="../../teaching/labs/lab-guides/09-rotational-dynamics.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -817,7 +859,7 @@ Lab 9: Rotational Dynamics
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="20" data-listing-word-count-sort="3883">
+<div class="g-col-1" data-index="6" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="20" data-listing-word-count-sort="3883">
 <a href="../../teaching/labs/lab-guides/10-oscillations.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -835,7 +877,7 @@ Lab 10: Spring and Pendulum Oscillations
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796717580489" data-listing-reading-time-sort="19" data-listing-word-count-sort="3625">
+<div class="g-col-1" data-index="7" data-categories="UmVndWxhciUyMGxhYg==" data-listing-file-modified-sort="1796719714351" data-listing-reading-time-sort="19" data-listing-word-count-sort="3625">
 <a href="../../teaching/labs/lab-guides/11-speed-of-sound.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
