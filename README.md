@@ -49,11 +49,11 @@ teaching/
   math/                   mathematics lessons (empty, ready for content)
   physics/                worked physics problems (empty, ready for content)
 
-opportunities/            DRAFT: tracked and rendered, but every page is an empty stub
-                          until _metadata.yml loses `draft: true` (grep "OPPORTUNITIES DRAFT"),
-                          except reu/index.qmd, live as an unlinked, noindex rough draft since
-                          2026-12-06 (its own front matter turns the draft off)
-  _metadata.yml           the draft switch
+undergrad/                Undergrad Support (named 2026-12-08, was opportunities/): live as an
+                          unlinked, noindex rough draft, nothing links to it until launch
+                          (grep "UNDERGRAD DRAFT")
+  _metadata.yml           the rough-draft switches for every page in the section (noindex, no
+                          search, no sidebar, no page navigation): delete its draft lines at launch
   _notes/                 plan.md (read first: decisions, steps, status), brainstorm.md,
                           page-spec.md (the list page's design), not rendered
   index.qmd               hub
@@ -65,9 +65,7 @@ opportunities/            DRAFT: tracked and rendered, but every page is an empt
     is-it-for-me.qmd ...  nine guides for applicants (order: sets the sequence, no numbers in the
                           URLs), placeholders live and unlinked since 2026-12-07: topics only,
                           written later from Saxon's answers to _notes/advice-interview.md
-    _metadata.yml         the rough-draft switches for everything in reu/ (draft off, noindex,
-                          no search, no sidebar): delete at launch
-  grad-school/            graduate school help (planned)
+  grad-school/            graduate school help: a "work in progress" placeholder with topics
 
 scripts/
   check_programs.py       checks programs.yml: fields, stale checks, dead links

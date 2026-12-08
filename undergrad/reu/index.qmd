@@ -2,8 +2,11 @@
 title: "Summer Research Programs"
 subtitle: "Physics and astronomy REUs and internships, sorted by deadline"
 description: "A curated list of summer research programs for undergraduates in physics and astronomy, with deadlines, eligibility and the date each entry was last checked."
-# The rough-draft switches (draft off, noindex, no search, sidebar or page
-# navigation) are in _metadata.yml in this folder, for every page in it.
+# The rough-draft switches (noindex, no search, sidebar or page navigation) are
+# in ../_metadata.yml, for every page in the section.
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/index.html
 # One listing over the data file. _reu.ejs does all the grouping, prints every
 # label on the page (its LABELS block) and carries the script that regroups the
 # list by the reader's date. The data and its schema are in programs.yml.

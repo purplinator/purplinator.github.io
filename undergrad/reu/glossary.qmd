@@ -1,7 +1,10 @@
 ---
-title: "After You Apply"
-description: "Offers, waitlists and decisions."
-order: 8
+title: "Glossary"
+description: "Terms used on these pages and on program sites."
+order: 9
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/glossary.html
 ---
 
 ::: {.callout-note title="Coming soon"}
@@ -11,7 +14,4 @@ is the place to start. The other guides are listed [at the end of that page](ind
 
 ## What this guide will cover
 
-- When offers go out
-- Accepting or declining an offer
-- Waitlists
-- If you do not hear back
+- Terms such as REU, NSF ETAP and research mentor

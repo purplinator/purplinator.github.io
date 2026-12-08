@@ -19,18 +19,18 @@ You read pages that were already downloaded and write one YAML file. You never g
 
 ## What to read
 
-1. The schema: the header of `opportunities/reu/programs.yml` (the comment block at the top, down to the second line of = signs). It defines every field.
-2. `opportunities/_notes/findings.md`: hints from Saxon's own reading. Hints only. The page wins.
-3. For each id: `opportunities/_notes/sources/pages/<id>/reading.txt`. It holds every saved page of the
+1. The schema: the header of `undergrad/reu/programs.yml` (the comment block at the top, down to the second line of = signs). It defines every field.
+2. `undergrad/_notes/findings.md`: hints from Saxon's own reading. Hints only. The page wins.
+3. For each id: `undergrad/_notes/sources/pages/<id>/reading.txt`. It holds every saved page of the
    program. Each page starts with a line `===== PAGE N (role): <address>  fetched <date>`. Links appear as
    `text <https://...>`. Lines repeated from an earlier page were dropped, so a later page can look
    thin. A `PROBLEMS` block at the top says what could not be fetched.
-4. The program's row in `opportunities/_notes/candidates.md` (search for the id): its table tells you the
+4. The program's row in `undergrad/_notes/candidates.md` (search for the id): its table tells you the
    kind (below), and its last column may hold hints.
 
 ## The file you write
 
-`opportunities/_notes/sources/batches/<batch name>.yml`, a YAML list, one entry per id, in this form:
+`undergrad/_notes/sources/batches/<batch name>.yml`, a YAML list, one entry per id, in this form:
 
 ```yaml
 - id: example-physics

@@ -3,6 +3,9 @@
 Saxon asked for an assessment of the site's structure as it expands. The advisor's report follows as
 it was returned, then the lead's decisions on it. Saxon has the final say on everything here.
 
+The lead's 2026-12-07 decisions and the advisor's report name paths as they stood that day, under
+`opportunities/`. The section moved to `undergrad/` on 2026-12-08 (Saxon's answers, below the decisions).
+
 ## Lead's decisions (2026-12-07)
 
 - Adopted now: recommendation 1 (guide pages without number prefixes, `order:` keeps the sequence),
@@ -15,6 +18,19 @@ it was returned, then the lead's decisions on it. Saxon has the final say on eve
 - Outside this section, for Saxon: the empty Teaching sections in navigation, and a minimal live hub
   for the 90-byte `/opportunities/` stub (needs his go-ahead and a sentence or two of his).
 - The five questions at the end are copied into `needs-saxon.md`.
+
+## Saxon's answers (2026-12-08)
+
+- The section is "Undergrad Support", at `/undergrad/` (the lead's pick of address). REU, the list and
+  every guide, sits under it at `/undergrad/reu/`, and graduate school beside it at
+  `/undergrad/grad-school/` as a "work in progress" placeholder. The folder moved from `opportunities/`,
+  and aliases keep `/opportunities/` and `/opportunities/reu/` working. So the advisor's lean on
+  question 1 (keep `opportunities`) is overtaken, and the question of the visible name is answered.
+- The rough-draft switches now cover the whole section from `undergrad/_metadata.yml` (marker
+  `UNDERGRAD DRAFT`). `reu/_metadata.yml` and grad-school's own `draft: true` are gone, because the
+  hub and the placeholder are now meant to be seen. The hub shows its cards only, without the
+  scaffolding intro.
+- Corrections stay on his TCU address for now. The list opens on every field. Teaching is left alone.
 
 ## The advisor's report
 

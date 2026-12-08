@@ -5,7 +5,7 @@ Read `step3-brief.md` first and follow all of it. This file adds what is differe
 
 ## What is different
 
-- Every id in your batch is already a verified row in `opportunities/reu/programs.yml`. Its row there
+- Every id in your batch is already a verified row in `undergrad/reu/programs.yml`. Its row there
   is the starting point. Re-read every field anyway, because the merge replaces the whole row.
 - Each `reading.txt` now holds the pages read before (fetched in November or early December) and, after
   them, pages fetched again on 2026-12-07. Repeated lines are dropped, so a page fetched on 2026-12-07

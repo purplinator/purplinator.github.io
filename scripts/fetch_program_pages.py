@@ -1,14 +1,14 @@
 """Download each candidate program's pages, politely, for offline reading (step 3).
 
-Reads the rows marked `in` in opportunities/_notes/candidates.md, fetches each
+Reads the rows marked `in` in undergrad/_notes/candidates.md, fetches each
 program's main page, then follows a few same-domain links whose text or address
 looks like application, eligibility, dates or projects, preferring links under
 the main page's own path. Everything is saved to
-opportunities/_notes/sources/pages/<id>/ (git-ignored): the raw HTML or PDF, a
+undergrad/_notes/sources/pages/<id>/ (git-ignored): the raw HTML or PDF, a
 text copy of each page (links kept as "text <absolute url>"), manifest.json, and
 reading.txt, every page of the program in one file with lines already seen on
 an earlier page dropped. reading.txt is what a step 3 agent reads. Pages it
-cannot get are listed in opportunities/_notes/capture-list.md for Saxon to save
+cannot get are listed in undergrad/_notes/capture-list.md for Saxon to save
 by hand, and --ingest adds his saved copy to the program's folder.
 
 No AI is involved. Politeness is enforced here, not requested of anyone
@@ -57,9 +57,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CANDIDATES = ROOT / "opportunities/_notes/candidates.md"
-PAGES = ROOT / "opportunities/_notes/sources/pages"
-CAPTURE_LIST = ROOT / "opportunities/_notes/capture-list.md"
+CANDIDATES = ROOT / "undergrad/_notes/candidates.md"
+PAGES = ROOT / "undergrad/_notes/sources/pages"
+CAPTURE_LIST = ROOT / "undergrad/_notes/capture-list.md"
 
 USER_AGENT = "Mozilla/5.0 (compatible; saxonstockton.com program list fetcher)"
 MIN_GAP = 3.0
@@ -454,7 +454,7 @@ def plan_batches(kb: int) -> int:
     programs not yet in any batch file. A domain's programs stay together."""
     import yaml
     batched = set()
-    for b in (ROOT / "opportunities/_notes/sources/batches").glob("*.yml"):
+    for b in (ROOT / "undergrad/_notes/sources/batches").glob("*.yml"):
         batched |= {e["id"] for e in yaml.safe_load(b.read_text()) or []}
     groups: dict[str, list[tuple[str, int]]] = {}
     no_text = []

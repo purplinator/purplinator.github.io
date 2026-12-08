@@ -1,8 +1,8 @@
 # Rutgers RISE and RiSE: one program or two?
 
 Investigated 2026-12-02 for Saxon's question. Page numbers are those in
-`opportunities/_notes/sources/pages/rutgers-rise/reading.txt` (git-ignored) unless the line says
-`rutgers-physics`, which means `opportunities/_notes/sources/pages/rutgers-physics/reading.txt`.
+`undergrad/_notes/sources/pages/rutgers-rise/reading.txt` (git-ignored) unless the line says
+`rutgers-physics`, which means `undergrad/_notes/sources/pages/rutgers-physics/reading.txt`.
 reading.txt drops lines already seen on an earlier page, so a quote from page 4 or 6 is checked in
 that page's own text file (`04-wanted.txt`, `06-wanted.txt`) in the same folder.
 

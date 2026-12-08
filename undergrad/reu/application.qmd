@@ -2,6 +2,9 @@
 title: "What an Application Contains"
 description: "The parts of a typical application."
 order: 5
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/application.html
 ---
 
 ::: {.callout-note title="Coming soon"}

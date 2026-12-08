@@ -10,7 +10,7 @@ address as its source and the copy's own date as its date, so `reading.txt` show
 "===== PAGE N (manual): https://web.archive.org/web/<timestamp>/<page>  fetched <copy date>".
 
 Stops at the first answer that says try later (cap, cooldown), blocked or robots. Each result is
-appended to opportunities/_notes/sources/archive-log.tsv, and a program already in the log is skipped.
+appended to undergrad/_notes/sources/archive-log.tsv, and a program already in the log is skipped.
 
     uv run python scripts/archive_pages.py --targets FILE        # a TSV whose first column is the id
     uv run python scripts/archive_pages.py --ids a,b --target 20250115
@@ -37,7 +37,7 @@ STAMP = re.compile(r"web\.archive\.org/web/(\d{14})(?:id_)?/(.+)$")
 
 
 def rows_by_id() -> dict:
-    data = yaml.safe_load((fetch.ROOT / "opportunities/reu/programs.yml").read_text())
+    data = yaml.safe_load((fetch.ROOT / "undergrad/reu/programs.yml").read_text())
     rows = data if isinstance(data, list) else data["programs"]
     return {r["id"]: r for r in rows}
 

@@ -2,6 +2,9 @@
 title: "Personal Statements"
 description: "Writing the statements programs ask for."
 order: 6
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/personal-statements.html
 ---
 
 ::: {.callout-note title="Coming soon"}

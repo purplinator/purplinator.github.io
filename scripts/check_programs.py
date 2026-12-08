@@ -1,6 +1,6 @@
 """Check the summer research list for problems before a push.
 
-Reads opportunities/reu/programs.yml (schema in its header) and reports, one
+Reads undergrad/reu/programs.yml (schema in its header) and reports, one
 line each:
 
   errors (exit 1)
@@ -60,7 +60,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_program_pages as fpp  # noqa: E402  (registrable domains, the refused-hosts list)
 
-DATA = Path(__file__).resolve().parent.parent / "opportunities/reu/programs.yml"
+DATA = Path(__file__).resolve().parent.parent / "undergrad/reu/programs.yml"
 
 # Every key an entry may have, in CSV order (expected_source and source_url
 # are YAML only).

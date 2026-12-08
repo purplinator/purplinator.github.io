@@ -1,4 +1,4 @@
-Moved word for word from opportunities/reu/index.qmd on 2026-12-06, when the rough draft of the list page was built. Placeholder text for Saxon to rework.
+Moved word for word from undergrad/reu/index.qmd on 2026-12-06, when the rough draft of the list page was built. Placeholder text for Saxon to rework.
 
 ::: {.callout-note title="Placeholder for Saxon"}
 The two paragraphs below are scaffolding. Rewrite them in your own words, and
@@ -31,3 +31,12 @@ they are not running. Many are waiting on funding news.
   Planetary science programs in the U.S., Canada and abroad.
 - [So you want to apply for an REU](http://astrobites.org/2013/01/05/so-you-want-to-apply-for-an-reu-heres-how/),
   from Astrobites. Written for astronomy, useful for any science REU.
+
+## From the hub, `undergrad/index.qmd` (moved 2026-12-08)
+
+Moved word for word when the section became Undergrad Support and its hub went live. The hub shows
+only its cards until Saxon writes an intro.
+
+> A list of summer research programs in physics and astronomy, kept current
+> each application season, and a guide to applying to them. Help with graduate
+> school applications comes next.

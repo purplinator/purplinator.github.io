@@ -1,8 +1,17 @@
-# Opportunities: the plan
+# Undergrad Support: the plan
+
+The section was called Opportunities, in `opportunities/`, until 2026-12-08. Paths in these notes were
+rewritten to `undergrad/` that day, older entries included.
 
 For any session picking this up. Read this file first, then `brainstorm.md` beside it for the reasons
-behind the direction. The schema itself lives in the header of `opportunities/reu/programs.yml`, which
+behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
+
+**Status (2026-12-08):** The section is now Undergrad Support at `/undergrad/` (Saxon, 2026-12-08, see
+Decided): hub, the REU list and its guides at `/undergrad/reu/`, and the graduate school placeholder,
+all live as one unlinked, noindex rough draft switched by `undergrad/_metadata.yml`. The old addresses
+`/opportunities/` and `/opportunities/reu/` redirect. Next: step 3b, then the advice pages. Earlier
+status follows.
 
 **Status (2026-12-06, evening):** Steps 1 and 2 done. Step 3 done: every program with a readable page is
 read, checked by Opus and merged (waves b01 to b16, re-reads r01 and r02, new rows n01 to n04 and m01 to
@@ -105,6 +114,17 @@ Saxon, 2026-12-07:
   advice pages go up now, then the advisor assesses the site's structure as it grows
   (`structure-review.md`). Noted for later: an accessibility pass (screen readers and so on).
 
+Saxon, 2026-12-08, answering the structure questions:
+
+- The section is "Undergrad Support", for undergraduates, with more resources to come. Under it, REU
+  (the list and every guide) and, beside it, graduate school as a "work in progress" placeholder.
+  The address is `/undergrad/` (the lead's pick, short and independent of the visible name), with
+  `/undergrad/reu/` and `/undergrad/grad-school/`. Aliases keep the old `/opportunities/` addresses
+  working. The hub and the placeholder are live with the list, unlinked and noindex.
+- Corrections keep going to his TCU address for now.
+- The list opens on every field by default (it already did: the Field filter starts at All).
+- Teaching stays as it is. Its empty sections are his to fill when he gets to them.
+
 Lead and advisor, at Saxon's request, 2026-11-10:
 
 - One workbook that is both the reference and the tracker, in Google Sheets only (no separate .xlsx).
@@ -113,8 +133,8 @@ Lead and advisor, at Saxon's request, 2026-11-10:
   student copy stay current. The CSV is never edited by hand. It is not built in CI, so a data problem
   can never block a Lab Help deploy. `check_programs.py` will fail if the committed CSV is out of date.
 - Entries with `last_verified: null` never reach the CSV.
-- The CSV URL is `https://saxonstockton.com/data/summer-programs.csv`, outside `/opportunities/` because
-  that folder name is still a working title and this URL is permanent.
+- The CSV URL is `https://saxonstockton.com/data/summer-programs.csv`, outside the section's folder
+  (then `/opportunities/`, a working title, now `/undergrad/`) because this URL is permanent.
 - Permanent once published: the CSV URL, the CSV header names (new columns are only appended), and every
   `id`. Students' sheets look programs up by id and by header text, never by row or column position.
 - Letters are tracked as a grid inside "My applications", not a separate long table.
@@ -136,7 +156,8 @@ Lead and advisor, at Saxon's request, 2026-11-10:
 - At the August 1 rollover: bump `summer`, clear `deadline`, `season_note` and `source_url`. Remove an
   entry only then, never mid-season.
 - Nothing is committed, pushed, published or shared without Saxon's go-ahead. Every page under
-  `opportunities/` stays `draft: true` until he says to publish (see `opportunities/_metadata.yml`).
+  `undergrad/` stays an unlinked, noindex rough draft until he says to launch (see
+  `undergrad/_metadata.yml`).
 - Anything written in his name (page text, the How to use tab) follows `~/TCU/voice-card.md` and is
   scaffolding for him to rewrite. Run `python collab/voice_check.py <file> --tells` from `~/TCU`.
 
@@ -144,7 +165,7 @@ Lead and advisor, at Saxon's request, 2026-11-10:
 
 ### 1. Fields (done 2026-11-10, waiting on Saxon's review)
 
-Schema in the header of `opportunities/reu/programs.yml`. Five seed rows migrated, all unverified.
+Schema in the header of `undergrad/reu/programs.yml`. Five seed rows migrated, all unverified.
 `scripts/check_programs.py` rewritten: unknown keys, id slugs and duplicates, vocabularies, true/false/null
 flags, date and usual-deadline forms, required fields on verified rows, source_url with a deadline, all
 five link fields (403 and 429 are warnings), `--file` for testing. `_reu.ejs` updated for `season_note` and
@@ -155,7 +176,7 @@ five link fields (403 and 429 are warnings), `--file` for testing. `_reu.ejs` up
 Gather names only, no details: physics and astronomy sites on NSF's REU search
 (https://www.nsf.gov/funding/initiatives/reu/search), national lab programs (DOE SULI and the labs' own
 undergraduate programs), NASA internships (the NASA Gateway and center programs such as JPL), and the
-non-NSF programs in Juan's 2023 copy above. Output: `opportunities/_notes/candidates.md`, a table per
+non-NSF programs in Juan's 2023 copy above. Output: `undergrad/_notes/candidates.md`, a table per
 kind with name, host, main page URL and a proposed id, plus counts. Saxon marks what is in or out before
 step 3. Expect 60 to 90.
 
@@ -338,7 +359,7 @@ He spot-checks about 10 entries and clears the "needs a human" list.
    - Snapshot (hidden): a static copy of the CSV, the fallback when IMPORTDATA has not been allowed.
    - Settings (hidden): B1 holds the CSV URL, so a student can repair it.
    - A template version number somewhere visible.
-3. Answered by Saxon on 2026-11-10: yes, commit `opportunities/`, `scripts/` and `data/` to the public
+3. Answered by Saxon on 2026-11-10: yes, commit `undergrad/`, `scripts/` and `data/` to the public
    repo and publish the CSV of verified rows while the pages stay draft. The Drive connector's Google
    account is his personal one and stays active after TCU, so the master lives there. Yes, share the
    master view-only by link (it guards the master against accidental edits).
@@ -364,7 +385,9 @@ From the structure review (`structure-review.md`), at launch: the `aliases: ["/r
 the list page, a check that "Placeholder for Saxon" appears in no rendered page, the hub routing
 by situation with a "Start here" line on the list, and the home page doors by audience.
 
-Remove `draft: true`, uncomment every `OPPORTUNITIES DRAFT` entry, commit, push, check the Actions run and
+Delete the rough-draft lines in `undergrad/_metadata.yml`, uncomment every `UNDERGRAD DRAFT` entry (the
+navbar's "Undergrad Support" and the footer link), decide whether the docked sidebar shows on the list
+page, commit, push, check the Actions run and
 the live pages. Then share with SPS chapters, the TCU physics undergraduates and other contacts.
 
 ## Adding a field later
@@ -380,7 +403,7 @@ the live pages. Then share with SPS chapters, the TCU physics undergraduates and
 
 The decoder, glossary, timeline and FAQ. Annotated statements (Saxon's call, after his private review).
 An after-the-deadline page. A mentor handout. More kinds (industry, international). A monthly link-check
-Action. Graduate school pages in `opportunities/grad-school/`.
+Action. Graduate school pages in `undergrad/grad-school/`.
 
 Accessibility pass (Saxon, 2026-12-07, for later): screen-reader friendliness first. Start from the
 advisor's structural notes in `structure-review.md` and the accessibility notes in `brainstorm.md`. Test
@@ -392,16 +415,16 @@ contrast of every token in both themes.
 
 | Path | What |
 |---|---|
-| `opportunities/_notes/plan.md` | this plan |
-| `opportunities/_notes/brainstorm.md` | the ideas, the reasons, Saxon's decisions |
-| `opportunities/reu/programs.yml` | the list and its schema |
-| `opportunities/reu/_reu.ejs`, `index.qmd` | the list page (three listings, browser regrouping) |
+| `undergrad/_notes/plan.md` | this plan |
+| `undergrad/_notes/brainstorm.md` | the ideas, the reasons, Saxon's decisions |
+| `undergrad/reu/programs.yml` | the list and its schema |
+| `undergrad/reu/_reu.ejs`, `index.qmd` | the list page (three listings, browser regrouping) |
 | `scripts/check_programs.py` | the checker |
 | `scripts/fetch_program_pages.py` | step 3 fetch, `--ingest` for Saxon's saved pages |
 | `scripts/merge_programs.py` | step 3 quote check and merge into `programs.yml` |
-| `opportunities/_notes/step3-brief.md` | the reading agents' brief |
-| `opportunities/_notes/step3-check-brief.md` | the checking agent's brief |
-| `opportunities/_notes/capture-list.md` | pages for Saxon to save by hand (made by the fetch script) |
-| `opportunities/_notes/sources/` | git-ignored: saved pages, Saxon's raw captures, NSF exports, batches |
-| `opportunities/_metadata.yml` | the draft switch |
+| `undergrad/_notes/step3-brief.md` | the reading agents' brief |
+| `undergrad/_notes/step3-check-brief.md` | the checking agent's brief |
+| `undergrad/_notes/capture-list.md` | pages for Saxon to save by hand (made by the fetch script) |
+| `undergrad/_notes/sources/` | git-ignored: saved pages, Saxon's raw captures, NSF exports, batches |
+| `undergrad/_metadata.yml` | the rough-draft switches for the whole section |
 | `scripts/build_programs_csv.py`, `data/summer-programs.csv` | step 5, not written yet |

@@ -2,6 +2,9 @@
 title: "Is a Summer Research Program for Me?"
 description: "What summer research programs are and who they are for."
 order: 1
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/is-it-for-me.html
 ---
 
 ::: {.callout-note title="Coming soon"}

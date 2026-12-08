@@ -1,6 +1,6 @@
 # New rows to consider (2026-12-02)
 
-Programs named in the batch review lines, the check files, pilot-review.md, the saved pages and the NSF export that have no row in `reu/programs.yml` and no id or name in `candidates.md`. Pages paths below are relative to `opportunities/_notes/sources/pages/`. "none saved" means no address for the program itself sits in a saved reading.txt.
+Programs named in the batch review lines, the check files, pilot-review.md, the saved pages and the NSF export that have no row in `reu/programs.yml` and no id or name in `candidates.md`. Pages paths below are relative to `undergrad/_notes/sources/pages/`. "none saved" means no address for the program itself sits in a saved reading.txt.
 
 | proposed id | name (as the page gives it) | host | location | parent id | address | separate application? | field | where found |
 |---|---|---|---|---|---|---|---|---|

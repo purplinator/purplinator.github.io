@@ -1,0 +1,35 @@
+---
+title: "Undergrad Support"
+subtitle: "Resources for undergraduates in physics and astronomy"
+description: "Summer research programs, guides to applying, and graduate school help in progress."
+# The address this section had before 2026-12-08.
+aliases:
+  - /opportunities/index.html
+---
+
+<!-- The intro is Saxon's to write. The scaffolding paragraph that stood here is in
+     _notes/placeholder-text.md. -->
+
+```{=html}
+<div class="sx-cards">
+<a class="sx-card" href="reu/index.html">
+  <div class="sx-card__icon"><i class="bi bi-calendar-check"></i></div>
+  <h3 class="sx-card__title">Summer Research Programs (REUs)</h3>
+  <p class="sx-card__text">
+    REUs, national lab internships and other paid summer research in physics
+    and astronomy, sorted by deadline, with guides to applying.
+  </p>
+  <span class="sx-card__more">See the list</span>
+</a>
+
+<a class="sx-card" href="grad-school/index.html">
+  <div class="sx-card__icon"><i class="bi bi-mortarboard"></i></div>
+  <span class="sx-chip sx-chip--gold">Work in progress</span>
+  <h3 class="sx-card__title">Graduate School</h3>
+  <p class="sx-card__text">
+    Choosing programs, fellowships, statements and the application timeline.
+  </p>
+  <span class="sx-card__more">See what is planned</span>
+</a>
+</div>
+```

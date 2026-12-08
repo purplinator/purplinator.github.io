@@ -1,6 +1,6 @@
 """Save the pages on the capture list from Saxon's own browser, one click per page.
 
-The sites on opportunities/_notes/capture-list.md refuse scripts (bot checks,
+The sites on undergrad/_notes/capture-list.md refuse scripts (bot checks,
 firewalls, robots.txt) but let a person read them. This helper makes that
 person's visit fast. It opens each program's page in the default browser, and
 Saxon clicks a bookmark ("Save for REU list") on every page worth keeping: the
@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_program_pages as fetch  # noqa: E402
 
 MARKER = "SXCAPTURE 1"
-BOOKMARK_PAGE = fetch.ROOT / "opportunities/_notes/sources/capture-bookmark.html"
+BOOKMARK_PAGE = fetch.ROOT / "undergrad/_notes/sources/capture-bookmark.html"
 ITEM = re.compile(r"^- \[ \] `([a-z0-9-]+)`: (\S+)(.*?)(?=^- \[|\Z)", re.M | re.S)
 
 # The bookmark's code. It copies the page as the browser shows it (after its scripts ran),

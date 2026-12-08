@@ -1,9 +1,0 @@
-# Rough-draft switches for every page in opportunities/reu/ (the list and the
-# guides). They override the section-wide `draft: true` in ../_metadata.yml.
-# OPPORTUNITIES DRAFT: rough draft live and unlinked since 2026-12-06. Delete these lines at launch.
-draft: false
-search: false
-sidebar: false
-page-navigation: false
-header-includes: |
-  <meta name="robots" content="noindex">

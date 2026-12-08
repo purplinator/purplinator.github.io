@@ -31,8 +31,8 @@
 # Raw captures behind the Opportunities notes: other sites' page sources and
 # NSF search exports, which carry contact names, emails and phone numbers.
 # Kept on this machine only. Facts taken from them, in our own words, go in
-# the committed notes (opportunities/_notes/findings.md, candidates.md).
-/opportunities/_notes/sources/
+# the committed notes (undergrad/_notes/findings.md, candidates.md).
+/undergrad/_notes/sources/
 
 # Python bytecode (merge_programs.py imports the other scripts)
 __pycache__/

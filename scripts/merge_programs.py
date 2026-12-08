@@ -1,7 +1,7 @@
 """Check a step 3 batch against the saved pages and merge it into programs.yml.
 
 A batch is a YAML list written by a reading agent from the saved pages in
-opportunities/_notes/sources/pages/<id>/ (see opportunities/_notes/step3-brief.md).
+undergrad/_notes/sources/pages/<id>/ (see undergrad/_notes/step3-brief.md).
 Each entry carries the schema fields plus:
 
     evidence:   field -> {page: N, quote: "..."}, N being the page number in
@@ -45,7 +45,7 @@ check_programs.py --no-net passes on the result.
 
 Run from the repo root:
 
-    uv run python scripts/merge_programs.py opportunities/_notes/sources/batches/batch-00.yml
+    uv run python scripts/merge_programs.py undergrad/_notes/sources/batches/batch-00.yml
     uv run python scripts/merge_programs.py <batch.yml> --write
 """
 

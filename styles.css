@@ -1104,8 +1104,8 @@ body.quarto-dark strong,
 body.quarto-dark b { color: #FFFFFF; }
 
 /* --------------------------------------------------------------------------
-   19. Opportunities: the summer research list
-   Markup and every label come from opportunities/reu/_reu.ejs. Every rule is
+   19. Undergrad Support: the summer research list
+   Markup and every label come from undergrad/reu/_reu.ejs. Every rule is
    scoped under .sx-reu and reads the theme tokens, so dark mode needs no rules
    of its own. Small text on the card uses --sx-ink-muted, never --sx-ink-faint
    (on the dark card surface faint is about 4.4:1, muted about 6.8:1). Passed

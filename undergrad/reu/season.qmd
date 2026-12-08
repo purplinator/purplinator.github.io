@@ -2,6 +2,9 @@
 title: "The Application Season, Month by Month"
 description: "When applications open, close and hear back."
 order: 4
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/season.html
 ---
 
 ::: {.callout-note title="Coming soon"}

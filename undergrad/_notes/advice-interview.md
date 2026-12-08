@@ -54,6 +54,6 @@ without U.S. citizenship, and so on), computed by script. Tell the lead which co
 
 ## After this sitting
 
-The lead saves your answers word for word in `opportunities/_notes/advice/raw-02-03.md` (and
+The lead saves your answers word for word in `undergrad/_notes/advice/raw-02-03.md` (and
 `raw-06-07.md`), lists the outside facts they rest on for the reader to card, and the outline, referee,
 writer, editor and cold-reader steps follow (`page-spec.md` section 5). Pages stay drafts until you say.

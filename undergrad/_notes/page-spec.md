@@ -76,7 +76,7 @@ for old checks, print style, the workbook link, same-day grouping, one merged ti
 
 ## 3. Publishing tonight: the list page only
 
-Add to the front matter of `opportunities/reu/index.qmd`, nothing else:
+Add to the front matter of `undergrad/reu/index.qmd`, nothing else:
 
 ```yaml
 # OPPORTUNITIES DRAFT: rough draft live and unlinked since 2026-12-06. Delete these lines at launch.
@@ -93,6 +93,10 @@ and the grad stub stay blank stubs. No navbar entry, and the CSV is not publishe
 and ids become permanent once public). Undo: delete the `draft: false` line, or revert, and push.
 Fallback if CI's Quarto ignores the page override: `website: draft-mode: unlinked` with `project.render`
 narrowed to this page, both marked OPPORTUNITIES DRAFT.
+
+2026-12-08: superseded. The switches now sit in `undergrad/_metadata.yml` for the whole section
+(hub, list, guides and the graduate school placeholder), marked `UNDERGRAD DRAFT`. The checks below
+were for that night, when the hub was still a blank stub at `/opportunities/`.
 
 Checks before the push: `check_programs.py --no-net` at 0 errors, a full `quarto render`, 159
 `sx-reu-item` in the built page, one `content="noindex"`, no "opportunities" in search.json,
@@ -122,7 +126,7 @@ LABELS block at the top of `_reu.ejs` so Saxon can reword them in one place. Pro
 
 ## 5. Advice pages (outline only, for later)
 
-Pages in `opportunities/reu/` as `NN-slug.qmd` with `order: NN`, replacing the outline
+Pages in `undergrad/reu/` as `NN-slug.qmd` with `order: NN`, replacing the outline
 `01-how-to-apply.qmd`: 01 Is a summer research program for me. 02 How to look for programs. 03 How
 many to apply to, and which. 04 The season month by month. 05 What an application contains. 06
 Personal statements. 07 Letters of recommendation. 08 After you apply. 09 Glossary. Write 02, 03, 06

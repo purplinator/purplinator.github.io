@@ -1,0 +1,25 @@
+---
+title: "Graduate School"
+subtitle: "Work in progress"
+description: "Help with applying to graduate programs in physics and astronomy. A work in progress."
+# The topics are a starting set for Saxon to keep or cut. New pages go in this
+# folder as slug.qmd with `order:` (no number prefix), like the REU guides.
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/grad-school/index.html
+---
+
+::: {.callout-note title="Work in progress"}
+This section is being written. The topics below are planned.
+[Undergrad Support](../index.qmd) has what is ready now.
+:::
+
+## What this section will cover
+
+- The application timeline
+- Choosing programs, and what to ask current graduate students
+- Contacting potential advisors
+- The statement of purpose and the personal statement
+- Fellowships to apply for as an undergraduate, such as the NSF GRFP
+- The GRE and the physics GRE, and which programs still ask for them
+- Visits, offers and deciding

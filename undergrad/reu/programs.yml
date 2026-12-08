@@ -2,12 +2,12 @@
 # Summer research programs for undergraduates in physics and astronomy.
 #
 # This file is the ONLY source of the list. Everything else is made from it:
-#   opportunities/reu/index.qmd   renders it through _reu.ejs
+#   undergrad/reu/index.qmd   renders it through _reu.ejs
 #   data/summer-programs.csv      made by scripts/build_programs_csv.py (step 5);
 #                                 never edit the CSV by hand
 #   the Google Sheet              reads that CSV with IMPORTDATA
 # scripts/check_programs.py checks this file. The plan and the reasons behind
-# these rules are in opportunities/_notes/plan.md.
+# these rules are in undergrad/_notes/plan.md.
 #
 # Quarto does not render a .yml file as a page. Listings cannot read files in
 # an underscore folder, which is why this one sits beside the page.
@@ -120,7 +120,7 @@
 # ----------------------------------------------------------------------------
 # VERIFIED ENTRIES. Each one was read on the program's own pages on its
 # last_verified date (by an agent in step 3, or by Saxon when a site refuses
-# automated reading; see opportunities/_notes/findings.md).
+# automated reading; see undergrad/_notes/findings.md).
 # ----------------------------------------------------------------------------
 
 - id: columbia-plasma

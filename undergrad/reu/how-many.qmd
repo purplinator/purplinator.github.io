@@ -2,6 +2,9 @@
 title: "How Many Programs to Apply To"
 description: "How many applications to send, and how to choose them."
 order: 3
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/how-many.html
 ---
 
 ::: {.callout-note title="Coming soon"}

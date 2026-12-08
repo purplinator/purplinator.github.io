@@ -2,6 +2,9 @@
 title: "How to Look for Programs"
 description: "Where programs are listed and how to read a program's page."
 order: 2
+# The address this page had before 2026-12-08.
+aliases:
+  - /opportunities/reu/finding-programs.html
 ---
 
 ::: {.callout-note title="Coming soon"}
