@@ -5,18 +5,220 @@ order: 9
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/reu/glossary.html
-# PLACEHOLDER: kept out of search until the page is written. Delete these
-# three lines (and this comment) then.
-search: false
-header-includes: |
-  <meta name="robots" content="noindex">
 ---
 
-::: {.callout-note title="Coming soon"}
-This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
-is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+::: {.callout-warning title="Rough draft"}
+This page is a rough draft and has not been fully reviewed. The program's own page is the authority for every date and requirement.
 :::
 
-## What this guide will cover
+<!-- Term index, A to Z (added by the lead, 2026-12-08). Regenerate when a term is added. -->
+**Jump to a term:** [CCI](#cci) · [Citizenship rules](#citizenship) · [Common reply date](#common-reply-date) · [Community college](#community-college) · [CV and resume](#cv) · [Deadline](#deadline) · [Eligibility](#eligibility) · [Eligibility filters](#filters) · [ETAP](#etap) · [First-generation college student](#first-generation) · [Graduating senior](#graduating-senior) · [Host institution](#host-institution) · [Kinds of program](#kinds) · [Letter of recommendation](#letter-of-recommendation) · [Limited research opportunities](#limited-research) · [NASA internships](#nasa) · [Offer](#offer) · [Personal statement](#personal-statement) · [Research experience](#research-experience) · [Research mentor](#research-mentor) · [REU](#reu) · [Stipend](#stipend) · [SULI](#suli) · [Summer research program](#summer-research-program) · [Transcript](#transcript) · [Undergraduate](#undergraduate) · [Usually](#usually) · [Year in school](#year-in-school)
 
-- Terms such as REU, NSF ETAP and research mentor
+The words below come up on the [list of summer research programs](index.qmd) and on the programs'
+own websites, grouped by topic.
+
+## The programs
+
+[Summer research program]{#summer-research-program}
+: A program that brings undergraduates to a university, laboratory or observatory over the summer to
+  work on a research project with a scientist. REUs are one kind, and many national lab and NASA
+  internships also offer a summer term. The [list of summer research programs](index.qmd) collects
+  them for physics and astronomy.
+
+[REU]{#reu}
+: REU is short for Research Experiences for Undergraduates, a program of the National Science
+  Foundation (NSF), a U.S. government agency that funds research in science and engineering. Each
+  REU Site, NSF's name for one of these programs, typically brings a group of around 10 students to
+  one [host institution](#host-institution), in the United States or sometimes abroad, to work on
+  related projects. <!-- A2 --> Students apply to each site
+  directly, and NSF takes no part in choosing them. <!-- A4 -->
+
+[Host institution]{#host-institution}
+: The university, laboratory or other organization where a program takes place, often just called
+  the host. NSF requires that a significant share of the students at each REU Site come from outside
+  the host institution. <!-- A14 -->
+
+[Research mentor]{#research-mentor}
+: The scientist who guides a student's project during a program, often a professor or a staff
+  scientist at the host. Graduate students and postdocs (scientists in a temporary research job after
+  finishing their PhD) sometimes help. Many programs post a list of their projects or mentors, and an
+  entry's Projects link on the [list](index.qmd) goes there.
+
+[SULI]{#suli}
+: SULI is short for Science Undergraduate Laboratory Internships, a paid internship from the
+  Department of Energy (DOE) at one of its laboratories, in a 10-week summer term or a semester term.
+  <!-- C1, C9 --> It is currently open to full-time students at accredited community colleges,
+  two-year colleges and four-year schools, and to recent graduates who start within two years of
+  finishing their degree. <!-- C2, C4 --> Applicants currently need a cumulative GPA of at least 3.0
+  and at least one completed semester, and must be 18 or older when the internship begins.
+  <!-- C3, C5 --> They must be U.S. citizens or lawful permanent residents when they apply, and DOE's
+  SULI eligibility page lists the other rules. <!-- C5 -->
+
+[CCI]{#cci}
+: CCI is short for Community College Internships, the DOE's paid internship for students at
+  community colleges, in a 10-week summer term or a 10-week semester term. <!-- C11 --> It currently
+  takes full-time and part-time students at community colleges and accredited two-year colleges who
+  have completed at least one semester, are 18 or older when the internship begins, and are U.S.
+  citizens or lawful permanent residents when they apply. <!-- C12, C13, C14 --> Applicants currently
+  need a cumulative GPA of at least 2.7, and those below 3.0 also submit a GPA waiver statement.
+  <!-- C13 -->
+
+[NASA internships]{#nasa}
+: NASA's two major internship programs for students are Office of STEM Engagement (OSTEM)
+  internships and Pathways internships, and both currently require U.S. citizenship.
+  <!-- D1, D5, D9 --> OSTEM internships run in spring, summer and fall sessions. <!-- D2 --> Pathways
+  is a long-term program that can lead to a federal job, and it takes applications through USAJOBS,
+  the federal government's job site. <!-- D9, D10 --> Other NASA programs on the list, such as those
+  at the Jet Propulsion Laboratory or through NASA Space Grant, have their own rules on their own
+  pages.
+
+[Stipend]{#stipend}
+: A set amount of money paid to a student for taking part in a program. REU students receive
+  stipends, and NSF describes the REU as a research training experience paid with a stipend, not
+  employment paid with a salary or wage. <!-- A11, A12 --> This site does not list amounts, which
+  differ between programs and change over time, so the program's own page has the current figure.
+
+## Applying
+
+[Deadline]{#deadline}
+: The last day a program accepts an application, sometimes with a time of day and a time zone.
+  <!-- C8, D4 --> By NSF's description, most REU Sites run in the summer and have application
+  deadlines between January and March. <!-- A18 --> A program with a rolling deadline reads
+  applications as they arrive, and the list groups those programs under Rolling.
+
+[ETAP]{#etap}
+: ETAP is short for NSF Education and Training Application, a common application system that
+  connects students with NSF-funded opportunities, REU Sites among them. <!-- B1, B2 --> Some parts of
+  NSF require their REU Sites to use it and any site may choose to, so not every REU Site is on ETAP.
+  <!-- B3, B4 --> On the list, the tag "Apply on ETAP" marks the programs whose application is
+  prepared and submitted there. <!-- B5 -->
+
+[Personal statement]{#personal-statement}
+: A short essay in which an applicant writes about themselves and their interest in research, also
+  called a statement of interest or a personal essay. NSF says REU applications often ask for a
+  statement of interest, and because requirements vary between programs, the program's application
+  page is the place to find its prompt and any length limit. <!-- A19 -->
+
+[Letter of recommendation]{#letter-of-recommendation}
+: A letter about an applicant from someone who knows their work, such as a professor, also called a
+  reference letter or a letter of support. At programs that collect letters through [ETAP](#etap),
+  the writer (also called the recommender or referee) submits the letter there after the applicant
+  enters the writer's name and email address. <!-- B6 --> At some programs that do not use ETAP, the
+  applicant must ask each writer to email the letter to the program directly, and the program may not
+  contact the writer at all. <!-- B7 -->
+
+[Transcript]{#transcript}
+: The record a school keeps of every course a student has taken and the grade earned in each. An
+  official transcript is sent by the school's records office, and an unofficial one is a copy the
+  student downloads or prints for themselves. Some programs, DOE's [SULI](#suli) and [CCI](#cci)
+  among them, accept an unofficial transcript, so check the program's page before ordering an
+  official one. <!-- C10 -->
+
+[CV and resume]{#cv}
+: A resume is a short summary of a person's education, jobs and skills. A CV, short for curriculum
+  vitae, is the academic version, which lists education, research, presentations, teaching and
+  awards. NSF names a resume among the things REU applications often ask
+  for. <!-- A19 -->
+
+## Who can apply
+
+[Eligibility]{#eligibility}
+: The rules on who may apply to a program, such as citizenship, year in school, enrollment and
+  sometimes a minimum GPA. <!-- C3, D5 --> NSF sets rules for every REU Site, and each site may add
+  stricter ones of its own. <!-- A5, A6 --> On the list, an entry shows citizenship, community
+  college and year-in-school limits only when the program's page states them, and its Eligibility
+  link goes to that page.
+
+[Undergraduate]{#undergraduate}
+: For the REU program, an undergraduate is a student enrolled, part-time or full-time, in a degree
+  program leading to a bachelor's or an associate degree. <!-- A7 --> NSF's rules also let two other
+  groups take part: students transferring between schools who are enrolled at neither one over the
+  summer, and high school graduates who have been accepted at a college but have not started yet.
+  <!-- A8, A9 --> Students who have finished a bachelor's degree and are no longer enrolled generally
+  may not. <!-- A9 --> Each site may still set stricter rules, such as a minimum year in school, so
+  check its page. <!-- A6 -->
+
+[Year in school]{#year-in-school}
+: How far along a student is: first-year (freshman), second-year (sophomore), third-year (junior) or
+  fourth-year (senior). Program pages sometimes say "rising", as in a rising junior, which means a
+  student who will be a junior in the fall after the program. Historically most REU participants have
+  been juniors and seniors, and NSF encourages sites to involve students earlier in college.
+  <!-- A17 -->
+
+[Graduating senior]{#graduating-senior}
+: A student who will finish a bachelor's degree before the summer program begins. Under NSF's rules,
+  students who have finished a bachelor's degree and are no longer enrolled are generally not
+  eligible for an REU, and many REU Sites state outright that graduating seniors are not eligible.
+  <!-- A9, A10 --> Some programs outside the REU program
+  take recent graduates, the DOE's [SULI](#suli) among them. <!-- C2, C4 -->
+
+[Citizenship rules]{#citizenship}
+: Students supported with NSF funds at REU Sites must be U.S. citizens, U.S. nationals or U.S.
+  permanent residents, and other programs, such as the DOE's and NASA's, set their own rules.
+  <!-- A5, C5, D5 --> A permanent resident holds a green card. Most people born in American Samoa are
+  U.S. nationals without being citizens, and every U.S. citizen is a U.S. national too. <!-- G1 -->
+  Some programs on the list say they are open to students who are none of these, and the
+  [citizenship filter](index.qmd#noncitizens) shows them.
+
+[Community college]{#community-college}
+: A college whose programs lead to an associate degree or a certificate, usually in about two years,
+  also called a two-year college. For the REU program, a community college student enrolled in a
+  program leading to an associate degree counts as an undergraduate, and the DOE's [CCI](#cci)
+  internship is meant for community college students. <!-- A7, C12 --> The [community college filter](index.qmd#community-college) opens on every program
+  except the few whose pages say they do not take these students.
+
+[Limited research opportunities]{#limited-research}
+: A phrase on program pages for schools where undergraduates have few chances to do research, with
+  two-year colleges as one example NSF names. <!-- A13 --> Reaching students who might not otherwise
+  have research opportunities is one of the REU program's stated aims, and at least half of each REU
+  Site's students must come from schools like these. <!-- A13, A15 --> Many programs on the list say
+  they encourage applications from these students. <!-- E13 -->
+
+[First-generation college student]{#first-generation}
+: A student whose parents did not earn a four-year college degree, though schools and programs draw
+  the line in slightly different places. Several programs on the list say they encourage
+  first-generation students to apply. <!-- E9 -->
+
+[Research experience]{#research-experience}
+: Time spent working on a research project, such as in a professor's lab, in a research course or at
+  an earlier summer program. Several programs on the list say outright that no research experience is
+  required. <!-- E1 -->
+
+## After you apply
+
+[Offer]{#offer}
+: A program's invitation to an applicant to join it for the summer, which the applicant accepts or
+  declines. Some programs send offers in rounds, starting with first-round offers, so an applicant
+  who is not in the first round may still receive an offer later. <!-- E14 -->
+
+[Common reply date]{#common-reply-date}
+: A deadline in early to mid March for students to accept or decline [first-round offers](#offer),
+  which several physics REU sites in the United States say their directors agreed on together.
+  <!-- E14, E15 --> Some astronomy REU sites describe a separate agreement not to send offers before
+  early March. <!-- E14, E15 --> Check each program's page for this year's dates, because some
+  programs print offer and reply dates of their own. <!-- E16 -->
+
+## Words on this site's list
+
+[Kinds of program]{#kinds}
+: Each entry on the list carries a tag for its kind: NSF REU for an [REU](#reu) Site, and NASA for a
+  NASA internship or a program at a NASA center. National lab marks a program at a national
+  laboratory or a similar research center, such as one of the DOE's laboratories. Other covers the
+  rest, run by universities, observatories, professional societies and other organizations.
+
+[Usually]{#usually}, [Expected]{#expected} and [Checked]{#checked}
+: "Usually" gives the part of the year when a program's deadline has fallen before, shown when the
+  coming summer's date was not posted on the day the entry was checked. "Expected" gives the
+  program's most recent known deadline moved to the coming summer, a guess from an earlier year and
+  never a confirmed date.
+  "Checked" gives the day the program's own pages were last read for the list.
+
+[Eligibility filters]{#filters}
+: Two menus at the top of the list, "Not a U.S. citizen or permanent resident" and "At a community
+  college". "Only programs that say you can apply" keeps the programs whose pages say they take those
+  students. For community college, "Also programs that do not say" adds the programs whose pages do
+  not mention it either way. For citizenship, "Also non-NSF programs that do not say" adds those
+  programs except NSF REU sites, because NSF funds can support only U.S. citizens, U.S. nationals and
+  U.S. permanent residents. <!-- A5 --> The links to the [citizenship filter](index.qmd#noncitizens)
+  and the [community college filter](index.qmd#community-college) open the list with that filter
+  already on.

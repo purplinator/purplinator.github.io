@@ -26,8 +26,9 @@ listing:
 
 <!-- The "Other lists" heading comes from _reu.ejs (LABELS). Links only, as bare titles. -->
 
-- [NSF REU site search](https://www.nsf.gov/funding/initiatives/reu/search)
+- [NSF Directory of REU Sites](https://www.nsf.gov/funding/initiatives/reu/search)
 - [NSF ETAP](https://etap.nsf.gov)
+- [Pathways to Science](https://www.pathwaystoscience.org/)
 - [AAS Division for Planetary Sciences REU list](https://dps.aas.org/education/reu-programs)
 - [So you want to apply for an REU](http://astrobites.org/2013/01/05/so-you-want-to-apply-for-an-reu-heres-how/)
 
@@ -41,4 +42,4 @@ listing:
 - [Personal Statements](personal-statements.qmd) (coming soon)
 - [Letters of Recommendation](letters.qmd) (coming soon)
 - [After You Apply](after-you-apply.qmd) (coming soon)
-- [Glossary](glossary.qmd) (coming soon)
+- [Glossary](glossary.qmd)

@@ -7,6 +7,17 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
+**Status (2026-12-09, early morning):** Push 2 done (see the commit): list accessibility (h4 titles
+without anchors, fieldset, quiet count), two eligibility filters with presets (#noncitizens opens on
+"say you can apply", 14; #community-college on "all but those that say no", 156; the citizenship
+"also do not say" option leaves out NSF REU sites, 37), a "New to summer research?" box and three new
+legend lines resting on fact cards, the legend folded, a live 28-term glossary (rough draft, drafted
+and checked by models from `_notes/advice/facts.md`), hub doors by situation, a home page card, a
+site-wide skip link. A cold read as a first-generation sophomore drove the last round. Left from it,
+for later: glossary entries for national lab, accredited, GPA waiver, NASA Space Grant and "rising";
+terms in list notes (matriculated, ORISE, MRSEC) unexplained; the hub's intro (Saxon's). Three guide
+drafts wait for Saxon in `_notes/advice/` (untracked on purpose), each with its own questions.
+
 **Status (2026-12-08, night):** Launched at Saxon's word: navbar and footer link, hub and list
 indexed, docked sidebar, `/reu/` short alias, placeholders noindex. Push 2 (accessibility, eligibility
 filters, glossary, hub doors) and three held guide drafts follow the advisor's plan of that night,
@@ -426,6 +437,17 @@ advisor's structural notes in `structure-review.md` and the accessibility notes 
 with VoiceOver on the Mac and keyboard-only use, check landmarks, heading order, link text, skip links,
 the length of the list page, the filters' live region and the date rails as read aloud, and the
 contrast of every token in both themes.
+
+Done at launch (2026-12-08, axe-core scans of home, hub, list, a guide and Lab Help, both themes, no
+serious findings left): skip link on every page (`assets/skip-link.html`, moved to the top of
+`<body>` by script), names for the logo and the footer's icon links, program titles as `h4`, filters
+in a fieldset with a legend, a quiet first count, the empty listing pagination landmark hidden, the
+jump row named "Jump to a month", hub cards as `h2`. Left for the pass: Quarto's duplicate banner and
+navbar landmarks, the home page's content outside landmarks (custom layout), `h4` under the
+"Deadline passed" `h2`, Lab Help's listing cards as `h5` under `h1`, the navbar toggler's
+`role="menu"`, the Teaching hub's card titles (Quarto puts an anchor link inside each card's link:
+add `no-anchor` to them, as the Undergrad Support hub does, left alone tonight because Saxon asked
+that Teaching be left as it is), and a VoiceOver run by Saxon.
 
 ## Files
 

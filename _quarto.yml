@@ -65,6 +65,8 @@ website:
 
   navbar:
     logo: images/favicon.svg
+    # The logo is a link home, so it needs a name for screen readers.
+    logo-alt: "Saxon Stockton, home"
     title: "Saxon Stockton"
     search: true
     pinned: false
@@ -157,6 +159,8 @@ website:
           href: undergrad/index.qmd
         - text: "Summer Research Programs"
           href: undergrad/reu/index.qmd
+        - text: "Glossary"
+          href: undergrad/reu/glossary.qmd
         - text: "Graduate School (work in progress)"
           href: undergrad/grad-school/index.qmd
 
@@ -168,6 +172,8 @@ website:
     #   [Research](/research/) · [Teaching](/teaching/) · [CV](/cv.html) · [About](/about.html) · [Notes](/notes/)
     center: |
       [Teaching](/teaching/) · [Undergrad Support](/undergrad/) · [CV](/cv.html) · [About](/about.html)
+    # Icon-only links. Quarto's footer drops aria-label, so assets/skip-link.html
+    # names them for screen readers.
     right:
       - icon: github
         href: https://github.com/purplinator
@@ -222,6 +228,9 @@ format:
       - assets/mathjax-config.html
       # Applies the reader's saved spacing preference before first paint.
       - assets/spacing-head.html
+    # Skip link, the first thing a keyboard user reaches on every page.
+    include-before-body:
+      - assets/skip-link.html
     include-after-body:
       # Adds the "wider spacing" toggle next to the dark-mode toggle.
       - assets/spacing-toggle.html

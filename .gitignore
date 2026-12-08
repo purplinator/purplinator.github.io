@@ -36,3 +36,8 @@
 
 # Python bytecode (merge_programs.py imports the other scripts)
 __pycache__/
+
+# Guide drafts written by models in Saxon's name stay off the public repo until
+# he has reviewed them (2026-12-08). The fact cards and checks beside them are
+# committed: they are the sources of the live glossary.
+/undergrad/_notes/advice/draft-*.md

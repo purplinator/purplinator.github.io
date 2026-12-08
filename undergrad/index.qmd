@@ -11,21 +11,54 @@ aliases:
      _notes/placeholder-text.md. -->
 
 ```{=html}
+<!-- Doors by situation (advisor's launch plan, 2026-12-08). Each opens on
+     something that exists: the list, the list with an eligibility filter on
+     (#noncitizens, #community-college), the glossary, the grad placeholder. -->
 <div class="sx-cards">
 <a class="sx-card" href="reu/index.html">
-  <div class="sx-card__icon"><i class="bi bi-calendar-check"></i></div>
-  <h3 class="sx-card__title">Summer Research Programs (REUs)</h3>
+  <div class="sx-card__icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">Summer Research Programs (REUs)</h2>
   <p class="sx-card__text">
-    REUs, national lab internships and other summer research programs in
-    physics and astronomy, sorted by deadline.
+    REUs (Research Experiences for Undergraduates), national lab internships
+    and other summer research programs in physics and astronomy, sorted by
+    deadline.
   </p>
   <span class="sx-card__more">See the list</span>
 </a>
 
+<a class="sx-card" href="reu/glossary.html">
+  <div class="sx-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">New to Summer Research?</h2>
+  <p class="sx-card__text">
+    Some programs say outright that you do not need research experience.
+    Start with plain definitions of the words programs use.
+  </p>
+  <span class="sx-card__more">Read the glossary</span>
+</a>
+
+<a class="sx-card" href="reu/index.html#noncitizens">
+  <div class="sx-card__icon"><i class="bi bi-globe-americas" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">Not a U.S. Citizen or Permanent Resident?</h2>
+  <p class="sx-card__text">
+    The list, showing only the programs whose pages say you can apply.
+  </p>
+  <span class="sx-card__more">See those programs</span>
+</a>
+
+<a class="sx-card" href="reu/index.html#community-college">
+  <div class="sx-card__icon"><i class="bi bi-building" aria-hidden="true"></i></div>
+  <h2 class="sx-card__title no-anchor">At a Community College?</h2>
+  <p class="sx-card__text">
+    The list, leaving out the few programs whose pages say community
+    college students cannot apply.
+  </p>
+  <span class="sx-card__more">See those programs</span>
+</a>
+
 <a class="sx-card" href="grad-school/index.html">
-  <div class="sx-card__icon"><i class="bi bi-mortarboard"></i></div>
+  <div class="sx-card__icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
   <span class="sx-chip sx-chip--gold">Work in progress</span>
-  <h3 class="sx-card__title">Graduate School</h3>
+  <h2 class="sx-card__title no-anchor">Graduate School</h2>
   <p class="sx-card__text">
     Choosing programs, fellowships, statements and the application timeline.
   </p>

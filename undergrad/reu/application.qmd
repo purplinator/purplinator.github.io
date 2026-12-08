@@ -13,8 +13,10 @@ header-includes: |
 ---
 
 ::: {.callout-note title="Coming soon"}
-This guide is being written. Until it is ready, the [list of summer research programs](index.qmd)
-is the place to start. The other guides are listed [at the end of that page](index.qmd#guides).
+This guide is being written. Until it is ready, start with the [list of summer research
+programs](index.qmd), the [glossary](glossary.qmd) and NSF's
+[REU page for students](https://www.nsf.gov/funding/initiatives/reu/students). The other guides
+are listed [at the end of the list](index.qmd#guides).
 :::
 
 ## What this guide will cover

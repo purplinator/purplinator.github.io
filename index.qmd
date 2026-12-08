@@ -118,6 +118,16 @@ If you are here from any other class, you want the middle one.
   </p>
   <span class="sx-card__more">Open the series</span>
 </a>
+
+<a class="sx-card" href="undergrad/reu/index.html">
+  <span class="sx-chip sx-chip--gold">New</span>
+  <h3 class="sx-card__title">Summer Research Programs</h3>
+  <p class="sx-card__text">
+    REUs and internships in physics and astronomy for undergraduates, sorted
+    by deadline. Part of Undergrad Support.
+  </p>
+  <span class="sx-card__more">See the list</span>
+</a>
 </div>
 ```
 :::

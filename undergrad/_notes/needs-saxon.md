@@ -13,7 +13,22 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
    should it be shared with SPS chapters and TCU physics undergraduates, and should the CSV and
    workbook be published then?
 
-## Writing (yours, no model drafts it)
+## From the night of 2026-12-08 (morning read)
+
+10. **Three guide drafts** for your review in `_notes/advice/`: `draft-is-it-for-me.md`,
+    `draft-season.md`, `draft-letters.md`. Each opens with its advice claims, numbered: mark each keep,
+    change or cut, fill the `STORY:` slots or delete them, and say publish or not per page. None is
+    live.
+11. **The glossary is live** under the list's "Rough draft" banner, drafted by a model from checked
+    fact cards (`_notes/advice/facts.md`, `facts-check.md`) and checked again. Keep it or pull it?
+12. **Say so?** Should pages drafted with a model's help say that on the page?
+13. **A first and second year filter** would need a structured year field in the data (today it is
+    free text in `year_limits`, 82 programs state a limit). Your schema call.
+14. **Refused sites:** aps.org and aas.org (bot checks) and astrobites.org (bot check) refused the
+    fetch client tonight, which is final for the client. Which of their student pages should be
+    linked? The Astrobites REU link on the list stays as it was (http, unverified).
+
+## Writing (yours, no model drafts it unless you say)
 
 3. **Advice pages.** The placeholders are up. Answers to `advice-interview.md` start the first four.
    Any form works.

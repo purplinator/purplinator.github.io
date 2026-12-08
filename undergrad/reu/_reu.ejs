@@ -12,6 +12,14 @@ var LABELS = {
     "Checked: the day the program's own pages were last read.",
     "Usually: when this program's deadline has fallen before. Its {summer} date was not posted on the day it was checked.",
     "Citizenship, community college and year in school limits appear only when the program's page states them.",
+    // The next two rest on NSF's REU solicitation (NSF 23-601): fact cards A5,
+    // A6 and A7 in _notes/advice/facts.md.
+    "NSF REU sites can support only U.S. citizens, U.S. nationals and U.S. permanent residents with NSF funds. Where an entry does not say, check the program's page.",
+    "NSF counts a student working toward an associate degree as an undergraduate, so community college students can apply to NSF REU sites unless a site says otherwise.",
+    "Deadlines show the date only. The time of day and time zone are on the program's page.",
+    "Pay, housing and GPA minimums are not shown here. The program's page has them.",
+    // Fact cards A8 and A6: transfer students, for the "graduating" limits.
+    "NSF lets a student who is transferring between schools take part in the summer between them, unless a site says otherwise.",
     "Dashed field tags name a field outside physics and astronomy that the program includes. A program with only dashed tags centers on that field."
   ],
   // These two legend lines show only when some entry needs them.
@@ -81,10 +89,10 @@ var LABELS = {
   etap: "Apply on ETAP",
   awaiting: "Awaiting funding",
   cancelled: "Not running in summer {summer}",
-  confirmed: "Confirmed for {summer}",
+  confirmed: "Runs in summer {summer}",
   notConfirmed: "Not confirmed for {summer}",
   noncitizensYes: "Open without U.S. citizenship or a green card",
-  noncitizensNo: "Not open without U.S. citizenship or a green card",
+  noncitizensNo: "Closed to students without U.S. citizenship or a green card",
   ccYes: "Open to community college students",
   ccNo: "Not open to community college students",
   years: "Year in school: {text}",
@@ -107,10 +115,37 @@ var LABELS = {
   filterAll: "All",
   filterGroupPhysics: "Physics and astronomy",
   filterGroupRelated: "Related fields",
-  filterCitizens: "Hide programs not open without U.S. citizenship or a green card",
+  // The two eligibility filters. Each is a select with the same three options.
+  // Linkable: #noncitizens and #community-college open the page with the
+  // matching filter on "say you can apply".
+  filterLegend: "Filter the list",
+  filterCitizenship: "Not a U.S. citizen or permanent resident",
+  filterCommunity: "At a community college",
+  filterAny: "Show every program",
+  filterSaysOpen: "Only programs that say you can apply",
+  filterOrUnsaid: "Also programs that do not say",
+  // The citizenship select's third option leaves out NSF REU sites that do not
+  // say: NSF funds can support only U.S. citizens, nationals and permanent
+  // residents (fact card A5), so silence there usually means closed.
+  filterOrUnsaidCit: "Also non-NSF programs that do not say",
   filterShown: "{n} of {total} shown",
   filterReset: "Show all",
   filterPosted: "Show only posted deadlines",
+  // The month links under the summary.
+  jumpLabel: "Jump to a month",
+  // Under the summary. startLink is the part of the sentence that links.
+  // The box above the filters, for a student who has never applied. Each fact
+  // rests on a card in _notes/advice/facts.md: A13, E1 (as fixed), A11 (as fixed).
+  startTitle: "New to summer research?",
+  startFacts: [
+    "Some programs on this list say outright that you do not need research experience.",
+    "NSF REU sites must recruit at least half of their students from schools where research opportunities are limited, two-year colleges included.",
+    "NSF REU students receive a stipend, and in many cases help with housing, meals and travel."
+  ],
+  startHere: "The glossary explains the words used on this page.",
+  startLink: "glossary",
+  startUrl: "glossary.html",
+  legendTitle: "How to read this list",
   // Under "Other lists". creditLink is the part of the sentence that links.
   credit: "This list was inspired by Juan Cabanela's REU list (Minnesota State University Moorhead, last updated February 2023), now offline.",
   creditLink: "Juan Cabanela's REU list",
@@ -356,7 +391,9 @@ function entry(r) {
          ' data-summer="' + esc(r.summer) + '"' +
          ' data-status="' + esc(r.status) + '" data-usual="' + esc(r.usual) + '"' +
          ' data-order="' + esc(r.order) + '" data-area="' + esc(r.area.join(" ")) + '"' +
-         ' data-noncitizens="' + esc(it.noncitizens === true ? "true" : it.noncitizens === false ? "false" : "") + '">');
+         ' data-noncitizens="' + esc(it.noncitizens === true ? "true" : it.noncitizens === false ? "false" : "") + '"' +
+         ' data-cc="' + esc(it.community_college === true ? "true" : it.community_college === false ? "false" : "") + '"' +
+         ' data-kind="' + esc(it.kind || "") + '">');
 
   // Date rail.
   h.push('<div class="sx-reu-item__rail">');
@@ -385,7 +422,9 @@ function entry(r) {
   h.push('</div>');
 
   h.push('<div class="sx-reu-item__body">');
-  h.push('<p class="sx-reu-item__title"><a href="' + esc(it.url) + '">' + esc(r.title) + '</a></p>');
+  // A heading, so screen reader users can move from program to program.
+  // no-anchor: without it Quarto adds an "Anchor" link to each of them.
+  h.push('<h4 class="sx-reu-item__title no-anchor"><a href="' + esc(it.url) + '">' + esc(r.title) + '</a></h4>');
   var where = [it.host, it.location].filter(Boolean).map(esc).join(" · ");
   if (where) h.push('<p class="sx-reu-item__host">' + where + '</p>');
   if (it.note) h.push('<p class="sx-reu-item__note">' + esc(it.note) + '</p>');
@@ -476,6 +515,9 @@ if (anyExpected) legendLines.push(LABELS.legendExpected);
 if (anyArchived) legendLines.push(LABELS.legendArchive);
 
 var creditText = esc(LABELS.credit), creditLink = esc(LABELS.creditLink);
+var startHtml = LABELS.startHere.indexOf(LABELS.startLink) >= 0
+  ? esc(LABELS.startHere).replace(esc(LABELS.startLink), '<a href="' + esc(LABELS.startUrl) + '">' + esc(LABELS.startLink) + '</a>')
+  : esc(LABELS.startHere);
 var creditHtml = creditText.indexOf(creditLink) >= 0 && creditLink
   ? creditText.replace(creditLink, '<a href="' + esc(LABELS.creditUrl) + '">' + creditLink + '</a>')
   : '<a href="' + esc(LABELS.creditUrl) + '">' + creditText + '</a>';
@@ -509,7 +551,11 @@ var RUNTIME = {
   filterField: LABELS.filterField, filterAll: LABELS.filterAll,
   filterGroupPhysics: LABELS.filterGroupPhysics, filterGroupRelated: LABELS.filterGroupRelated,
   areas: LABELS.areas, relatedAreas: LABELS.relatedAreas,
-  filterCitizens: LABELS.filterCitizens, filterShown: LABELS.filterShown,
+  filterLegend: LABELS.filterLegend, filterCitizenship: LABELS.filterCitizenship,
+  filterCommunity: LABELS.filterCommunity, filterAny: LABELS.filterAny,
+  filterSaysOpen: LABELS.filterSaysOpen, filterOrUnsaid: LABELS.filterOrUnsaid,
+  filterOrUnsaidCit: LABELS.filterOrUnsaidCit,
+  filterShown: LABELS.filterShown,
   filterReset: LABELS.filterReset
 };
 %>
@@ -517,8 +563,9 @@ var RUNTIME = {
 <div class="sx-reu sx-reu--top">
 <div class="sx-reu__banner" role="note"><p class="sx-reu__banner-title"><%- LABELS.bannerTitle %></p><p><%- LABELS.bannerText %></p></div>
 <p class="sx-reu__summary"><%= summaryHtml %></p>
-<nav class="sx-reu__jump" aria-label="<%- LABELS.headingOpen %>"><ul><%= jumpHtml %></ul></nav>
-<ul class="sx-reu__legend"><% legendLines.forEach(function (line) { %><li><%- fill(line, { summer: dataYear }) %></li><% }); %></ul>
+<div class="sx-reu__start" role="note"><p class="sx-reu__start-title"><%- LABELS.startTitle %></p><ul><% LABELS.startFacts.forEach(function (f) { %><li><%- f %></li><% }); %></ul><p><%= startHtml %></p></div>
+<nav class="sx-reu__jump" aria-label="<%- LABELS.jumpLabel %>"><ul><%= jumpHtml %></ul></nav>
+<details class="sx-reu__legend-box"><summary><%- LABELS.legendTitle %></summary><ul class="sx-reu__legend"><% legendLines.forEach(function (line) { %><li><%- fill(line, { summer: dataYear }) %></li><% }); %></ul></details>
 </div>
 ```
 
@@ -640,8 +687,12 @@ var RUNTIME = {
     function name(t) { return L.areas[t] || L.relatedAreas[t] || t; }
     function related(t) { return Object.prototype.hasOwnProperty.call(L.relatedAreas, t); }
     tags.sort(function (a, b) { return name(a).localeCompare(name(b)); });
-    var form = document.createElement("div");
+    var form = document.createElement("fieldset");
     form.className = "sx-reu__filters";
+    var legend = document.createElement("legend");
+    legend.className = "visually-hidden";
+    legend.textContent = L.filterLegend;
+    form.appendChild(legend);
     var fieldLabel = document.createElement("label");
     fieldLabel.appendChild(document.createTextNode(L.filterField));
     var select = document.createElement("select");
@@ -661,11 +712,32 @@ var RUNTIME = {
       select.appendChild(group);
     });
     fieldLabel.appendChild(select);
-    var citLabel = document.createElement("label");
-    var cit = document.createElement("input");
-    cit.type = "checkbox";
-    citLabel.appendChild(cit);
-    citLabel.appendChild(document.createTextNode(L.filterCitizens));
+    // An eligibility select: "" every program, "open" only those whose page
+    // says this student can apply, "maybe" also those whose page does not say.
+    function eligibility(text, unsaid) {
+      var label = document.createElement("label");
+      label.className = "sx-reu__elig";
+      label.appendChild(document.createTextNode(text));
+      var s = document.createElement("select");
+      s.className = "form-select form-select-sm";
+      [["", L.filterAny], ["open", L.filterSaysOpen], ["maybe", unsaid]].forEach(function (o) {
+        var e = document.createElement("option");
+        e.value = o[0]; e.textContent = o[1];
+        s.appendChild(e);
+      });
+      label.appendChild(s);
+      return { label: label, select: s };
+    }
+    var cit = eligibility(L.filterCitizenship, L.filterOrUnsaidCit),
+        cc = eligibility(L.filterCommunity, L.filterOrUnsaid);
+    // nsfUnsaidClosed: for citizenship, an NSF REU site that does not say is
+    // treated as closed (see filterOrUnsaidCit).
+    function passes(choice, flag, nsfUnsaidClosed) {
+      if (!choice) return true;
+      if (choice === "open") return flag === "true";
+      if (flag === "false") return false;
+      return !(nsfUnsaidClosed && !flag);
+    }
     // "Show only posted deadlines" hides the entries whose date is expected,
     // wherever they sit. Offered only when the list has any.
     var postedLabel = null, postedOnly = null;
@@ -684,18 +756,18 @@ var RUNTIME = {
     reset.className = "btn btn-sm btn-outline-secondary";
     reset.textContent = L.filterReset;
     form.appendChild(fieldLabel);
-    form.appendChild(citLabel);
+    form.appendChild(cit.label);
+    form.appendChild(cc.label);
     if (postedLabel) form.appendChild(postedLabel);
     form.appendChild(reset);
     form.appendChild(status);
-    var jump = top.querySelector(".sx-reu__jump");
-    top.insertBefore(form, jump || null);
     function apply() {
-      var field = select.value, hideClosedToNoncitizens = cit.checked, shown = 0;
+      var field = select.value, shown = 0;
       items.forEach(function (li) {
         var areas = (li.dataset.area || "").split(" ");
         var hide = (field && areas.indexOf(field) < 0) ||
-                   (hideClosedToNoncitizens && li.dataset.noncitizens === "false") ||
+                   !passes(cit.select.value, li.dataset.noncitizens, li.dataset.kind === "nsf-reu") ||
+                   !passes(cc.select.value, li.dataset.cc, false) ||
                    (postedOnly && postedOnly.checked && isExpected(li));
         li.hidden = !!hide;
         if (!hide) shown += 1;
@@ -704,14 +776,33 @@ var RUNTIME = {
       recount();
     }
     select.addEventListener("change", apply);
-    cit.addEventListener("change", apply);
+    cit.select.addEventListener("change", apply);
+    cc.select.addEventListener("change", apply);
     if (postedOnly) postedOnly.addEventListener("change", apply);
     reset.addEventListener("click", function () {
-      select.value = ""; cit.checked = false;
+      select.value = ""; cit.select.value = ""; cc.select.value = "";
       if (postedOnly) postedOnly.checked = false;
+      // Drop a preset from the address, so a reload starts clean.
+      if (location.hash === "#noncitizens" || location.hash === "#community-college")
+        history.replaceState(null, "", location.pathname + location.search);
       apply(); select.focus();
     });
+    // Links into the page can switch an eligibility filter on.
+    function preset() {
+      if (location.hash === "#noncitizens") { cit.select.value = "open"; cc.select.value = ""; }
+      // Community college opens wide: NSF counts associate-degree students as
+      // undergraduates (card A7), so only the few programs that say no are hidden.
+      else if (location.hash === "#community-college") { cc.select.value = "maybe"; cit.select.value = ""; }
+      else return false;
+      return true;
+    }
+    window.addEventListener("hashchange", function () { if (preset()) apply(); });
+    preset();
+    // The first count is written before the form joins the page, so the
+    // status region announces only the reader's own changes.
     apply();
+    var jump = top.querySelector(".sx-reu__jump");
+    top.insertBefore(form, jump || null);
   }
   function start() { run(); addFilters(); }
   window.sxReu = { run: run, recount: recount, labels: L };

@@ -362,6 +362,15 @@ mark, .sx-mark {
   color: var(--sx-ink);
   margin: 0 0 0.4rem;
 }
+/* A card title may be an h2 (the Undergrad Support hub, where the cards are
+   the page's top level). Drop the theme's h2 rule and spacing there. */
+#quarto-document-content .sx-card h2.sx-card__title,
+.sx-card h2.sx-card__title {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  line-height: inherit;
+}
 
 .sx-card__text {
   font-size: 0.94rem;
@@ -1196,10 +1205,30 @@ body.quarto-dark b { color: #FFFFFF; }
 .sx-reu .sx-reu-item__exppast { font-weight: 600; color: var(--sx-ink-muted); }
 .sx-reu .sx-reu-item__star { font-weight: 700; }
 .sx-reu .sx-reu__credit { margin: 0 0 0.75rem; }
+.sx-reu .sx-reu__start {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sx-border);
+  border-radius: 0.75rem;
+  background: var(--sx-surface);
+}
+.sx-reu .sx-reu__start-title { margin: 0 0 0.35rem; font-weight: 700; }
+.sx-reu .sx-reu__start ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.sx-reu .sx-reu__start li { margin-bottom: 0.2rem; }
+.sx-reu .sx-reu__start > p:last-child { margin: 0; }
+/* The legend folds away, so programs start sooner on a phone. */
+.sx-reu .sx-reu__legend-box { margin: 0 0 1rem; }
+.sx-reu .sx-reu__legend-box > summary { cursor: pointer; font-weight: 600; color: var(--sx-ink); padding: 0.6rem 0; }
+.sx-reu .sx-reu__legend-box[open] > summary { margin-bottom: 0.25rem; }
+/* On a phone the month links drop their counts (the month headings carry
+   them), so the row takes two or three lines instead of eight. */
+@media (max-width: 575.98px) {
+  .sx-reu .sx-reu__jump .sx-reu__count { display: none; }
+}
 
 .sx-reu .sx-reu-item__body { min-width: 0; }
 .sx-reu .sx-reu-item__body > p { margin: 0; }
-.sx-reu .sx-reu-item__body > .sx-reu-item__title { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.sx-reu .sx-reu-item__body > .sx-reu-item__title { font-size: 1.05rem; font-weight: 600; line-height: 1.35; margin: 0 0 0.25rem; font-family: inherit; color: inherit; }
 .sx-reu .sx-reu-item__title a { overflow-wrap: anywhere; }
 .sx-reu .sx-reu-item__body > .sx-reu-item__host { font-size: 0.92rem; color: var(--sx-ink-muted); margin-top: 0.1rem; }
 .sx-reu .sx-reu-item__body > .sx-reu-item__note { font-size: 0.95rem; margin-top: 0.4rem; }
@@ -1266,8 +1295,13 @@ body.quarto-dark b { color: #FFFFFF; }
   .sx-reu .sx-reu-item__exp { flex-direction: row; align-items: baseline; gap: 0.4rem; }
 }
 
-/* Filters (spec section 2), inserted by the page script. */
+/* Quarto's listing adds an empty pagination landmark. The list has one page. */
+#reu-pagination { display: none; }
+
+/* Filters (spec section 2), inserted by the page script. A fieldset, so the
+   browser's own border, padding and minimum width are reset here. */
 .sx-reu .sx-reu__filters {
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1282,4 +1316,30 @@ body.quarto-dark b { color: #FFFFFF; }
 .sx-reu .sx-reu__filters select { min-height: 44px; max-width: 100%; }
 .sx-reu .sx-reu__filters input[type="checkbox"] { width: 1.1rem; height: 1.1rem; flex: none; }
 .sx-reu .sx-reu__filters button { min-height: 44px; }
+/* The eligibility selects: label above the menu, so the options are not cut
+   off. On a phone every filter takes the full width. */
+.sx-reu .sx-reu__filters label.sx-reu__elig { flex-direction: column; align-items: stretch; gap: 0.2rem; }
+@media (max-width: 575.98px) {
+  .sx-reu .sx-reu__filters > label:not(:has(input)) { width: 100%; }
+  .sx-reu .sx-reu__filters > label select { flex: 1 1 auto; width: 100%; }
+}
 .sx-reu .sx-reu__shown { margin: 0; font-size: 0.9rem; color: var(--sx-ink-muted); }
+
+/* --------------------------------------------------------------------------
+   20. Skip link (assets/skip-link.html): hidden until focused, then shown at
+   the top left above the navbar.
+   -------------------------------------------------------------------------- */
+.sx-skip-link:focus,
+.sx-skip-link:focus-visible {
+  position: fixed !important;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.5rem 0.9rem;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-link-color, #4b2a85);
+  border: 2px solid currentColor;
+  border-radius: 0.4rem;
+  font-weight: 600;
+}
+.sx-reu .sx-reu__legend-box .sx-reu__legend { margin-bottom: 0.5rem; }

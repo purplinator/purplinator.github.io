@@ -55,16 +55,20 @@ undergrad/                Undergrad Support (named 2026-12-08, was opportunities
   _metadata.yml           section defaults: every page shows the `undergrad` sidebar, whose items
                           are listed by hand in _quarto.yml (add a guide there when it is written)
   _notes/                 plan.md (read first: decisions, steps, status), brainstorm.md,
-                          page-spec.md (the list page's design), not rendered
+                          page-spec.md (the list page's design), not rendered. advice/ holds the
+                          fact cards (facts.md) and checks behind the glossary and the guides, and
+                          the guide drafts, which are git-ignored until Saxon reviews them
   index.qmd               hub
   reu/
     programs.yml          the summer research list: one entry per program, schema at the top
     _reu.ejs              template: groups entries by deadline, every label in its LABELS block,
                           and the script that regroups them by the reader's date
     index.qmd             the list page, one listing over programs.yml
-    is-it-for-me.qmd ...  nine guides for applicants (order: sets the sequence, no numbers in the
-                          URLs), placeholders live since 2026-12-07, noindex: topics only,
-                          written later from Saxon's answers to _notes/advice-interview.md
+    glossary.qmd          28 terms, live since 2026-12-08 as a rough draft, drafted and checked
+                          from _notes/advice/facts.md (card ids in HTML comments)
+    is-it-for-me.qmd ...  eight more guides (order: sets the sequence, no numbers in the URLs),
+                          placeholders since 2026-12-07, noindex: topics only, written later
+                          from Saxon's answers or from the drafts he reviews
   grad-school/            graduate school help: a "work in progress" placeholder with topics
 
 scripts/
@@ -79,6 +83,8 @@ assets/
   checklist.html          makes task-list checkboxes tickable on lab pages
   spacing-head.html       applies the saved "wider spacing" preference before paint
   spacing-toggle.html     adds the wider-spacing toggle next to the dark-mode toggle
+  skip-link.html          "Skip to main content" as the first Tab stop on every page, and names
+                          for the footer's icon-only links
 styles.css                shared component styles, reads --sx-* tokens
 images/                   hero, portrait, favicon, og-card.jpg (link previews)
 files/                    CV PDFs (lab templates kept here are ignored by git)
