@@ -1,27 +1,275 @@
 ---
 title: "Is a Summer Research Program for Me?"
-description: "What summer research programs are and who they are for."
+description: "Who summer research programs are for, what a summer in one is like, and who can apply."
 order: 1
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/reu/is-it-for-me.html
-# PLACEHOLDER: kept out of search until the page is written. Delete these
-# three lines (and this comment) then.
-search: false
-header-includes: |
-  <meta name="robots" content="noindex">
+# Published 2026-12-09 with Saxon's go-ahead: the writer seat's version 2, built from his own edited draft
+# and checked by an editor, a fact check, a section review and a cold read. The card ids in the comments
+# point to undergrad/_notes/advice/facts.md. Unfilled story slots and his open questions are in the
+# git-ignored undergrad/_notes/advice/draft-r2-open-questions.md.
 ---
 
-::: {.callout-note title="Coming soon"}
-This guide is being written. Until it is ready, start with the [list of summer research
-programs](index.qmd), the [glossary](glossary.qmd) and NSF's
-[REU page for students](https://www.nsf.gov/funding/initiatives/reu/students). The other guides
-are listed [at the end of the list](index.qmd#guides).
+::: {.callout-warning title="First version"}
+This guide is new and will be revised. Each program's own page is the authority for every date and requirement.
 :::
 
-## What this guide will cover
+A summer research program puts you on a real research project for the summer, at a university, a national
+lab (a government research laboratory), or a NASA center, and most programs pay you.
+<!-- A2, A11, C1, C11, D1, D7 --> You may have heard of them and assumed they are for students who already work in a lab, at
+schools with plenty of research. This is very much not the case. This page, the first guide in this
+section, is for anyone wondering whether to apply, especially if you have never done research, your school
+has little of it, you are the first in your family at college, or your path through school is a
+non-traditional one, as mine was.
 
-- What a summer research program is
-- Who they are for
-- What a summer in one looks like
-- Other ways to start research
+If you are planning to go to graduate school, the answer is yes. Full stop. If you are not sure yet,
+[what a summer is like](#a-summer) may help you decide, and if a summer away will not work for you, there are
+[other ways to start](#other-ways).
+
+::: {.callout-tip title="In short"}
+- Most programs pay you a [stipend](glossary.qmd#stipend), and you can apply without research experience.
+  Many programs say so outright. <!-- A11, E1 -->
+- Check each program's limits before you write anything. [Who can apply?](#who-can-apply) lists them.
+- If you are not a U.S. citizen and have no green card, fewer programs are open to you, so read
+  [What if I am not a U.S. citizen?](#citizenship) first.
+- If a program's page does not answer your question, email the contact on it and ask.
+- Most deadlines fall in January and February, and
+  [The Application Season, Month by Month](season.qmd) says what to do when. <!-- counts -->
+:::
+
+Summer research programs are, in my opinion, extremely important to get involved in if you are considering
+a future that includes graduate school in science, technology, engineering, or math (STEM). Here is the deal:
+the job of a scientist is research. To do that job in just about every scientific field nowadays, you will be
+required to get a PhD, a research degree earned in the fires of early-career academia, and then publish,
+publish, publish, meaning write up your results for other scientists to read. Summer research programs give
+you a taste of that life, help you build skills, and are one of the strongest experiences to list on a
+graduate school application.
+
+::: {.callout-important title="My Non-Traditional Path" icon="false"}
+After high school, I had a different journey to go on than most people. I eventually began attending Utah
+Valley University (UVU) when I was 27 years old and finally ready to chase the passions that I had long held
+for science, teaching, and research. UVU is a teaching-focused university with limited research
+opportunities, and its name holds no weight whatsoever in the broader scientific community. I was accepted
+into and attended the wonderful University of Michigan Physics REU in the summer between my junior and
+senior years (2022). For me, this experience cemented my love for astronomy and science and strengthened my
+desire to do research.
+:::
+
+## What is a summer research program? {#what-it-is}
+
+On a program, you work with a [research mentor](glossary.qmd#research-mentor), the scientist who guides your
+project. Many people also call this person an advisor.
+
+Many of these programs are REUs, short for Research Experiences for Undergraduates, funded by the National
+Science Foundation (NSF), and people often say REU for any of them. Each REU program, which NSF calls an
+[REU site](glossary.qmd#reu), typically brings about ten students to one
+[host institution](glossary.qmd#host-institution), the university or lab where it runs, to work on related
+projects. <!-- A2 --> The [list of summer research programs](index.qmd) tags each program as one of four
+[kinds](glossary.qmd#kinds): NSF REU, National lab, NASA, or Other.
+
+Most programs pay you a [stipend](glossary.qmd#stipend), a set amount for taking part, and NSF says REU
+students in many cases also get help with housing, meals, and travel. <!-- A11, C1, C11, D7 --> Lengths
+differ. The summer internships at Department of Energy (DOE) labs and at NASA, for example, run ten weeks.
+<!-- C1, C11, D2 --> Check each program's page for how long it runs, what it pays, when the first payment
+arrives, and what help it gives.
+
+## What is a summer at a program like? {#a-summer}
+
+In my experience, you work on your project about full time. It might be just you and your mentor, or you
+might join a whole research group, and your schedule will often be peppered with REU activities, such as
+seminars, workshops, and social events. A ten-week program might run something like this:
+
+1. **Week 1: getting started.** Orientation, meeting your mentor and group, and learning what your project
+   is.
+2. **Weeks 2 and 3: reading.** The papers your project builds on, which scientists call a literature review.
+   Read, read more, ask questions, read more.
+3. **Weeks 4 to 8: the research.** Start small, with an experiment or some code, then settle into a routine.
+   Most of your progress happens here.
+4. **Weeks 9 and 10: wrapping up.** Finish what you can, then present what you found to your group.
+
+::: {.callout-important title="My Summer at the Michigan REU" icon="false"}
+At the start of my REU, after I met my advisor and got settled, he handed me some code, literature, and some
+results, and outlined some goals for my project. The next part is what often makes people realize they do
+not like research: I had to figure out what to do next. My advisor is a guide, but research is like a
+puzzle. You have pieces that may or may not fit together, you have some end goal in mind that may or may not
+actually work out, and you have to take all of this incomplete information and these ambiguous pieces and
+figure out what to do. There isn't a list of steps to follow. There is no answer to check your work. You
+have to be comfortable with uncertainty and be willing to experiment, fail, and iterate on your approach. I
+love this. Many people learn very quickly that they do not love this.
+
+Wake up, have breakfast, and walk into the office. Spend the day reading, coding, and working on your
+research project. Take breaks for lunch and coffee, attend group meetings, and participate in any scheduled
+REU activities. Leave in the evening (hours were not tracked for me), and get some dinner near campus. Play
+video games or something. Then, repeat the next day.
+:::
+
+## What if I have little or no research experience? {#no-experience}
+
+Apply anyway. Science desperately needs new minds, and in my view, most students' access to big labs and
+research universities tracks how much money their family has, not their scientific ability. Many programs go
+looking for promising students who have never had the chance to work in a lab. <!-- A13, E1, E8, E13 -->
+
+NSF says its REU program aims to involve students "who might not otherwise have research opportunities."
+<!-- A15 --> Its rules back that up. At least half of each REU program's students must come from schools
+where [research opportunities are limited](glossary.qmd#limited-research), two-year colleges included, so if
+your school has little research, the program had to plan how to find you. <!-- A13, A16 --> Lehigh's physics
+REU writes, "Previous research experience is not a requirement." The Cyclotron Institute REU at Texas A&M
+writes that "students who have never done research are strongly encouraged to apply." <!-- E5, E8 -->
+
+## What if I am the first in my family to go to college? {#first-generation}
+
+These programs are for you. Several programs on the list say outright that they welcome
+[first-generation college students](glossary.qmd#first-generation). <!-- E9 -->
+
+In my opinion, success in academia, the world of universities and research, often depends on unwritten
+rules that nobody teaches you outright, and on networking, meaning the people who know you and your work.
+That is why students absolutely need mentors and guides. Students who grow up around higher education pick
+up many of these rules at home, and first-generation students often have less of that. The box below has two
+of the rules.
+
+::: {.callout-important title="My Lesson in the Unwritten Rules" icon="false"}
+I may be a non-traditional student with a very strange background, but I absolutely have support systems and
+parents who have experience in higher education. Despite that, and my mom even working for a national lab, I
+was completely unprepared for the realities of academia. Nobody had taught me that research experience as an
+undergraduate was absolutely necessary for pursuing a career in science. Nobody had taught me that getting
+into a STEM PhD program required so much more than simply getting good grades and being smart. I have spent
+countless hours learning as much as I can, and I had to learn so many of these lessons either on my own or
+from the much-needed guidance of mentors that I formed relationships with along the way.
+
+And guess what? After studying the expectations over and over, talking to mentors, and gaining experience, I
+looked around at my peers and realized that so many of them had no idea what they needed to be doing to get
+into graduate school. The number of physics students who showed up to class, got good grades, and never even
+sniffed research until their junior or senior years (if that) was staggering. Just how many brilliant minds
+were being excluded from STEM careers every year because they simply lacked the guidance and opportunities
+early on?
+:::
+
+Two more that nobody may have told you:
+
+- **You apply to each program directly.** Each one chooses its own students, and NSF takes no part in
+  choosing. <!-- A4 -->
+- **Writing to a program with a question is normal.** The contact on its page is the person to ask whether
+  you are eligible, what the stipend covers, or when you will hear back.
+
+A short email is enough. For example:
+
+> Hello, I am a sophomore at (your college) and would like to apply to your summer program. Your page does
+> not say whether community college students can apply. Can I? Thank you, (your name)
+
+## Who can apply? {#who-can-apply}
+
+Every rule and count on this page was read from the programs' own pages in December 2026, and a program's
+page is the final word. Each program sets its own rules. For an REU, NSF's basic rules are these, and each
+program can add limits of its own: <!-- A6 -->
+
+- **You are an [undergraduate](glossary.qmd#undergraduate),** enrolled part-time or full-time in a program
+  leading to an associate or a bachelor's degree. <!-- A7 --> High school graduates who have been accepted to
+  college but have not started yet count too. <!-- A9 -->
+- **You have not finished a bachelor's degree before the summer.** Finishing an associate degree and
+  transferring is different. <!-- A8, A9 -->
+- **You are a U.S. citizen, a U.S. national, or a permanent resident (green card holder),** because NSF
+  funds can pay only these students. A few REU programs, and more of the other programs, say they take
+  students who are none of these. <!-- A5, G1, counts and recount from programs.yml, 2026-12-09 -->
+
+Check four limits on each program's page:
+
+- Year in school, just below.
+- [Community college students](#community-college).
+- [Citizenship](#citizenship).
+- [Graduating before the summer](#graduating).
+
+About half the programs on the list state a [year-in-school](glossary.qmd#year-in-school) limit, and the
+entry shows it as "Year in school:" followed by the limit the program's page states. <!-- counts, LABELS -->
+If an entry shows none, read the program's [eligibility](glossary.qmd#eligibility) page. NSF encourages
+programs to take students earlier in college, so apply to the programs whose year-in-school line includes
+you. <!-- A17 -->
+
+**My recommendation:** when in doubt, ask the program for clarification, or just apply.
+
+- **First-year students (freshmen):** start applying, even if only to practice.
+- **Second-year students (sophomores):** you all are in the prime early position that some programs will be
+  looking for.
+- **Juniors, and seniors who will not graduate before the summer:** you are some of the most enticing
+  students because you usually are the most capable, and some programs want to spend less time training and
+  more time getting results. <!-- A9, A10 -->
+
+One exception: if your doubt is about citizenship, ask before you apply.
+
+## What if I am at a community college? {#community-college}
+
+For NSF REU programs, an associate degree student counts as an undergraduate, and your school counts among
+those with limited research [that must supply at least half](#no-experience) of each program's students.
+<!-- A7, A13 -->
+
+On the list, only 5 programs say community college students cannot apply, and most pages do not say.
+<!-- counts --> A page that does not say has not ruled you out. NSF's rules already count you, so the only
+question is whether the program added a limit of its own. <!-- A6, A7 --> Email the contact on its page and
+ask. The [community college filter on the list](index.qmd#community-college) shows every program except
+those 5. <!-- LABELS -->
+
+DOE runs two lab internships that take community college students: Community College Internships
+([CCI](glossary.qmd#cci)), made for you, part-time or full-time, and Science Undergraduate Laboratory
+Internships ([SULI](glossary.qmd#suli)), for full-time students. <!-- C2, C11, C12 --> Both currently ask
+for U.S. citizenship or a green card, at least one finished semester, at least 12 credit hours with 6 of
+them in STEM, and age 18 by the start date, and AP or high school credit does not count. SULI asks for a 3.0
+GPA. CCI asks for 2.7, with a GPA waiver statement if you are under 3.0. <!-- C3, C5, C13, C14 --> Both
+close in early January, so look at [December on the season page](season.qmd#december) now.
+<!-- C8, C17 -->
+
+## What if I am not a U.S. citizen? {#citizenship}
+
+Find your case first.
+
+**If you have a green card** (you are a permanent resident), NSF REU programs, which are most of the list,
+can take you, because NSF funds can pay U.S. citizens, U.S. nationals, and permanent residents.
+<!-- A5, counts --> The [glossary entry on citizenship](glossary.qmd#citizenship) explains the three. DOE's
+SULI and CCI take permanent residents too, and DOE encourages you to contact the lab you want during the
+application period, because an offer depends on the lab approving your access to its site before you start.
+<!-- C5, C14, C15 --> NASA's [two main internship programs](glossary.qmd#nasa) currently require U.S.
+citizenship. <!-- D1, D5, D9 -->
+
+**If you are not a citizen and have no green card**, for example as an international student on a visa or
+with Deferred Action for Childhood Arrivals (DACA), fewer programs are open to you, but there are some. On
+the list, 14 programs say they take students like you. <!-- counts --> An NSF REU program whose page does
+not say is usually closed to you, because of NSF's funding rule, but 23 other programs do not say either
+way. <!-- A5, LABELS, recount from programs.yml, 2026-12-09 --> The
+[citizenship filter on the list](index.qmd#noncitizens) shows the 14 and can add those 23. Email the 23 now
+to ask whether you can apply, and do not wait for their answers to apply to the 14 or to ask for letters.
+
+## What if I graduate before the summer? {#graduating}
+
+Finishing an associate degree and transferring is different from finishing a bachelor's. NSF lets students
+who are moving to a new school, and enrolled at neither one over the summer, take part. <!-- A8 --> If a
+program's page says graduating students cannot apply, email it and ask how it treats an associate degree.
+<!-- A9, A10 -->
+
+If you finish a bachelor's degree before the summer, NSF REU programs are generally not open to you, and
+many REU pages say outright that a [graduating senior](glossary.qmd#graduating-senior) is not eligible.
+<!-- A9, A10 --> Some internships do take recent graduates. Currently, SULI does if the internship starts
+within two years of your degree, and NASA's Office of STEM Engagement (OSTEM) internships let graduates
+apply for the four sessions right after they graduate. <!-- C2, C4, D6 -->
+
+## How else can I start research? {#other-ways}
+
+Start now, at your own school, whatever happens with summer programs, and do not wait for a semester with
+less homework. Ask a professor whose class you liked whether they have a project you could help with, or
+know someone nearby who does. If you need the hours to be paid, ask whether the work can be paid or count
+for course credit. Asking is reasonable: a professor with an NSF grant can ask NSF for extra funding, called
+an REU Supplement, to bring an undergraduate onto a new or ongoing project. Supplements follow the same
+citizenship rule as REU programs. <!-- A3, A5 -->
+
+SULI, CCI, and NASA's OSTEM internships also run during the school year. <!-- C1, C11, D2 --> Before you
+apply to one, check where it takes place and how a semester away would affect your classes, your job, and
+your financial aid.
+
+## Where to go next
+
+**Next:** [The Application Season, Month by Month](season.qmd). Most deadlines on the list fall in
+January and February, so it starts from wherever you are today, and it tells how my own season went.
+<!-- counts -->
+
+- [Letters of Recommendation](letters.qmd): whom to ask and how.
+- The [list of summer research programs](index.qmd): each program's deadline and the limits its page
+  states.
+- [How to Look for Programs](finding-programs.qmd): coming soon.

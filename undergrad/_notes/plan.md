@@ -7,6 +7,15 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
+**Status (2026-12-09, evening):** Three guides live as first versions at Saxon's word: Is a Summer
+Research Program for Me?, The Application Season, Letters of Recommendation. He wrote into the
+preview pages (`undergrad/reu/draft-<slug>.qmd`, git-ignored, read-only copies in `_notes/advice/`),
+then round 2 ran: an editor per page, a fact check, a writer per page, a section review, a second fact
+check, a cold read as two students, one revision. The brief and every report are the git-ignored
+`_notes/advice/draft-r2-*.md`. The guides are now in the sidebar ("Guides"), behind the hub's "New to
+Summer Research?" door and in the list's start box. Open: his questions and the first-person sentences
+he has not approved (`draft-r2-open-questions.md`), the other five guides, the hub intro.
+
 **Status (2026-12-09, early morning):** Push 2 done (see the commit): list accessibility (h4 titles
 without anchors, fieldset, quiet count), two eligibility filters with presets (#noncitizens opens on
 "say you can apply", 14; #community-college on "all but those that say no", 156; the citizenship
@@ -448,6 +457,11 @@ navbar landmarks, the home page's content outside landmarks (custom layout), `h4
 `role="menu"`, the Teaching hub's card titles (Quarto puts an anchor link inside each card's link:
 add `no-anchor` to them, as the Undergrad Support hub does, left alone tonight because Saxon asked
 that Teaching be left as it is), and a VoiceOver run by Saxon.
+
+To go over with Saxon (his note, 2026-12-09): the navbar's reading options (dark mode, the dyslexia
+friendly font, the spacing toggle) are bare icons that a visitor may not understand. Find a clearer
+design, such as a labeled "Reading options" menu or visible text beside the icons. This is site-wide,
+not only this section.
 
 ## Files
 

@@ -17,8 +17,9 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
 
 10. **Three guide drafts** for your review in `_notes/advice/`: `draft-is-it-for-me.md`,
     `draft-season.md`, `draft-letters.md`. Each opens with its advice claims, numbered: mark each keep,
-    change or cut, fill the `STORY:` slots or delete them, and say publish or not per page. None is
-    live.
+    change or cut, fill the `STORY:` slots or delete them, and say publish or not per page. Done
+    differently on 2026-12-09: you wrote into the preview pages, the team rewrote and checked them,
+    and you said publish. See 15.
 11. **The glossary is live** under the list's "Rough draft" banner, drafted by a model from checked
     fact cards (`_notes/advice/facts.md`, `facts-check.md`) and checked again. Keep it or pull it?
 12. **Say so?** Should pages drafted with a model's help say that on the page?
@@ -27,6 +28,12 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
 14. **Refused sites:** aps.org and aas.org (bot checks) and astrobites.org (bot check) refused the
     fetch client tonight, which is final for the client. Which of their student pages should be
     linked? The Astrobites REU link on the list stays as it was (http, unverified).
+
+## From 2026-12-09
+
+15. **The three guides are live as first versions** (Is It for Me, The Season, Letters), at your word.
+    Their open questions, the first-person sentences that are not your words (for you to approve or
+    cut), and one unfilled story slot are in the git-ignored `_notes/advice/draft-r2-open-questions.md`.
 
 ## Writing (yours, no model drafts it unless you say)
 

@@ -66,9 +66,10 @@ undergrad/                Undergrad Support (named 2026-12-08, was opportunities
     index.qmd             the list page, one listing over programs.yml
     glossary.qmd          28 terms, live since 2026-12-08 as a rough draft, drafted and checked
                           from _notes/advice/facts.md (card ids in HTML comments)
-    is-it-for-me.qmd ...  eight more guides (order: sets the sequence, no numbers in the URLs),
-                          placeholders since 2026-12-07, noindex: topics only, written later
-                          from Saxon's answers or from the drafts he reviews
+    is-it-for-me.qmd ...  eight guides (order: sets the sequence, no numbers in the URLs). Three
+                          are live since 2026-12-09 as first versions: is-it-for-me, season,
+                          letters (his edited drafts, rewritten and checked). The other five are
+                          placeholders, noindex: topics only, written later the same way
   grad-school/            graduate school help: a "work in progress" placeholder with topics
 
 scripts/

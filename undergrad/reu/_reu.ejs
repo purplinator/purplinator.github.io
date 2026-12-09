@@ -133,7 +133,6 @@ var LABELS = {
   filterPosted: "Show only posted deadlines",
   // The month links under the summary.
   jumpLabel: "Jump to a month",
-  // Under the summary. startLink is the part of the sentence that links.
   // The box above the filters, for a student who has never applied. Each fact
   // rests on a card in _notes/advice/facts.md: A13, E1 (as fixed), A11 (as fixed).
   startTitle: "New to summer research?",
@@ -142,9 +141,9 @@ var LABELS = {
     "NSF REU sites must recruit at least half of their students from schools where research opportunities are limited, two-year colleges included.",
     "NSF REU students receive a stipend, and in many cases help with housing, meals and travel."
   ],
-  startHere: "The glossary explains the words used on this page.",
-  startLink: "glossary",
-  startUrl: "glossary.html",
+  // startLinks: each [words, page] turns the first match of words in startHere into a link.
+  startHere: "New here? Start with the guide Is a Summer Research Program for Me? The glossary explains the words used on this page.",
+  startLinks: [["Is a Summer Research Program for Me?", "is-it-for-me.html"], ["glossary", "glossary.html"]],
   legendTitle: "How to read this list",
   // Under "Other lists". creditLink is the part of the sentence that links.
   credit: "This list was inspired by Juan Cabanela's REU list (Minnesota State University Moorhead, last updated February 2023), now offline.",
@@ -515,9 +514,17 @@ if (anyExpected) legendLines.push(LABELS.legendExpected);
 if (anyArchived) legendLines.push(LABELS.legendArchive);
 
 var creditText = esc(LABELS.credit), creditLink = esc(LABELS.creditLink);
-var startHtml = LABELS.startHere.indexOf(LABELS.startLink) >= 0
-  ? esc(LABELS.startHere).replace(esc(LABELS.startLink), '<a href="' + esc(LABELS.startUrl) + '">' + esc(LABELS.startLink) + '</a>')
-  : esc(LABELS.startHere);
+// Each link's words become a token first, so a later link's words can never
+// match inside an earlier link's markup, and words missing from startHere
+// stop the render instead of dropping the link without a word.
+var startHtml = esc(LABELS.startHere);
+var startAnchors = LABELS.startLinks.map(function (l, i) {
+  var words = esc(l[0]);
+  if (startHtml.indexOf(words) < 0) throw new Error("_reu.ejs: startLinks words not in startHere: " + l[0]);
+  startHtml = startHtml.replace(words, "@@start" + i + "@@");
+  return '<a href="' + esc(l[1]) + '">' + words + '</a>';
+});
+startHtml = startHtml.replace(/@@start(\d+)@@/g, function (m, i) { return startAnchors[+i]; });
 var creditHtml = creditText.indexOf(creditLink) >= 0 && creditLink
   ? creditText.replace(creditLink, '<a href="' + esc(LABELS.creditUrl) + '">' + creditLink + '</a>')
   : '<a href="' + esc(LABELS.creditUrl) + '">' + creditText + '</a>';

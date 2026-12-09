@@ -159,6 +159,15 @@ website:
           href: undergrad/index.qmd
         - text: "Summer Research Programs"
           href: undergrad/reu/index.qmd
+        # The guides that are written. Add each one here when it goes live.
+        - section: "Guides"
+          contents:
+            - text: "Is a Summer Research Program for Me?"
+              href: undergrad/reu/is-it-for-me.qmd
+            - text: "The Application Season"
+              href: undergrad/reu/season.qmd
+            - text: "Letters of Recommendation"
+              href: undergrad/reu/letters.qmd
         - text: "Glossary"
           href: undergrad/reu/glossary.qmd
         - text: "Graduate School (work in progress)"

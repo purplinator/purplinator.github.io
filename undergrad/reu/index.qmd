@@ -34,12 +34,12 @@ listing:
 
 ## Guides for applicants {#guides}
 
-- [Is a Summer Research Program for Me?](is-it-for-me.qmd) (coming soon)
+- [Is a Summer Research Program for Me?](is-it-for-me.qmd)
 - [How to Look for Programs](finding-programs.qmd) (coming soon)
 - [How Many Programs to Apply To](how-many.qmd) (coming soon)
-- [The Application Season, Month by Month](season.qmd) (coming soon)
+- [The Application Season, Month by Month](season.qmd)
 - [What an Application Contains](application.qmd) (coming soon)
 - [Personal Statements](personal-statements.qmd) (coming soon)
-- [Letters of Recommendation](letters.qmd) (coming soon)
+- [Letters of Recommendation](letters.qmd)
 - [After You Apply](after-you-apply.qmd) (coming soon)
 - [Glossary](glossary.qmd)

@@ -1,27 +1,192 @@
 ---
 title: "Letters of Recommendation"
-description: "Whom to ask for letters, and when."
+description: "Who to ask for letters, how to ask, what to send them, and how to check that every letter arrived."
 order: 7
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/reu/letters.html
-# PLACEHOLDER: kept out of search until the page is written. Delete these
-# three lines (and this comment) then.
-search: false
-header-includes: |
-  <meta name="robots" content="noindex">
+# Published 2026-12-09 with Saxon's go-ahead: the writer seat's version 2, built from his own edited draft
+# and checked by an editor, a fact check, a section review and a cold read. The card ids in the comments
+# point to undergrad/_notes/advice/facts.md. Unfilled story slots and his open questions are in the
+# git-ignored undergrad/_notes/advice/draft-r2-open-questions.md.
 ---
 
-::: {.callout-note title="Coming soon"}
-This guide is being written. Until it is ready, start with the [list of summer research
-programs](index.qmd), the [glossary](glossary.qmd) and NSF's
-[REU page for students](https://www.nsf.gov/funding/initiatives/reu/students). The other guides
-are listed [at the end of the list](index.qmd#guides).
+::: {.callout-warning title="First version"}
+This guide is new and will be revised. Each program's own page is the authority for every date and requirement.
 :::
 
-## What this guide will cover
+This is the third of three guides to summer research programs. It is for students asking for
+[letters of recommendation](glossary.qmd#letter-of-recommendation) for the first time, and for students who
+have no [research mentor](glossary.qmd#research-mentor) to ask. In my view, professors and mentors are
+expected to write letters of recommendation as part of the job. Do not be afraid to ask for one when you need
+it.
 
-- Whom to ask
-- When to ask
-- What to send your letter writers
-- Letters for many programs
+::: {.callout-tip title="In short"}
+- Ask people who have taught you and seen your work. If you have no research mentor, your instructors are
+  the people to ask.
+- Ask before winter break, and at least a month before your first deadline. If a deadline is closer than
+  that, [ask this week anyway](#late).
+- Send each writer a spreadsheet with your programs, their deadlines, and how each letter is sent.
+- Check that every letter arrived, and follow up politely if one has not.
+- Thank your writers, and tell them where you end up.
+:::
+
+## Who should I ask?
+
+A letter of recommendation is a letter about you from someone who knows your work. Programs also call it a
+reference letter or a letter of support, and most applications ask for them. <!-- A19, C7, E17 -->
+
+Ask people who have seen your work and can say something specific about it. Anyone who has taught you a
+college science or math course is a reasonable choice, including adjunct (part-time) instructors and
+community college instructors. An instructor can say how you did on the hardest problems in their class and
+whether you kept at them. A graduate student who ran your lab section, or a supervisor at a job, can speak to
+how you work too. A famous name who barely knows you helps less than any of these.
+
+A research mentor, often called a research advisor, is the scientist who guides a student's research. If you
+do not have one yet, letters from your instructors are normal for a first application, because many programs
+are looking for students who have not had the chance to do research. <!-- A15, E1, E13 -->
+[Is a Summer Research Program for Me?](is-it-for-me.qmd) says more about that.
+
+Some programs say who they want. UC Santa Barbara's physics Research Experiences for Undergraduates
+([REU](glossary.qmd#reu)) program asks for letters "preferably from Physics, and/or Math/Science faculty at
+your institution." <!-- E17 --> Faculty are your school's professors and other instructors, adjuncts
+included. A graduate student who teaches your lab section is still a student, not faculty. When a program asks
+for faculty, ask faculty first.
+
+How many do you need? Many program pages say, and two is a common number.
+<!-- E17, B6, C7, C16: every carded example asks for two or "at least two". Not a count. --> Write the number
+down, and if a page does not say, ask the program's contact. <!-- E17 --> If you can, line up one more writer
+than most of your programs ask for, in case someone gets sick or busy.
+
+::: {.callout-important title="My Letter Writers" icon="false"}
+I had three letter writers ready for me. One was my research advisor at Utah Valley University (UVU), another
+was essentially my mentor in the department, and the third was the former head of the department, who taught
+a few of my classes and showed that he held me in high regard.
+:::
+
+## What if no one knows my work well yet?
+
+- **If an instructor knows you only a little.** Ask anyway. Choose the course where you did your best work,
+  offer a short meeting, and [send them your spreadsheet](#what-to-send) with a few lines on your work in
+  their class.
+- **If your deadlines are months away.** Go to office hours, the times an instructor sets aside each week for
+  students to drop in. If office hours clash with your job or classes, ask for a short meeting at another
+  time, or email a question about the material.
+- **If you transferred from a community college.** Your instructors there may still write for you. Check
+  first whether a program asks for faculty at your current school. <!-- E17 -->
+
+## When and how should I ask?
+
+Ask before your school's winter break, and at least a month before your first deadline, because your writers
+may be away over the break. If a deadline falls in early January, ask in November.
+<!-- C8, C17: SULI and CCI close January 6, 2027 -->
+[The Application Season, Month by Month](season.qmd) has the rest of the calendar. If a deadline is
+already closer than a month, see [What if my deadline is close?](#late)
+
+Ask each writer before you enter their name in any application system, such as the National Science
+Foundation's (NSF) Education and Training Application ([ETAP](glossary.qmd#etap)), so the first they hear of
+it is from you. Ask in person or by email. A good request covers four things:
+
+1. Who you are, and which class you took with them and when.
+2. What you are applying to, and about how many programs. Your list does not have to be final.
+3. Your first deadline.
+4. The question itself: can they write you a strong letter?
+
+The word "strong" gives the writer an easy way to tell you if they cannot write a good one.
+
+::: {.callout-note title="An example request (the names and details are invented)" icon="false"}
+Dear Dr. Patel,
+
+I am Jordan Lee, and I took your Physics 2 class last spring. My lab report on damped pendulums was the
+hardest work I did that semester. I am applying to eight summer research programs in physics, and my first
+deadline is January 15. Would you be able to write me a strong letter of recommendation? If so, I will send
+you a spreadsheet with each program, its deadline, and how to send the letter, along with a draft of my
+statement. I am happy to meet if that would help.
+
+Thank you,\
+Jordan Lee
+:::
+
+## What if my deadline is close? {#late}
+
+Ask this week anyway. A month of notice is the goal, and a writer who cannot work with less can tell you
+so. Make a short-notice request easy to say yes to:
+
+- Put the deadline in your first lines, and say that you know it is close.
+- Send your spreadsheet and the rest with the request, not after.
+- Ask one more person than you need, in case someone cannot.
+
+If a writer cannot make your first deadline, ask whether they can make your later ones.
+[Is it too late to start?](season.qmd#late) in The Application Season has the rest of a late start.
+
+## What if they say no?
+
+A no often means the writer has not seen enough of your work to say much. Do not take it as a judgment of
+you. Thank them, and ask someone else if you can. If you have no one else, ask what would help them write a
+fuller letter, and [send them your spreadsheet](#what-to-send) and the rest.
+
+## What should I send my letter writers? {#what-to-send}
+
+Send each writer a copy of your spreadsheet, the one [The Application Season](season.qmd#sep-oct)
+starts in September, with only the columns they need. None of it has to be ready before you ask. Send it soon
+after a writer says yes, or with the request if your deadline is close.
+
+::: {.callout-important title="My Spreadsheet" icon="false"}
+I sent my writers a spreadsheet with the list of programs I was applying to, the deadline for each, and any
+specific instructions from the programs for them. I also included checkboxes so they could track which ones
+they had completed.
+:::
+
+Here is the top of one, with invented programs:
+
+| Program, deadline | How the letter is sent | Submitted? |
+|---|---|---|
+| Example State physics REU, Feb. 1 | Through ETAP, after I enter your name and email | Not yet |
+| Example Observatory program, Feb. 15 | By email, to the address the program gives | Not yet |
+
+With the spreadsheet, send:
+
+- A draft of your [statement](glossary.qmd#personal-statement), so they know what you want to do.
+- Your [resume](glossary.qmd#cv), or a short list of your jobs, activities, and skills. Jobs outside science
+  count.
+- Your [transcript](glossary.qmd#transcript), or a list of your courses with grades.
+- A few lines on what you did in their class or lab, such as a project or a problem you worked hard on.
+
+## How do I know each letter arrived? {#arrived}
+
+Programs collect letters in different ways, so a writer may have to submit your letter once for each program.
+<!-- B6, B7, C16 --> Read each program's instructions, and check each application on its own.
+
+- **Through ETAP.** At programs that collect letters through ETAP, you enter each writer's name and email
+  address, and the writer submits the letter there. <!-- B1, B6 --> One program, the University of
+  Rochester's physics REU, tells applicants, "You should receive an email from NSF ETAP when a reference has
+  been submitted." <!-- B6 -->
+- **By email.** Some programs that do not use ETAP ask you to have each writer email the letter to the
+  program. The University of Maryland's TREND program says it "will not send out requests for letters of
+  recommendation," so the asking is up to you. <!-- B7 --> Put the address in your spreadsheet, and ask your
+  writer to tell you when they send it.
+- **Through the program's own system.** The Department of Energy's Community College Internships
+  ([CCI](glossary.qmd#cci)) take letters, like every other part of the application, only through their
+  online system, and accept nothing mailed or emailed. <!-- C16 --> Look for a status page in the
+  application, or ask your writer to tell you when they submit.
+
+A week before each deadline is a good time to check, and to mark in your own spreadsheet the letters that
+have arrived.
+
+::: {.callout-important title="My Advice on Following Up" icon="false"}
+Remember, professors are very busy, and many of them are terrible at keeping up with emails, so follow up
+politely if you haven't received confirmation that a letter has been submitted. I think students often forget
+that every professor was once a student perpetually behind on everything, and getting a PhD and tenure doesn't
+magically get them caught up with everything.
+:::
+
+Thank each writer once your applications are in, and when you hear back, tell them where you end up.
+
+## Where to go next
+
+- Next step: [January and February](season.qmd#jan-feb) in The Application Season, Month by Month,
+  for submitting early and checking your letters. The same guide has how my own season went.
+- [Is a Summer Research Program for Me?](is-it-for-me.qmd), with my own path to one.
+- [Personal Statements](personal-statements.qmd) (coming soon).
+- The [glossary](glossary.qmd), and the [list of summer research programs](index.qmd) with each program's
+  deadline.

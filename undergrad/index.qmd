@@ -1,7 +1,7 @@
 ---
 title: "Undergrad Support"
 subtitle: "Resources for undergraduates in physics and astronomy"
-description: "Summer research programs in physics and astronomy, and graduate school help in progress."
+description: "Summer research programs in physics and astronomy, guides to applying, and graduate school help in progress."
 # The address this section had before 2026-12-08.
 aliases:
   - /opportunities/index.html
@@ -13,7 +13,7 @@ aliases:
 ```{=html}
 <!-- Doors by situation (advisor's launch plan, 2026-12-08). Each opens on
      something that exists: the list, the list with an eligibility filter on
-     (#noncitizens, #community-college), the glossary, the grad placeholder. -->
+     (#noncitizens, #community-college), the first guide, the grad placeholder. -->
 <div class="sx-cards">
 <a class="sx-card" href="reu/index.html">
   <div class="sx-card__icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></div>
@@ -26,14 +26,15 @@ aliases:
   <span class="sx-card__more">See the list</span>
 </a>
 
-<a class="sx-card" href="reu/glossary.html">
+<a class="sx-card" href="reu/is-it-for-me.html">
   <div class="sx-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div>
   <h2 class="sx-card__title no-anchor">New to Summer Research?</h2>
   <p class="sx-card__text">
     Some programs say outright that you do not need research experience.
-    Start with plain definitions of the words programs use.
+    Start with the first guide: what these programs are, who they are for,
+    and who can apply.
   </p>
-  <span class="sx-card__more">Read the glossary</span>
+  <span class="sx-card__more">Is a Summer Research Program for Me?</span>
 </a>
 
 <a class="sx-card" href="reu/index.html#noncitizens">

@@ -41,3 +41,7 @@ __pycache__/
 # he has reviewed them (2026-12-08). The fact cards and checks beside them are
 # committed: they are the sources of the live glossary.
 /undergrad/_notes/advice/draft-*.md
+
+# Local preview pages made from those drafts by scripts/preview_drafts.py.
+# Never force-add them: the build would publish them.
+/undergrad/reu/draft-*.qmd

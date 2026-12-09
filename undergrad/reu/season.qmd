@@ -1,26 +1,225 @@
 ---
 title: "The Application Season, Month by Month"
-description: "When applications open, close and hear back."
+description: "What to do each month from September to May, and where to start if you are late."
 order: 4
 # The address this page had before 2026-12-08.
 aliases:
   - /opportunities/reu/season.html
-# PLACEHOLDER: kept out of search until the page is written. Delete these
-# three lines (and this comment) then.
-search: false
-header-includes: |
-  <meta name="robots" content="noindex">
+# Published 2026-12-09 with Saxon's go-ahead: the writer seat's version 2, built from his own edited draft
+# and checked by an editor, a fact check, a section review and a cold read. The card ids in the comments
+# point to undergrad/_notes/advice/facts.md. Unfilled story slots and his open questions are in the
+# git-ignored undergrad/_notes/advice/draft-r2-open-questions.md.
 ---
 
-::: {.callout-note title="Coming soon"}
-This guide is being written. Until it is ready, start with the [list of summer research
-programs](index.qmd), the [glossary](glossary.qmd) and NSF's
-[REU page for students](https://www.nsf.gov/funding/initiatives/reu/students). The other guides
-are listed [at the end of the list](index.qmd#guides).
+::: {.callout-warning title="First version"}
+This guide is new and will be revised. Each program's own page is the authority for every date and requirement.
 :::
 
-## What this guide will cover
+This is the second of three guides, after [Is a Summer Research Program for Me?](is-it-for-me.qmd)
+and before [Letters of Recommendation](letters.qmd). It is for anyone applying to a summer
+research program for the coming summer, whether you start in September or are reading this in January. The
+application season runs from the fall into the spring, across two calendar years. Here it is month by
+month, with a section for starting late. My own season did not keep to this calendar, and that story is
+[near the end](#no-or-nothing).
 
-- Fall: getting ready
-- Winter: deadlines
-- Spring: offers and decisions
+::: {.callout-tip title="In short"}
+- Most deadlines fall in January and February. If you are starting in December or January, you still have
+  time: [start here](#late).
+- Ask for letters of recommendation in November, or right away if November has passed.
+- Keep one spreadsheet of your programs, with each deadline, its time zone, and how it collects letters.
+- Submit a day or two early, and check that every letter arrived.
+- First offers from most [REU](glossary.qmd#reu) programs come in early March, and some come much later.
+  A no is not a reflection of you. <!-- E14, E15, E16 -->
+:::
+
+| When | What to do | Programs closing |
+|---|---|---|
+| [September and October](#sep-oct) | Choose programs, start your spreadsheet | 1 |
+| [November](#november) | Ask for letters, start your statement | 0 |
+| [December](#december) | Finish anything due in early January | 2 |
+| [January](#jan-feb) | Submit early, check your letters | 34 |
+| [February](#jan-feb) | The same, in the busiest month | 63 |
+| [March](#march) | Answer your offers | 15 |
+| [April and May](#other-terms) | Last deadlines, other terms | 2 |
+
+Counts are programs on the [list of summer research programs](index.qmd) closing that month, expected
+dates included, as of December 8, 2026. Another 41 have no date yet. The September one is in Chile and
+runs from January to March.
+<!-- counts, programs.yml noirlab-chile -->
+
+## Is it too late to start? {#late}
+
+No. If you are reading this in December or January, most deadlines are still ahead of you, as the table
+shows. The fall's work has to fit into a few weeks, so take it in this order.
+
+1. **Check what you can apply to.** If you are at a community college, or are not a U.S. citizen or
+   permanent resident, open the list with its [community college](index.qmd#community-college) or
+   [citizenship](index.qmd#noncitizens) filter. The first guide says
+   [who can apply](is-it-for-me.qmd#who-can-apply).
+2. **If it is still December, look at SULI and CCI first.** These two Department of Energy internships
+   close on January 6. They take U.S. citizens and permanent residents, and CCI is for community college
+   students. The [December box](#december) has the rest. <!-- C5, C8, C12, C14, C17 -->
+3. **Ask for letters right away.** Someone else writes them, and they need time.
+   [Letters of Recommendation](letters.qmd#late) says what to do when a deadline is close.
+4. **Choose a short list**, starting with programs that close in February or March, and start your
+   [spreadsheet](#sep-oct).
+5. **Start your [statement](glossary.qmd#personal-statement)**, the short essay about you and why you want
+   to do research, and find out how to get your [transcript](glossary.qmd#transcript).
+
+The month sections below explain each step.
+
+## September and October: choose your programs {#sep-oct}
+
+Choose your programs first. Every later step depends on that list.
+
+Start with the [list](index.qmd). It sorts programs by deadline month, and each entry links to the
+program's own page, which has the final word on its rules. Its Field menu narrows the list to one area of
+research, and its [community college](index.qmd#community-college) and
+[citizenship](index.qmd#noncitizens) filters set it for your situation. <!-- LABELS, glossary #filters -->
+
+The National Science Foundation (NSF) says its Research Experiences for Undergraduates
+([REU](glossary.qmd#reu)) programs often ask for a [resume](glossary.qmd#cv), a
+[statement of interest](glossary.qmd#personal-statement), a [transcript](glossary.qmd#transcript), and
+[letters of recommendation](glossary.qmd#letter-of-recommendation). <!-- A19 -->
+
+Keep one spreadsheet as you go, with a row for each program. I sent one to my own letter writers
+([My Spreadsheet](letters.qmd#what-to-send)). For each program, write down:
+
+- its deadline, with the time of day and the time zone
+- how it takes applications: on its own form, or on ETAP, an application website NSF runs for the programs
+  it funds, which the list marks "Apply on ETAP" <!-- B1, B5, LABELS -->
+- how it collects letters
+- any limit on year in school, citizenship, community college students, or GPA
+
+Your letter writers need only each program, its deadline, and how the letter is sent.
+[Letters of Recommendation](letters.qmd#what-to-send) shows what else to send them.
+
+If a program has not posted this year's date, the list shows its most recent deadline moved to this year
+and marks it "[Expected](glossary.qmd#expected)". Programs often keep the same date, but check the
+program's page again in a few weeks. <!-- LABELS --> For the 41 programs with no date at all, email the
+contact on the program's page and ask when applications open. <!-- counts -->
+
+By the end of October:
+
+- A first list of programs.
+- Your spreadsheet, with a row for each.
+- Any December deadline marked.
+
+## November: ask for letters and start your statement {#november}
+
+Ask your letter writers this month. The first deadlines come in December and early January, and your
+writers need time. <!-- counts, C8, C17 --> Whom to ask and what to send them are in
+[Letters of Recommendation](letters.qmd).
+
+Find out how to get your [transcript](glossary.qmd#transcript), the record of your courses and grades. An
+unofficial copy, one you download yourself, is enough for some programs. Check each program's page before
+you order an official one from your school, and note how recent the copy must be. <!-- C10, E17 -->
+
+By the end of November:
+
+- Every letter writer asked, with your spreadsheet sent to each.
+- A way to get your transcript.
+- A first draft of your [statement](glossary.qmd#personal-statement).
+
+## December: finish anything due in early January {#december}
+
+Two Department of Energy (DOE) internships, in the box below, close in early January. <!-- C8, C17 -->
+Treat any deadline in the first half of January as a December deadline. Your letter writers may be away
+over the winter break.
+
+::: {.callout-note title="SULI, CCI and NASA: the federal internships"}
+DOE runs the Science Undergraduate Laboratory Internships ([SULI](glossary.qmd#suli)) and the Community
+College Internships ([CCI](glossary.qmd#cci)) at its labs. NASA runs the Office of STEM Engagement
+([OSTEM](glossary.qmd#nasa)) internships. <!-- C1, C11, D1 -->
+
+| Internship | Summer 2027 deadline |
+|---|---|
+| SULI and CCI | January 6, 5 PM Eastern |
+| NASA OSTEM | March 1, 11:59 PM Eastern |
+
+<!-- C8, C17, D4 -->
+
+- SULI and CCI take U.S. citizens and permanent residents, and CCI is for community college students.
+  NASA's OSTEM internships take U.S. citizens only. <!-- C5, C12, C14, D5 --> The rest of who can apply,
+  GPA included, is on [Is a Summer Research Program for Me?](is-it-for-me.qmd#community-college).
+- SULI and CCI take an unofficial transcript, but black out any Social Security number and full date of
+  birth first. <!-- C10 -->
+- SULI considers only complete applications submitted by the deadline, letters included. <!-- C7 -->
+- One NASA profile covers several internships, and NASA encourages applying to more than one. <!-- D8 -->
+:::
+
+By the end of December:
+
+- Everything due in the first half of January submitted, or ready to submit.
+- Each letter writer reminded, before the break, of any January deadline.
+
+## January and February: submit early and check your letters {#jan-feb}
+
+Most deadlines on the list fall in these two months, and NSF says most REU programs set their deadlines
+between January and March. <!-- counts, A18 -->
+
+Many deadlines come with a time of day and a time zone, and the list shows only the date.
+<!-- C8, D4, LABELS --> Read the time on the program's page and change it to your own zone. SULI's 5 PM
+Eastern deadline, for example, is 4 PM Central and 2 PM Pacific. <!-- C8 -->
+
+Submit a day or two early. If an upload fails, you still have a day to fix it. Then make sure every letter
+arrived. [Letters of Recommendation](letters.qmd#arrived) says how to check.
+
+## March: answer your offers {#march}
+
+An [offer](glossary.qmd#offer) is a program's invitation to join it for the summer, with a date to reply
+by. The first offers from physics and astronomy REU programs tend to arrive in early March, and some
+astronomy programs have agreed not to send any before about March 1. <!-- E14, E15, E16 --> Some programs
+send offers in rounds, so a program that has not answered you by the end of March may still make you an
+offer. <!-- E14 --> Mine came much later than March, and that story is [below](#no-or-nothing).
+
+What if you hold one offer and are waiting on another? Several physics REU programs say their directors
+agreed on a [common reply date](glossary.qmd#common-reply-date), one shared deadline in early to mid March
+to accept or decline first-round offers at programs in the United States. <!-- E14 --> Some of those pages
+add that you do not have to decide before it. <!-- E14 note, read on seven saved pages -->
+If a physics program asks you to answer sooner, read its page or email the program and ask whether the
+shared date applies. Other programs set their own dates, and every date moves from year to year, so check
+the reply date on each offer. <!-- E16 -->
+
+Once you accept an offer, telling the other programs that you are withdrawing lets the spot go to another
+student.
+
+## What if I get a no, or hear nothing? {#no-or-nothing}
+
+A typical REU takes around 10 students for the summer. <!-- A2 --> Here is what my own season looked like.
+How I got to that season is on [Is a Summer Research Program for Me?](is-it-for-me.qmd).
+
+::: {.callout-important title="My Application Season" icon="false"}
+I submitted 25 REU applications leading up to the summer of 2022. For most of them, I got a no or never
+heard back. The University of Michigan Physics REU sent me an offer very late (I think it was almost May),
+because they were very far behind in their process that year. I ended up being contacted by another
+university about a spot, and I also know that I was on a shortlist for a few of the programs that said
+no.
+
+Peers of mine at the REU actually sent emails asking about their applications, because it was so late in
+the cycle, and they ended up getting offers.
+
+I'd say that students typically applied to 5 to 10 REUs and usually only got into one or two. A no is not
+a reflection of you. It's a reflection of the large number of applications that programs receive for only
+a few spots, and of how they are trying to match up specific applicants with specific projects.
+:::
+
+If you have heard nothing, you can write to the contact on the program's page and ask when you will hear
+back. As the first guide says,
+[writing to a program with a question is normal](is-it-for-me.qmd#first-generation).
+
+## What if summer does not work out? {#other-terms}
+
+Two programs on the list still close in April or May. <!-- counts --> NASA's OSTEM internships also run in
+the fall, and the fall 2027 deadline is May 24. <!-- D2, D4 --> SULI and CCI have fall and spring terms
+too, so check DOE's pages for those deadlines. <!-- C1, C11 --> A semester away can affect your classes,
+your job, and your financial aid. To start research at your own school in the meantime, see
+[How else can I start research?](is-it-for-me.qmd#other-ways) on the first guide.
+
+## Where to go next {#next}
+
+Next, [Letters of Recommendation](letters.qmd): whom to ask, and what to send them.
+
+- The [list of summer research programs](index.qmd)
+- The [glossary](glossary.qmd)
+- Back to [Is a Summer Research Program for Me?](is-it-for-me.qmd)
