@@ -45,6 +45,9 @@ project:
   # the repository's Pages settings would be undone by the next publish.
   resources:
     - CNAME
+    # Self-hosted fonts (assets/fonts/fonts.css): the font files and their licenses.
+    - assets/fonts/*.woff2
+    - assets/fonts/LICENSE-*.txt
 
 website:
   title: "Saxon Stockton"
@@ -198,7 +201,10 @@ format:
     # pick Light or Dark instead in the navbar's Display panel
     # (assets/display-settings.html), and that choice is remembered.
     respect-user-color-scheme: true
-    css: styles.css
+    css:
+      # The site's fonts, served from here rather than Google Fonts.
+      - assets/fonts/fonts.css
+      - styles.css
     toc: true
     toc-depth: 3
     toc-title: "On this page"

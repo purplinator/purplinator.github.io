@@ -7,7 +7,10 @@
 // is the version they get when they hit the toggle in the navbar.
 // ---------------------------------------------------------------------------
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+// The three fonts are served from this site (assets/fonts/fonts.css), not from
+// Google Fonts, so no visitor's IP address goes to Google (2026-12-10).
+// Cosmo would also import Source Sans Pro from Google, which nothing uses.
+$web-font-path: false;
 
 $font-family-sans-serif: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !default;
 $font-family-monospace:  "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace !default;
