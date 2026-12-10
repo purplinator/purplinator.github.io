@@ -1311,14 +1311,14 @@ body.quarto-dark .sx-display__switch input:checked + .sx-display__track::after {
 }
 .sx-display__choice input:focus-visible { outline: none; }
 
-/* Extra reading spacing. The values are the ones WCAG 1.4.12 uses to test
-   that a page survives a reader's own spacing, eased a little for letters:
-   letters +0.06em, words +0.16em, lines 1.9, and more room after paragraphs.
-   The dyslexia style guides recommend it. It is off by default because it
-   makes every page longer. */
+/* Extra reading spacing, eased from the values WCAG 1.4.12 uses to test that
+   a page survives a reader's own spacing: letters +0.06em, words +0.12em
+   (0.16em looked a little too wide, Saxon 2026-12-10), lines 1.9, and more
+   room after paragraphs. The dyslexia style guides recommend it. It is off by
+   default because it makes every page longer. */
 html[data-sx-spacing="wide"] body {
   letter-spacing: 0.06em;
-  word-spacing: 0.16em;
+  word-spacing: 0.12em;
 }
 html[data-sx-spacing="wide"] main p,
 html[data-sx-spacing="wide"] main li,
