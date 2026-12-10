@@ -68,8 +68,10 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
 ## Settled
 
 - pfetch's certificates and the Gemini seat's long results (items 16 and 17 of 2026-12-09): fixed that night
-  at Saxon's word. pfetch adds certifi (installed into its Python) and the macOS root store, and the seat's
-  two tools answer in parts of about 6,000 characters (`collab/pfetch_mcp.py` 1.2).
+  at Saxon's word, after a review. pfetch checks certificates with certifi (installed into its Python), or
+  the macOS root store if certifi is missing, and the seat's two tools answer in parts of 5,000 characters
+  (`collab/pfetch_mcp.py` 1.2, TCU commit ab50e1f, not pushed: TCU main is ahead of GitHub by other
+  sessions' commits too).
 
 - Expected dates sit in the month timeline (Saxon, 2026-12-07).
 - The Internet Archive cap is 60 a day, the default (Saxon, 2026-12-07, raised by the lead at his word).
