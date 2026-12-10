@@ -1,0 +1,236 @@
+<!-- Screen reader and keyboard repairs to the markup Quarto generates (added
+     2026-12-10, after an axe-core audit of every page and a read of each
+     page's accessibility tree). Each repair is small, does nothing when its
+     target is missing, and can run more than once: it runs when the page is
+     parsed, again when it has loaded, and again after anything the page adds
+     later (live Python editors, listing cards, MathJax).
+
+     What a screen reader got before, and what it gets now:
+       1. Landmarks. Four unnamed "navigation" regions, a second "banner" (the
+          purple title block) and, on the home page, no "main". Each region
+          now has a name, the purple banner is a region named by the page
+          title, and the home page content is the main region.
+       2. Headings. Every heading ended in the word "Anchor" (the link icon
+          AnchorJS puts inside it). Those icons are now hidden from screen
+          readers and from Tab; the "On this page" box links to every section.
+       3. Sidebar. The arrows that open a group of pages were announced as
+          navigation regions and could not be reached with Tab. They are now
+          buttons named after their group ("Lab Help pages, collapsed").
+       4. Collapsed callouts. Their headers opened only with a mouse. They are
+          now buttons that open with Enter or Space.
+       5. Icons. Bootstrap icon glyphs were read as stray characters. They are
+          hidden; links that are only an icon get a name.
+       6. Small things: the menu button claimed to be a menu, the logo and the
+          site name were two links home, "Back to top" was not reachable by
+          Tab, previous and next links did not say which was which, listing
+          cards skipped heading levels, live code editors had no name, and wide
+          code blocks could not be scrolled from the keyboard.
+     The skip link is in assets/skip-link.html. Styles: styles.css, section 22. -->
+<script>
+(function () {
+  'use strict';
+  var ICON_NAMES = { 'bi-github': 'GitHub', 'bi-envelope': 'Email', 'bi-linkedin': 'LinkedIn',
+                     'bi-mastodon': 'Mastodon', 'bi-rss': 'RSS feed' };
+
+  function each(sel, fn, root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn);
+  }
+  function text(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function label(el, name) { if (el && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) el.setAttribute('aria-label', name); }
+  function hiddenSpan(t) {
+    var s = document.createElement('span');
+    s.className = 'visually-hidden';
+    s.textContent = t;
+    return s;
+  }
+  // Something that is not a button or a link, made to act like a button.
+  function buttonize(el) {
+    if (el.dataset.sxButton) return;
+    el.dataset.sxButton = '1';
+    el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
+  function landmarks() {
+    label(document.querySelector('#quarto-header nav.navbar'), 'Site');
+    var sidebar = document.getElementById('quarto-sidebar');
+    if (sidebar) {
+      var section = document.querySelector('#quarto-header .nav-link.active');
+      label(sidebar, (text(section) || 'Section') + ' pages');
+    }
+    var toc = document.getElementById('TOC');
+    if (toc && document.getElementById('toc-title') && !toc.hasAttribute('aria-labelledby')) {
+      toc.setAttribute('aria-labelledby', 'toc-title');
+    }
+    label(document.querySelector('nav.page-navigation'), 'Previous and next page');
+    // The phones-only bar under the navbar: it holds the sidebar button and the
+    // breadcrumbs (a named navigation of their own), so it needs no landmark.
+    var secondary = document.querySelector('nav.quarto-secondary-nav');
+    if (secondary) secondary.setAttribute('role', 'none');
+    // The wide filler link in that bar repeats the sidebar button for mouse users.
+    each('nav.quarto-secondary-nav a.flex-grow-1[role="navigation"]', function (a) {
+      a.removeAttribute('role');
+      a.removeAttribute('aria-label');
+      a.setAttribute('aria-hidden', 'true');
+    });
+    // The title block is a <header>, which screen readers report as a second
+    // site banner. Make it a region named by the page title instead.
+    // ARIA does not allow that role on a <header>, and Quarto's CSS needs the
+    // <header>, so the purple banner inside it takes the role.
+    var block = document.getElementById('title-block-header');
+    var h1 = block && block.querySelector('h1');
+    if (block) block.setAttribute('role', 'none');
+    var banner = h1 && h1.closest('.quarto-title-banner');
+    if (banner) {
+      if (!h1.id) h1.id = 'sx-page-title';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-labelledby', h1.id);
+    }
+    // The home page uses a custom layout with no <main>.
+    if (!document.querySelector('main, [role="main"]')) {
+      var content = document.getElementById('quarto-content');
+      if (content) content.setAttribute('role', 'main');
+    }
+  }
+
+  function headings() {
+    each('a.anchorjs-link', function (a) {
+      a.setAttribute('aria-hidden', 'true');
+      a.setAttribute('tabindex', '-1');
+    });
+    // Listing cards use <h5> whatever comes before them. Give each card title
+    // the level one below the heading above the listing.
+    each('.quarto-listing', function (listing) {
+      if (listing.dataset.sxLevels) return;
+      var all = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+      var above = 1;
+      for (var i = 0; i < all.length; i++) {
+        if (listing.contains(all[i])) break;
+        if (all[i].compareDocumentPosition(listing) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          above = parseInt(all[i].getAttribute('aria-level') || all[i].tagName.slice(1), 10);
+        }
+      }
+      var cards = listing.querySelectorAll('.listing-title');
+      if (!cards.length) return;
+      listing.dataset.sxLevels = '1';
+      each('.listing-title', function (h) { h.setAttribute('aria-level', String(Math.min(above + 1, 6))); }, listing);
+    });
+  }
+
+  function sidebarToggles() {
+    each('#quarto-sidebar .sidebar-item-toggle', function (t) {
+      var name = text(t.parentElement && t.parentElement.querySelector('.sidebar-link, .sidebar-item-text'));
+      if (t.getAttribute('role') === 'navigation') t.removeAttribute('role');
+      buttonize(t);
+      t.setAttribute('aria-label', (name || 'Section') + ' pages');
+    });
+  }
+
+  function callouts() {
+    each('.callout-header[data-bs-toggle="collapse"]', function (h) {
+      // Quarto names every one "Toggle callout"; its own title is the better name.
+      if (h.getAttribute('aria-label') === 'Toggle callout' && text(h)) h.removeAttribute('aria-label');
+      buttonize(h);
+    });
+  }
+
+  function icons() {
+    each('i.bi', function (i) {
+      if (i.hasAttribute('aria-label') || i.getAttribute('aria-hidden') === 'true') return;
+      var link = i.closest('a, button');
+      if (link && !text(link) && !link.getAttribute('aria-label') && !link.getAttribute('title')) {
+        Object.keys(ICON_NAMES).forEach(function (cls) {
+          if (i.classList.contains(cls)) link.setAttribute('aria-label', ICON_NAMES[cls]);
+        });
+      }
+      i.setAttribute('aria-hidden', 'true');
+      if (i.getAttribute('role') === 'img') i.removeAttribute('role');
+    });
+  }
+
+  function navbar() {
+    var burger = document.querySelector('.navbar-toggler');
+    if (burger) {
+      if (burger.getAttribute('role') === 'menu') burger.removeAttribute('role');
+      burger.setAttribute('aria-label', 'Menu');
+    }
+    // The logo and the site name are side by side and both go home: keep one.
+    each('a.navbar-brand-logo', function (a) {
+      var name = a.nextElementSibling;
+      if (!name || !name.matches('a.navbar-brand') || name.getAttribute('href') !== a.getAttribute('href')) return;
+      a.setAttribute('aria-hidden', 'true');
+      a.setAttribute('tabindex', '-1');
+      label(name, text(name) + ', home');
+    });
+  }
+
+  function pageNav() {
+    [['.nav-page-previous a', 'Previous page: '], ['.nav-page-next a', 'Next page: ']].forEach(function (p) {
+      each('nav.page-navigation ' + p[0], function (a) {
+        if (a.dataset.sxNamed) return;
+        a.dataset.sxNamed = '1';
+        a.setAttribute('aria-label', p[1] + (text(a.querySelector('.nav-page-text')) || a.getAttribute('aria-label') || ''));
+      });
+    });
+    var back = document.getElementById('quarto-back-to-top');
+    if (back && !back.dataset.sxButton) {
+      buttonize(back);
+      // From the keyboard, going back to the top should also move focus there,
+      // or the next Tab would jump straight back down.
+      back.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        var first = document.querySelector('.sx-skip-link');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+      });
+    }
+  }
+
+  function categories() {
+    each('.quarto-title-meta-contents .quarto-category, .quarto-categories .quarto-category', function (c) {
+      if (c.dataset.sxNamed) return;
+      c.dataset.sxNamed = '1';
+      c.insertBefore(hiddenSpan('Category: '), c.firstChild);
+    });
+  }
+
+  function code() {
+    var n = 0;
+    each('.cm-editor .cm-content[role="textbox"]', function (box) {
+      n += 1;
+      label(box, 'Python code editor ' + n);
+    });
+    // Code too wide for its box scrolls sideways; let the keyboard scroll it.
+    each('pre', function (pre) {
+      if (pre.closest('.cm-editor')) return;
+      if (pre.scrollWidth > pre.clientWidth + 1) pre.setAttribute('tabindex', '0');
+      else if (pre.getAttribute('tabindex') === '0') pre.removeAttribute('tabindex');
+    });
+  }
+
+  function run() {
+    [landmarks, headings, sidebarToggles, callouts, icons, navbar, pageNav, categories, code]
+      .forEach(function (fix) { try { fix(); } catch (e) { /* one failed repair leaves the others */ } });
+  }
+
+  var timer = null;
+  function later() {
+    clearTimeout(timer);
+    timer = setTimeout(run, 250);
+  }
+
+  // Quarto adds the heading anchors in its own DOMContentLoaded handler, which
+  // is registered after this one, so the first pass waits a tick.
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); });
+  window.addEventListener('load', run);
+  window.addEventListener('resize', later);
+  if (window.MutationObserver) {
+    new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>

@@ -194,6 +194,10 @@ format:
     theme:
       light: [cosmo, assets/theme-light.scss]
       dark: [cosmo, assets/theme-dark.scss]
+    # A first visit follows the device's light or dark setting. The reader can
+    # pick Light or Dark instead in the navbar's Display panel
+    # (assets/display-settings.html), and that choice is remembered.
+    respect-user-color-scheme: true
     css: styles.css
     toc: true
     toc-depth: 3
@@ -223,7 +227,10 @@ format:
     code-copy: true
     code-overflow: wrap
     code-block-border-left: true
-    highlight-style: atom-one
+    # a11y: the light and dark variants are built to reach WCAG contrast on
+    # their backgrounds. atom-one's comments and strings did not (2.4 to 3.8:1),
+    # and the live Python editors take their colours from the same theme.
+    highlight-style: a11y
     code-link: false
 
     # Math. MathJax 4 with the STIX Two Math font, whose weight and x-height sit
@@ -241,8 +248,11 @@ format:
     include-before-body:
       - assets/skip-link.html
     include-after-body:
-      # Adds the "wider spacing" toggle next to the dark-mode toggle.
-      - assets/spacing-toggle.html
+      # The navbar's "Display" button and panel: colors (light, dark, device)
+      # and extra reading spacing. It replaces Quarto's bare dark-mode icon.
+      - assets/display-settings.html
+      # Screen reader and keyboard repairs to Quarto's own markup.
+      - assets/a11y-fixes.html
       # A link to an REU glossary entry shows the entry in a bubble on hover or focus.
       - assets/glossary-preview.html
 

@@ -17,7 +17,7 @@ At the bottom of the data table in every lab template there are two rows: **abs 
   <div class="sx-sheet__bar"><span class="sx-sheet__name">G5</span><span class="sx-sheet__fx">fx</span><span class="sx-sheet__formula">=(D5)*9.81*COS(E5/180*PI())</span></div>
   <table>
     <thead>
-      <tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr>
+      <tr><th><span class="visually-hidden">Row</span></th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr>
     </thead>
     <tbody>
       <tr><th>4</th><td></td><td>Madd'l<br>(kg)</td><td>MTOT<br>(kg)</td><td>θMAX<br>(deg)</td><td>a<br>(m/s²)</td><td>FN<br>(N)</td><td>fs-max<br>(N)</td><td>fK<br>(N)</td></tr>

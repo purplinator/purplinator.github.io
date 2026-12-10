@@ -1,0 +1,185 @@
+<!-- Display settings (added 2026-12-10, replaces the two bare navbar icons that
+     were Quarto's dark-mode toggle and the "wider spacing" toggle).
+
+     A button with a visible label, "Display", sits where Quarto's dark-mode
+     toggle was. It opens a small panel with two plainly named settings:
+       - Colors: Light, Dark, or Same as my device. Built on Quarto's own
+         switch (window.quartoToggleColorScheme) and its localStorage key
+         "quarto-color-scheme": "default" is light, "alternate" is dark, and no
+         key means follow the device (respect-user-color-scheme in _quarto.yml).
+       - Reading: extra letter, word and line spacing. Sets
+         data-sx-spacing="wide" on <html> and remembers it under "sx-spacing";
+         assets/spacing-head.html applies it before first paint on later pages.
+     The controls are native radio buttons and a native checkbox (role="switch"),
+     so every screen reader announces them and their state without extra code.
+     The panel is a disclosure: the button carries aria-expanded, Tab moves
+     into the panel, Escape or "Done" closes it and returns focus to the button,
+     and a click or focus outside closes it.
+     Styles: styles.css, section 18. -->
+<script>
+(function () {
+  'use strict';
+  var THEME_KEY = 'quarto-color-scheme';
+  var SPACING_KEY = 'sx-spacing';
+
+  function store(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: the setting still applies to this page */ }
+  }
+  function stored(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function isDark() { return document.body.classList.contains('quarto-dark'); }
+  var deviceDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+
+  function themeChoice() {
+    var v = stored(THEME_KEY);
+    if (v === 'alternate') return 'dark';
+    if (v === 'default') return 'light';
+    return 'auto';
+  }
+
+  function setTheme(choice) {
+    var wantDark = choice === 'dark' || (choice === 'auto' && deviceDark.matches);
+    if (wantDark !== isDark() && typeof window.quartoToggleColorScheme === 'function') {
+      window.quartoToggleColorScheme();
+    }
+    if (choice === 'auto') store(THEME_KEY, null);
+    else store(THEME_KEY, wantDark ? 'alternate' : 'default');
+  }
+
+  function setSpacing(on) {
+    var root = document.documentElement;
+    if (on) root.setAttribute('data-sx-spacing', 'wide');
+    else root.removeAttribute('data-sx-spacing');
+    store(SPACING_KEY, on ? 'wide' : 'normal');
+  }
+
+  var uid = 0;
+  function build() {
+    uid += 1;
+    var id = 'sx-display-' + uid;
+    var wrap = document.createElement('div');
+    wrap.className = 'sx-display';
+    wrap.innerHTML =
+      '<button type="button" class="sx-display__btn" aria-expanded="false" aria-controls="' + id + '">' +
+        '<i class="bi bi-sliders" aria-hidden="true"></i><span>Display</span>' +
+      '</button>' +
+      '<div class="sx-display__panel" id="' + id + '" role="group" aria-labelledby="' + id + '-title" hidden>' +
+        '<p class="sx-display__title" id="' + id + '-title">Display settings</p>' +
+        '<fieldset class="sx-display__set">' +
+          '<legend>Colors</legend>' +
+          '<div class="sx-display__choices">' +
+            choice(id, 'light', 'bi-sun', 'Light') +
+            choice(id, 'dark', 'bi-moon-stars', 'Dark') +
+            choice(id, 'auto', 'bi-circle-half', 'Same as my device') +
+          '</div>' +
+        '</fieldset>' +
+        '<fieldset class="sx-display__set">' +
+          '<legend>Reading</legend>' +
+          '<label class="sx-display__switch">' +
+            '<input type="checkbox" role="switch" aria-describedby="' + id + '-hint">' +
+            '<span class="sx-display__track" aria-hidden="true"></span>' +
+            '<span class="sx-display__switch-text">Extra spacing between letters, words and lines</span>' +
+          '</label>' +
+          '<p class="sx-display__hint" id="' + id + '-hint">Many readers, including many with dyslexia, find spaced text easier to follow.</p>' +
+        '</fieldset>' +
+        '<div class="sx-display__foot">' +
+          '<p>Your choices are saved in this browser.</p>' +
+          '<button type="button" class="sx-display__done">Done</button>' +
+        '</div>' +
+      '</div>';
+    return wrap;
+  }
+  function choice(id, value, icon, text) {
+    return '<label class="sx-display__choice">' +
+      '<input type="radio" name="' + id + '-theme" value="' + value + '">' +
+      '<span><i class="bi ' + icon + '" aria-hidden="true"></i>' + text + '</span>' +
+    '</label>';
+  }
+
+  var widgets = [];
+  function sync() {
+    var theme = themeChoice();
+    var wide = document.documentElement.getAttribute('data-sx-spacing') === 'wide';
+    widgets.forEach(function (w) {
+      w.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = r.value === theme; });
+      w.querySelector('input[role="switch"]').checked = wide;
+    });
+  }
+
+  function wire(wrap) {
+    var btn = wrap.querySelector('.sx-display__btn');
+    var panel = wrap.querySelector('.sx-display__panel');
+
+    function place() {
+      // Keep the panel on screen on a narrow phone: it hangs from the
+      // button's right edge and moves right only as far as it must.
+      panel.style.right = '0px';
+      var r = panel.getBoundingClientRect();
+      if (r.left < 8) panel.style.right = (r.left - 8) + 'px';
+    }
+    function open() {
+      sync();
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      place();
+    }
+    function close(returnFocus) {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) btn.focus();
+    }
+
+    btn.addEventListener('click', function () {
+      if (panel.hidden) open(); else close(false);
+    });
+    wrap.querySelector('.sx-display__done').addEventListener('click', function () { close(true); });
+    wrap.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !panel.hidden) {
+        e.stopPropagation();
+        close(true);
+      }
+    });
+    wrap.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize', function () { if (!panel.hidden) place(); });
+
+    wrap.querySelectorAll('input[type="radio"]').forEach(function (r) {
+      r.addEventListener('change', function () { if (r.checked) { setTheme(r.value); sync(); } });
+    });
+    wrap.querySelector('input[role="switch"]').addEventListener('change', function (e) {
+      setSpacing(e.target.checked);
+      sync();
+    });
+  }
+
+  function run() {
+    if (document.querySelector('.sx-display')) return;
+    var darks = document.querySelectorAll('.quarto-color-scheme-toggle');
+    if (!darks.length) return;
+    Array.prototype.forEach.call(darks, function (dark) {
+      var wrap = build();
+      dark.parentElement.insertBefore(wrap, dark);
+      wire(wrap);
+      widgets.push(wrap);
+    });
+    // Quarto's own icon toggle is replaced by the panel (styles.css, section 18).
+    document.documentElement.classList.add('sx-has-display');
+    sync();
+    // Following the device: when it switches while the page is open, Quarto
+    // repaints the page itself; the panel only needs to show the same state.
+    if (deviceDark.addEventListener) deviceDark.addEventListener('change', sync);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+</script>

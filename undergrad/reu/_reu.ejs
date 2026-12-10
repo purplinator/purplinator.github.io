@@ -676,6 +676,12 @@ var RUNTIME = {
     });
     recount();
     document.querySelectorAll(".sx-reu-year").forEach(function (s) { s.textContent = season; });
+    // Program titles are <h4> under a month <h3>, but the passed list has no
+    // months: there they sit right under the <h2>, so screen readers get level 3.
+    document.querySelectorAll(".sx-reu-item__title").forEach(function (h) {
+      if (h.closest('.sx-reu__box[data-box="passed"]')) h.setAttribute("aria-level", "3");
+      else h.removeAttribute("aria-level");
+    });
   }
   function visible(li) { return !li.hidden; }
   function isExpected(li) { return !!li.dataset.expected && !li.dataset.deadline && !li.dataset.closed; }
