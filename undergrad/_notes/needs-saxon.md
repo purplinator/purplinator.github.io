@@ -35,6 +35,14 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
     Their open questions, the first-person sentences that are not your words (for you to approve or
     cut), and one unfilled story slot are in the git-ignored `_notes/advice/draft-r2-open-questions.md`.
 
+## From the Gemini searcher pass (2026-12-09, evening)
+
+18. **Seven pages to capture** for programs whose hosts refuse scripts, in `capture-list.md` (Added
+    2026-12-09), among them Lee Teng at a new anl.gov address: it may still run.
+19. **NNSA-IMPACT.** The searcher read ORISE's page for the whole program (orise.orau.gov/NNSA-IMPACT/).
+    Our row `fermilab-nnsa-impact` points at Fermilab's page for it. The lead will make the ORISE page
+    its main page unless you say otherwise.
+
 ## Writing (yours, no model drafts it unless you say)
 
 3. **Advice pages.** The placeholders are up. Answers to `advice-interview.md` start the first four.
@@ -58,6 +66,10 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
    have no date yet. The lead will add them to `capture-list.md`.
 
 ## Settled
+
+- pfetch's certificates and the Gemini seat's long results (items 16 and 17 of 2026-12-09): fixed that night
+  at Saxon's word. pfetch adds certifi (installed into its Python) and the macOS root store, and the seat's
+  two tools answer in parts of about 6,000 characters (`collab/pfetch_mcp.py` 1.2).
 
 - Expected dates sit in the month timeline (Saxon, 2026-12-07).
 - The Internet Archive cap is 60 a day, the default (Saxon, 2026-12-07, raised by the lead at his word).

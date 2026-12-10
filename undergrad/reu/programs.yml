@@ -342,15 +342,15 @@
   location: "Pasadena, CA"
   deadline: null
   usual_deadline: "early January"
-  expected_deadline: "2027-01-08"
+  expected_deadline: 2027-01-08
   expected_cycle: null
   expected_source: https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information
-  season_note: "The 2027 award has program dates June 14 through August 20, and notices go out on a rolling basis in early March."
+  season_note: "The 2027 program runs June 14 through August 20."
   status: confirmed
   kind: other
   area: [physics-general]
   applies_via: own
-  noncitizens: false
+  noncitizens: true
   year_limits: "Current sophomores, juniors or non-graduating seniors only."
   community_college: null
   apply_url: https://sfponline.caltech.edu/index.cfm?event=account.showAccountLoginScreen&p=loginScreen
@@ -499,18 +499,18 @@
   location: "Rochester, NY"
   deadline: null
   usual_deadline: "late January"
-  expected_deadline: "2027-01-29"
+  expected_deadline: 2027-01-29
   expected_cycle: null
   expected_source: https://www.pas.rochester.edu/undergraduate/reu/index.html
-  season_note: "Applications open December 7, 2026."
+  season_note: "Applications opened December 7, 2026."
   status: confirmed
   kind: nsf-reu
-  area: [physics-general, astrophysics, optics, plasma, particle, condensed-matter]
+  area: [physics-general, astrophysics, optics, plasma, particle, condensed-matter, medical-physics, planetary]
   applies_via: etap
   noncitizens: false
-  year_limits: "Not open to students who finish their bachelor degree by May before the summer."
+  year_limits: "Not open to students graduating before the summer."
   community_college: null
-  apply_url: https://etap.nsf.gov/search
+  apply_url: https://etap.nsf.gov/award/7501/opportunity/12381
   eligibility_url: https://www.pas.rochester.edu/undergraduate/reu/index.html
   projects_url: https://www.pas.rochester.edu/undergraduate/reu/previousprojects.html
   url: https://www.pas.rochester.edu/undergraduate/reu/index.html
@@ -917,7 +917,7 @@
   location: "Ithaca, NY"
   deadline: null
   usual_deadline: "late January"
-  expected_deadline: "2027-01-28"
+  expected_deadline: 2027-01-28
   expected_cycle: 2025
   expected_source: https://www.classe.cornell.edu/StudentOpportunities/ReuProgram.html
   season_note: null
@@ -1578,7 +1578,7 @@
   location: "Lexington, KY"
   deadline: null
   usual_deadline: "mid March"
-  expected_deadline: "2027-03-15"
+  expected_deadline: 2027-03-15
   expected_cycle: null
   expected_source: https://pa.as.uky.edu/sites/default/files/REU_flyer_2027.pdf
   season_note: null
@@ -2112,7 +2112,7 @@
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: "Applications are reviewed starting February 15."
+  season_note: "Applications are reviewed starting February 15, with first offers on March 1, 2027."
   status: awaiting-funding
   kind: nsf-reu
   area: [physics-general]
@@ -2171,7 +2171,7 @@
   area: [gravitational, astrophysics]
   applies_via: etap
   noncitizens: null
-  year_limits: "Must have completed a full year of college, including a year of physics, and still be a student next year."
+  year_limits: "Must have completed a full year of college, including a year of physics. Must still be an undergraduate in the fall after the program."
   community_college: true
   apply_url: https://etap.nsf.gov/award/8325/opportunity/12125
   eligibility_url: https://ligosurf.caltech.edu/apply
@@ -2356,12 +2356,12 @@
   year_limits: "Only second- and third-year students may apply."
   community_college: null
   apply_url: https://app.smarterselect.com/programs/112817-Yale-University-Dept-Of-Astronomy
-  eligibility_url: https://astronomy.yale.edu/undergraduate-program/research/dorrit-hoffleit-undergraduate-research-scholarship
+  eligibility_url: https://astronomy.yale.edu/dorrit-hoffleit-scholarship-faqs
   projects_url: null
   url: https://astronomy.yale.edu/undergraduate-program/research/dorrit-hoffleit-undergraduate-research-scholarship
   summer: 2027
   last_verified: 2026-12-02
-  note: "Eight weeks of summer research with Yale astronomy faculty, open to students from other U.S. colleges."
+  note: "Eight weeks of summer research with Yale astronomy faculty, open to students at other U.S. colleges."
   source_url: null
 
 - id: etamu-physics
@@ -2370,7 +2370,7 @@
   location: "Commerce, TX"
   deadline: null
   usual_deadline: "late February"
-  expected_deadline: "2027-02-28"
+  expected_deadline: 2027-02-28
   expected_cycle: 2026
   expected_source: https://www.etamu.edu/physics-and-autonomy/reu/
   season_note: null
@@ -2474,7 +2474,7 @@
   location: "Austin, TX"
   deadline: null
   usual_deadline: "early February"
-  expected_deadline: "2027-02-10"
+  expected_deadline: 2027-02-10
   expected_cycle: 2025
   expected_source: https://web.archive.org/web/20251117002145/https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program
   season_note: null
@@ -2525,7 +2525,7 @@
   host: "Kansas State University"
   location: "Manhattan, KS"
   deadline: null
-  usual_deadline: null
+  usual_deadline: "rolling"
   expected_deadline: null
   expected_cycle: null
   expected_source: null
@@ -2577,10 +2577,10 @@
   host: "University of Central Florida, CREOL"
   location: "Orlando, FL"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
-  expected_cycle: null
-  expected_source: null
+  usual_deadline: "mid February"
+  expected_deadline: 2027-02-17
+  expected_cycle: 2026
+  expected_source: https://www.research.ucf.edu/reu/
   season_note: null
   status: unknown
   kind: nsf-reu
@@ -2916,7 +2916,7 @@
   location: "Pasadena, CA"
   deadline: null
   usual_deadline: "late February"
-  expected_deadline: "2027-02-22"
+  expected_deadline: 2027-02-22
   expected_cycle: null
   expected_source: https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information
   season_note: null
@@ -3023,7 +3023,7 @@
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: "Applications are reviewed starting Feb 15."
+  season_note: "Applications are reviewed starting February 15, with first offers on March 1, 2027."
   status: awaiting-funding
   kind: nsf-reu
   area: [condensed-matter, materials]
@@ -3098,7 +3098,7 @@
   location: "Los Alamos, NM"
   deadline: null
   usual_deadline: "late December"
-  expected_deadline: "2026-12-31"
+  expected_deadline: 2026-12-31
   expected_cycle: 2026
   expected_source: https://web.archive.org/web/20260120174933/https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates
   season_note: null
@@ -3361,21 +3361,21 @@
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: null
-  status: unknown
+  season_note: "The 2027 program runs June 21 to August 13, 2027."
+  status: confirmed
   kind: nsf-reu
   area: [condensed-matter, materials]
-  applies_via: null
+  applies_via: own
   noncitizens: null
   year_limits: null
   community_college: null
-  apply_url: null
+  apply_url: https://ucsdmrsec.embark.com/apply/2027
   eligibility_url: null
   projects_url: null
   url: https://mrsec.ucsd.edu/reu/
   summer: 2027
-  last_verified: 2026-12-03
-  note: "Summer schools plus a capstone project in soft, self-assembled and living materials with computational methods."
+  last_verified: 2026-12-09
+  note: "Summer schools plus a capstone project in quantum metamaterials and chemical superlattices, with experiment and theory."
   source_url: null
 
 - id: sdmines-metallurgy
@@ -3384,7 +3384,7 @@
   location: "Rapid City, SD"
   deadline: null
   usual_deadline: "early March"
-  expected_deadline: "2027-03-01"
+  expected_deadline: 2027-03-01
   expected_cycle: 2026
   expected_source: https://www.sdsmt.edu/academics/academic-departments/assets/materials-and-metallurgical-engineering/REU_application_2026_Fillable.pdf
   season_note: null
@@ -3777,21 +3777,21 @@
   expected_deadline: null
   expected_cycle: null
   expected_source: null
-  season_note: "Applications for summer 2027 closed on November 30."
+  season_note: "Applications for summer 2027 closed on December 2, 2026, after an extension from November 30."
   status: confirmed
   kind: other
   area: [physics-general]
   applies_via: own
   noncitizens: false
-  year_limits: "Sophomores, juniors, seniors and graduate students only."
-  community_college: null
-  apply_url: https://www.navalsteminterns.us/internships
-  eligibility_url: https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship
-  projects_url: null
+  year_limits: "Must have finished the first year of college by the start of the internship. Not open to students who graduate in the winter before it."
+  community_college: true
+  apply_url: https://www.navalsteminterns.us/internships/connect/students/
+  eligibility_url: https://www.navalsteminterns.us/internships/nreip/
+  projects_url: https://www.navalsteminterns.us/internships/nreip/labs/
   url: https://www.onr.navy.mil/Education-Outreach/undergraduate-graduate/NREIP-naval-internship
   summer: 2027
   last_verified: 2026-12-03
-  note: "Ten-week research internships at Navy laboratories, open to students at participating universities."
+  note: "Ten-week research internships in Navy laboratories across many fields of science and engineering."
   source_url: null
 
 - id: hawaii-ifa
@@ -4190,24 +4190,24 @@
   host: "California Institute of Technology"
   location: "Pasadena, CA"
   deadline: null
-  usual_deadline: null
-  expected_deadline: null
+  usual_deadline: "late February"
+  expected_deadline: "2027-02-22"
   expected_cycle: null
-  expected_source: null
+  expected_source: https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information
   season_note: null
   status: confirmed
   kind: other
   area: [physics-general]
-  applies_via: null
-  noncitizens: null
-  year_limits: null
+  applies_via: own
+  noncitizens: true
+  year_limits: "Must have finished one year of college (two semesters or three quarters) by the start. Not open to students graduating before the summer."
   community_college: null
   apply_url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf/application_information
   eligibility_url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements
   projects_url: http://announcements.surf.caltech.edu/index.cfm?event=ShowAOPublicList&inFrame=&type=SURF&formType=AO_CIT
   url: https://www.sfp.caltech.edu/undergraduate-research/programs/surf
   summer: 2027
-  last_verified: 2026-12-06
+  last_verified: 2026-12-09
   note: "Ten-week in-person research in any field, built around a student proposal developed with a faculty mentor, as in a grant."
   source_url: null
 
@@ -4366,3 +4366,185 @@
   last_verified: 2026-12-03
   note: "Cardiac tissue engineering research with 3D printing, actuators and imaging, within a national engineering research center."
   source_url: https://www.bu.edu/photonics-programs/reu/
+
+- id: santafe-ucr
+  title: "Undergraduate Complexity Research (UCR)"
+  host: "Santa Fe Institute"
+  location: "Santa Fe, NM"
+  deadline: 2027-01-13
+  usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: null
+  status: confirmed
+  kind: nsf-reu
+  area: [computational, mathematics]
+  applies_via: own
+  noncitizens: true
+  year_limits: "Not open to students graduating before the summer."
+  community_college: true
+  apply_url: https://apply-sfi.smapply.org/prog/ucr2027/
+  eligibility_url: https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying
+  projects_url: null
+  url: https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Ten weeks in Santa Fe on an independent complexity-science project, using mathematical and computational approaches."
+  source_url: https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research/faq
+
+- id: ucar-soars
+  title: "NSF SOARS (Significant Opportunities in Atmospheric Research and Science)"
+  host: "NSF NCAR and UCAR"
+  location: "Boulder, CO"
+  deadline: null
+  usual_deadline: "mid January"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: "Applications close the day after Martin Luther King Jr. Day in January."
+  status: confirmed
+  kind: other
+  area: [earth-science]
+  applies_via: own
+  noncitizens: false
+  year_limits: "Needs at least one year of college completed and at least one semester left after the summer, so not open to students graduating before the summer."
+  community_college: true
+  apply_url: https://ucar.wd5.myworkdayjobs.com/en-US/UCAR_Careers/details/XMLNAME-2027-NSF-SOARS-First-Year-Protege_REQ-2026-208-1
+  eligibility_url: https://soars.ucar.edu/apply/faq
+  projects_url: null
+  url: https://soars.ucar.edu/
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Atmospheric and Earth system science research in Boulder with a mentor team, and the option to return in later summers."
+  source_url: null
+
+- id: asa-suriea
+  title: "Summer Undergraduate Research or Internship Experience in Acoustics (SURIEA)"
+  host: "Acoustical Society of America"
+  location: "Several sites"
+  deadline: null
+  usual_deadline: "rolling"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: null
+  status: unknown
+  kind: other
+  area: [physics-general, engineering]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://forms.cloud.microsoft/r/G66BtAacxz
+  eligibility_url: https://acousticalsociety.org/wp-content/uploads/2026/11/SURIEA-FAQ-Updates2026.pdf
+  projects_url: null
+  url: https://acousticalsociety.org/suriea/
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Paid research placements with acoustics mentors across the U.S., plus a short course, aimed at students new to research."
+  source_url: null
+
+- id: rice-quantum
+  title: "Quantum REU"
+  host: "Rice University"
+  location: "Houston, TX"
+  deadline: 2027-03-01
+  usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: null
+  status: confirmed
+  kind: other
+  area: [amo, optics, condensed-matter, engineering]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://reuapply.rice.edu/
+  eligibility_url: null
+  projects_url: https://reu.rice.edu/quantum-reu
+  url: https://reu.rice.edu/quantum-reu
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Ten weeks in Rice faculty labs on atomic physics, quantum optics, photonics and quantum devices."
+  source_url: https://reu.rice.edu/quantum-reu
+
+- id: rice-rami
+  title: "RAMI Undergraduate Research Fellowship"
+  host: "Rice University"
+  location: "Houston, TX"
+  deadline: 2027-02-15
+  usual_deadline: "mid February"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: "Ten weeks between May 10 and August 13, 2027."
+  status: confirmed
+  kind: other
+  area: [materials, engineering]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://form.jotform.com/250234237404144
+  eligibility_url: null
+  projects_url: null
+  url: https://reu.rice.edu/rice-advanced-materials-institute-rami
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Ten-week materials science fellowship in a Rice group, for students who already have a Rice faculty sponsor."
+  source_url: https://reu.rice.edu/rice-advanced-materials-institute-rami
+
+- id: rice-aeop-acoustics
+  title: "AEOP REU: Rapidly Prototyping Two-Dimensional Materials with Acoustic Metamaterials"
+  host: "Rice University"
+  location: "Houston, TX"
+  deadline: 2027-03-01
+  usual_deadline: "early March"
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: null
+  status: confirmed
+  kind: other
+  area: [materials, engineering, condensed-matter]
+  applies_via: own
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://reuapply.rice.edu/
+  eligibility_url: null
+  projects_url: null
+  url: https://reu.rice.edu/army-educational-outreach-program-aeop
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Sound-wave models of 2D electronic materials, designed in simulation, 3D printed and measured in a Rice lab."
+  source_url: https://reu.rice.edu/army-educational-outreach-program-aeop
+
+- id: illinois-quantum-networks
+  title: "Secure and Reliable Quantum Information Networks (Quantum REU)"
+  host: "University of Illinois Urbana-Champaign"
+  location: "Urbana, IL"
+  deadline: null
+  usual_deadline: null
+  expected_deadline: null
+  expected_cycle: null
+  expected_source: null
+  season_note: "Applications open December 1, 2026."
+  status: confirmed
+  kind: other
+  area: [computational, engineering]
+  applies_via: null
+  noncitizens: null
+  year_limits: null
+  community_college: null
+  apply_url: https://dacesresearch.org/quantumreu/apply.html
+  eligibility_url: null
+  projects_url: https://dacesresearch.org/quantumreu/projects.html
+  url: https://dacesresearch.org/quantumreu/
+  summer: 2027
+  last_verified: 2026-12-09
+  note: "Ten-week research on quantum information, coding and security, no quantum coursework required."
+  source_url: null

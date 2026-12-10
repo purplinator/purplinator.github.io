@@ -7,6 +7,15 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
+**Status (2026-12-09, late evening):** Gemini searcher pass (step 3g, below) at Saxon's request: four
+Gemini runs looked for 2027 dates for the 87 rows without a 2027 deadline and for programs missing from the
+list. Their pointers went through the usual path (fetch, Sonnet readers on `step3g-brief.md`, the merge
+script, two Opus checkers, 25 fixes applied) and 29 entries were merged: 7 new programs (169 entries, 168
+verified), 2 of the 31 no-date rows now carry an expected date (caltech-surf, ucf-creol), ucsd-mrsec is
+confirmed for 2027, and smaller corrections. Committed and pushed at Saxon's word, with the two tool
+fixes the pass showed (pfetch's certificates, parts in the Gemini seat's tools). Seven pages for his capture
+list and the NNSA-IMPACT page are in `needs-saxon.md` (18, 19).
+
 **Status (2026-12-09, evening):** Three guides live as first versions at Saxon's word: Is a Summer
 Research Program for Me?, The Application Season, Letters of Recommendation. He wrote into the
 preview pages (`undergrad/reu/draft-<slug>.qmd`, git-ignored, read-only copies in `_notes/advice/`),
@@ -373,6 +382,33 @@ Rules settled in the pass (the lead's, 2026-12-07, Saxon may reverse them):
 - Results so far: x01 (36 from verified quotes), x02 (3 from archived copies), x03 (4 full re-reads:
   berkeley-seti posted February 1, 2027, cornell-astro will not run in 2027). The archive pass has 22
   programs left, about 20 requests a day.
+
+### 3g. Gemini searcher pass (2026-12-09, Saxon's request)
+
+Four runs of `collab/gemini_research.py` (Neon, high), briefs and row lists in `_notes/gemini/`, reports in
+`sources/gemini/` (git-ignored): three on the 87 rows without a 2027 deadline (29 each, split by domain),
+one on programs missing from the list. Each item came back read or lead, and none was used as a source.
+
+- Pointers to the program's own pages went into `sources/batches/g01-wanted.yml` and `g09-wanted.yml` and
+  were fetched by `fetch_program_pages.py --wanted` (27 of 27 answered, including 8 hosts pfetch could not
+  open because of its certificate list). Readers g02 to g07 followed `step3g-brief.md`, a new addendum.
+- How the searcher did: none of its nine "2027 deadline" claims became a `deadline`. Four dates have no
+  year on the page (three Caltech programs, Rochester), two are a review start (Penn State), one is a
+  letters date (Kansas), one an extension (Navy), and one is unread (Columbia, a lead). The year and
+  extension rules held them back. Only Caltech SURF's became a new expected date. Its coverage dates for six programs
+  already on the list matched ours exactly. Most of its "2027 page up" finds were already in the
+  2026-12-07 copies. Treat its dates as pointers, never as values.
+- Coverage: 21 names, 13 already ours (its read of the list file failed). 7 new rows merged:
+  santafe-ucr, ucar-soars, asa-suriea, rice-quantum, rice-rami, rice-aeop-acoustics,
+  illinois-quantum-networks (renamed from illinois-daces before its first merge). pppl-pfuro (403) waits
+  on a capture, whoi-ssf's address was a 404. The Rice portal row is out, split into three, and its
+  bioengineering, ecology and leadership programs left out (the lead's call, reversible).
+- Lead's calls from the checkers' reports: nrao-nac stays held (the NAC is gone, and NRAO's summer page is
+  already nrao-reu, nrao-ussr, nrao-ping and nrao-wvsg). navy-nreip keeps deadline null and late
+  November (an extension never replaces the date), with the December 2 closing in its season note.
+  ucar-soars gets "mid January" and its MLK Day rule as the season note. caltech-wave's noncitizens
+  became true under the DACA ruling of 2026-12-03. lanl-sarra keeps its best-consideration date.
+- Checks: `g02-g07-check.md` and `g08-g09-check.md` in `sources/batches/`.
 
 ### 4. Saxon's review (about 30 minutes)
 

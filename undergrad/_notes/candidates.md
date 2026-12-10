@@ -285,6 +285,28 @@ Saxon saved every Fermilab internship page he found. Two are distinct programs a
 | in | fermilab-dune-sd | LBNF/DUNE Internship, South Dakota | Fermi National Accelerator Laboratory | Lead, SD | https://internships.fnal.gov/fermilab-lbnf-dune-far-site-internship/ | Saxon's capture run. For mining and related engineering majors. In (Saxon, 2026-12-07: more rather than fewer, with field tags) |
 | in | bu-cellmet | CELL-MET REU (cardiac tissue engineering) | Boston University | Boston, MA | https://www.bu.edu/photonics-programs/reu/programs/ | bu-biophotonics pages: one of BU's three 2027 REUs, one joint application. In (Saxon, 2026-12-07: more rather than fewer, with field tags) |
 | out | fermilab-vfp | Visiting Faculty Program, Student | Fermi National Accelerator Laboratory | Batavia, IL | https://internships.fnal.gov/visiting-faculty-program-student-vfp/ | Saxon's capture run. Out: students take part only with their faculty member |
+## Added 2026-12-09 (Gemini searcher, coverage run)
+
+From the Gemini searcher's coverage run (`sources/gemini/report-coverage.md`, brief in `gemini/`). It
+named 21 programs: 13 were already on the list or in this file (its read of the list file failed), and
+these 7 are new. `read` means the searcher opened the page through pfetch, `lead` that it saw only a
+search result. Neither is a source: each row is fetched and read in the usual way. In by the 2026-12-07
+rule (more rather than fewer, related-field tags), the lead's call. Lee Teng (anl.gov, a lead) and the
+NNSA-IMPACT umbrella page went to `needs-saxon.md` instead.
+
+| Include | ID | Program | Host | Location | Main page | Found via |
+|---|---|---|---|---|---|---|
+| in | santafe-ucr | Undergraduate Complexity Research (UCR) | Santa Fe Institute | Santa Fe, NM | https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research | Gemini, read. Complex systems, open to physics and math students. The searcher says the page names NSF award 2349052 |
+| in | ucar-soars | NSF SOARS | NSF NCAR and UCAR | Boulder, CO | https://soars.ucar.edu/ | Gemini, read. Atmospheric and related sciences, a multi-summer program |
+| in | illinois-quantum-networks | REU on Secure and Reliable Quantum Information Networks | University of Illinois Urbana-Champaign | Urbana, IL | https://dacesresearch.org/ | Gemini, read. A research group's page: the REU's own page is not found yet |
+| out | rice-reu | Rice REU portal | Rice University | Houston, TX | https://reu.rice.edu/ | Gemini, read. A portal over several REU sites, split into the rows below. Left out as not physics (the lead's call, 2026-12-09, reversible): Cho Lab bioengineering, ENGMED, RLEAD, Plant Invasion. Nanomaterials is rice-nanotech |
+| in | rice-quantum | Quantum REU | Rice University | Houston, TX | https://reu.rice.edu/quantum-reu | rice-reu portal (g08 reader) |
+| in | rice-rami | Rice Advanced Materials Institute (RAMI) REU | Rice University | Houston, TX | https://reu.rice.edu/rice-advanced-materials-institute-rami | rice-reu portal (g08 reader) |
+| in | rice-aeop-acoustics | AEOP Acoustic Metamaterials | Rice University | Houston, TX | https://reu.rice.edu/army-educational-outreach-program-aeop | rice-reu portal (g08 reader) |
+| in | asa-suriea | Summer Undergraduate Research Experience in Acoustics (SURIEA) | Acoustical Society of America | Several sites | https://acousticalsociety.org/suriea/ | Gemini, lead |
+| in | pppl-pfuro | Plasma and fusion undergraduate research (PFURO) | Princeton Plasma Physics Laboratory | Princeton, NJ | https://www.pppl.gov/pfuro | Gemini, lead. The host refused pfetch with a bot check |
+| in | whoi-ssf | Summer Student Fellowship | Woods Hole Oceanographic Institution | Woods Hole, MA | https://www.whoi.edu/what-we-do/educate/undergraduate/summer-student-fellowship/ | Gemini, lead. Physical oceanography and geophysics among its fields |
+
 ## Needs a human
 
 Sites that refused automated reading or could not be read. Per the rule, a domain that answered 403 or 429 got no further requests. No retries after a 403.
