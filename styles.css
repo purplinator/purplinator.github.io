@@ -1343,3 +1343,17 @@ body.quarto-dark b { color: #FFFFFF; }
   font-weight: 600;
 }
 .sx-reu .sx-reu__legend-box .sx-reu__legend { margin-bottom: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   21. Glossary previews (assets/glossary-preview.html): the bubble a link to
+   the REU glossary shows on hover or focus, inside Quarto's tippy box.
+   -------------------------------------------------------------------------- */
+.sx-gloss { font-size: 0.9rem; line-height: 1.45; }
+.sx-gloss__term { font-weight: 600; margin: 0 0 0.25rem; }
+.sx-gloss__def > :last-child { margin-bottom: 0; }
+/* A term linked inside a program card on the list: a dotted underline in the
+   text's own colour, the usual sign of a word with a definition, so the cards
+   do not fill with link colour. The underline keeps it findable without colour. */
+.sx-reu a.sx-term { color: inherit; text-decoration-line: underline; text-decoration-style: dotted;
+  text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.sx-reu a.sx-term:hover, .sx-reu a.sx-term:focus-visible { color: var(--sx-primary); }

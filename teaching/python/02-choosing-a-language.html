@@ -87,9 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-4cd2871cd0acc497167f2915b6b08a4f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-4c592a6d71a9f04eee0443e7e585889f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-d9c01200d1a5cc886d7611e6b31b4b85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-4c592a6d71a9f04eee0443e7e585889f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ba2ebd76eaa5858fe66143a733b08d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-a6839dfd93729accfcc81e9e425f0efb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9ba2ebd76eaa5858fe66143a733b08d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -874,6 +874,135 @@ W10=
       links.push(link);
     });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+</script>
+<!-- Glossary previews (added 2026-12-09). A link to an entry of the REU glossary
+     (undergrad/reu/glossary.html#<term>) shows that entry in a bubble when the
+     pointer rests on it or the keyboard focuses it, in the same style as the
+     footnote bubbles (footnotes-hover in _quarto.yml). The link still goes to the
+     glossary, so the bubble is only a shortcut:
+       - The definition is read from the glossary page itself, fetched once per
+         page view, so each definition is written in one place.
+       - On a touch screen a tap just follows the link (touch: false).
+       - Escape closes it (focus inside it goes back to the link), and the
+         pointer can move onto it (WCAG 1.4.13).
+       - On the glossary page only links inside a definition get one.
+       - Pages without a glossary link do nothing and fetch nothing.
+     It reuses the tippy library Quarto already loads for footnote bubbles.
+     Styles: styles.css, section 21. -->
+<script>
+(function () {
+  'use strict';
+  var GLOSSARY_PATH = /\/undergrad\/reu\/glossary(\.html)?$/;
+
+  function entryOf(doc, id) {
+    var target = doc.getElementById(id);
+    var dt = target && target.closest('dt');
+    if (!dt) return null;
+    var dd = dt.nextElementSibling;
+    return dd && dd.tagName === 'DD' ? { dt: dt, dd: dd } : null;
+  }
+
+  function strip(node, base) {
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_COMMENT);
+    var comments = [];
+    while (walker.nextNode()) comments.push(walker.currentNode);
+    comments.forEach(function (c) { c.parentNode.removeChild(c); });
+    node.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    // Links in a definition are written relative to the glossary page.
+    node.querySelectorAll('a[href]').forEach(function (a) {
+      a.setAttribute('href', new URL(a.getAttribute('href'), base).href);
+    });
+  }
+
+  function bubble(entry, base) {
+    var box = document.createElement('div');
+    box.className = 'sx-gloss';
+    var term = document.createElement('p');
+    term.className = 'sx-gloss__term';
+    term.textContent = entry.dt.textContent.trim();
+    var def = document.createElement('div');
+    def.className = 'sx-gloss__def';
+    Array.prototype.forEach.call(entry.dd.childNodes, function (n) { def.appendChild(n.cloneNode(true)); });
+    strip(def, base);
+    box.appendChild(term);
+    box.appendChild(def);
+    return box;
+  }
+
+  function run() {
+    if (typeof window.tippy !== 'function') return;
+    var here = new URL(window.location.href);
+    var onGlossary = GLOSSARY_PATH.test(here.pathname);
+    var found = [];
+    document.querySelectorAll('main a[href]').forEach(function (a) {
+      if (a.closest('.tippy-box, dt, nav, .sidebar')) return;
+      // On the glossary itself only links inside a definition get a bubble:
+      // the "Jump to a term" index wraps, and a bubble there would cover the
+      // next row of links.
+      if (onGlossary && !a.closest('dd')) return;
+      try {
+        var u = new URL(a.getAttribute('href'), here);
+        if (u.origin !== here.origin || u.hash.length < 2) return;
+        var inPage = u.pathname === here.pathname;
+        if (GLOSSARY_PATH.test(u.pathname) && !(onGlossary && !inPage)) {
+          found.push({ a: a, id: decodeURIComponent(u.hash.slice(1)), page: u.origin + u.pathname });
+        }
+      } catch (e) { /* a malformed link: skip it, keep the others */ }
+    });
+    if (!found.length) return;
+
+    var pages = {};
+    function load(url) {
+      if (onGlossary) return Promise.resolve(document);
+      if (!pages[url]) {
+        pages[url] = fetch(url, { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+      }
+      return pages[url];
+    }
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var instances = [];
+    found.forEach(function (f) {
+      load(f.page).then(function (doc) {
+        var entry = entryOf(doc, f.id);
+        if (!entry) return;
+        instances.push(window.tippy(f.a, {
+          content: bubble(entry, f.page),
+          maxWidth: 420,
+          delay: [150, 50],
+          duration: reduce ? 0 : [150, 100],
+          arrow: false,
+          appendTo: function (el) { return el.parentElement; },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'quarto',
+          placement: 'bottom-start',
+          touch: false,
+          aria: { content: 'describedby', expanded: false },
+          // Escape from inside the bubble sends focus back to the link,
+          // which would reopen it: stay closed for a moment after that.
+          onShow: function (inst) { if (Date.now() < (inst.sxQuietUntil || 0)) return false; }
+        }));
+      }).catch(function () { /* no bubble: the link still works */ });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      instances.forEach(function (i) {
+        if (i.popper.contains(document.activeElement)) {
+          i.sxQuietUntil = Date.now() + 600;
+          i.reference.focus();
+        }
+        i.hide();
+      });
+    });
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
