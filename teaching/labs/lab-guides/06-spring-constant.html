@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-4cd2871cd0acc497167f2915b6b08a4f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-2b9f1675934f6f4dbff114d25af25287.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-4cd2871cd0acc497167f2915b6b08a4f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7835c5a521ad1beb434b95e9d17daf9e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-ed3c103c64127c7313223a8f5258b371.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7835c5a521ad1beb434b95e9d17daf9e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-9ba2ebd76eaa5858fe66143a733b08d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-a6839dfd93729accfcc81e9e425f0efb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-9ba2ebd76eaa5858fe66143a733b08d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-fec46afdfc5d653a57b1385d1e6d856a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-651dc2af01d5756bd083e3807324e03b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-fec46afdfc5d653a57b1385d1e6d856a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -147,8 +147,9 @@ ul.task-list li input[type="checkbox"] {
   };
 </script>
 <!-- Reading-spacing preference, applied before first paint so the page does
-     not jump. The toggle itself is added by assets/spacing-toggle.html, and
-     the spacing rules are in styles.css, section 18. -->
+     not jump. The switch for it is in the navbar's Display panel
+     (assets/display-settings.html), and the spacing rules are in styles.css,
+     section 18. -->
 <script>
   try {
     if (localStorage.getItem('sx-spacing') === 'wide') {
@@ -350,7 +351,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -364,6 +366,15 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -627,10 +638,13 @@ window.Quarto = {
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 <!-- Skip link (added 2026-12-08, accessibility). The first Tab on every page
-     lands here, so keyboard and screen reader users can jump past the navbar.
-     It targets the page's <main> (#quarto-document-content). The home page has
-     a custom layout without one, so the script falls back to #quarto-content.
-     The script also names the footer's icon-only links (Quarto gives them none). -->
+     lands here, so keyboard and screen reader users can jump past the navbar
+     and the sidebar.
+     Since 2026-12-10 it lands on the page title (the <h1>), which Quarto puts
+     in the purple title block above <main>: jumping to <main> skipped the
+     title, subtitle and summary. Pages without a title block (the home page)
+     fall back to <main> or #quarto-content.
+     Naming the icon-only links moved to assets/a11y-fixes.html that day. -->
 <a class="visually-hidden-focusable sx-skip-link" href="#quarto-document-content">Skip to main content</a>
 <script>
   (function () {
@@ -639,25 +653,19 @@ window.Quarto = {
     // Quarto places this include after the navbar. Move the link to the very
     // start of <body>, so it is the first thing Tab reaches.
     document.body.insertBefore(link, document.body.firstChild);
-    // Icon-only links in Quarto's footer have no name for screen readers, and
-    // their icons are role="img" without one. Name the link, hide the icon.
-    var names = { "bi-github": "GitHub", "bi-envelope": "Email" };
+    // Pages without <main> (the home page): point the link at what it will
+    // focus. This script runs before the content is parsed, so it waits.
     document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll("a").forEach(function (a) {
-        if (a.textContent.trim() || a.getAttribute("aria-label")) return;
-        var icon = a.querySelector("i.bi");
-        if (!icon) return;
-        Object.keys(names).forEach(function (cls) {
-          if (icon.classList.contains(cls)) {
-            a.setAttribute("aria-label", names[cls]);
-            icon.setAttribute("aria-hidden", "true");
-            icon.removeAttribute("role");
-          }
-        });
-      });
+      if (!document.getElementById("quarto-document-content") && document.getElementById("quarto-content")) {
+        link.setAttribute("href", "#quarto-content");
+        // Quarto restores a saved original address on links it takes for
+        // external ones (any host but this site's and localhost).
+        delete link.dataset.originalHref;
+      }
     });
     link.addEventListener("click", function (e) {
-      var target = document.getElementById("quarto-document-content") ||
+      var target = document.querySelector("#title-block-header h1") ||
+                   document.getElementById("quarto-document-content") ||
                    document.getElementById("quarto-content") ||
                    document.querySelector("main, h1");
       if (!target) return;
@@ -858,59 +866,425 @@ window.Quarto = {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<!-- "Wider spacing" toggle, added to the navbar next to Quarto's dark-mode
-     toggle on every page (Quarto renders that button twice, once for wide
-     screens and once for the collapsed menu, so this adds one beside each).
-     Sets data-sx-spacing="wide" on <html> and remembers the choice in
-     localStorage; assets/spacing-head.html re-applies it before paint on the
-     next page, and styles.css section 18 does the spacing. -->
+<!-- Display settings (added 2026-12-10, replaces the two bare navbar icons that
+     were Quarto's dark-mode toggle and the "wider spacing" toggle).
+
+     A button with a visible label, "Display", sits where Quarto's dark-mode
+     toggle was. It opens a small panel with two plainly named settings:
+       - Colors: Light, Dark, or Same as my device. Built on Quarto's own
+         switch (window.quartoToggleColorScheme) and its localStorage key
+         "quarto-color-scheme": "default" is light, "alternate" is dark, and no
+         key means follow the device (respect-user-color-scheme in _quarto.yml).
+       - Reading: extra letter, word and line spacing. Sets
+         data-sx-spacing="wide" on <html> and remembers it under "sx-spacing";
+         assets/spacing-head.html applies it before first paint on later pages.
+     The controls are native radio buttons and a native checkbox (role="switch"),
+     so every screen reader announces them and their state without extra code.
+     The panel is a disclosure: the button carries aria-expanded, Tab moves
+     into the panel, Escape or "Done" closes it and returns focus to the button,
+     and a click or focus outside closes it.
+     Styles: styles.css, section 18. -->
 <script>
 (function () {
   'use strict';
-  function run() {
-    if (document.querySelector('.sx-spacing-toggle')) return;
-    var darks = document.querySelectorAll('.quarto-color-scheme-toggle');
-    if (!darks.length) return;
-    var root = document.documentElement;
-    var on = root.getAttribute('data-sx-spacing') === 'wide';
-    var links = [];
+  var THEME_KEY = 'quarto-color-scheme';
+  var SPACING_KEY = 'sx-spacing';
 
-    function apply() {
-      if (on) root.setAttribute('data-sx-spacing', 'wide');
-      else root.removeAttribute('data-sx-spacing');
-      links.forEach(function (l) { l.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      try { localStorage.setItem('sx-spacing', on ? 'wide' : 'normal'); } catch (e) {}
+  function store(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: the setting still applies to this page */ }
+  }
+  function stored(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function isDark() { return document.body.classList.contains('quarto-dark'); }
+  var deviceDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+
+  function themeChoice() {
+    var v = stored(THEME_KEY);
+    if (v === 'alternate') return 'dark';
+    if (v === 'default') return 'light';
+    return 'auto';
+  }
+
+  function setTheme(choice) {
+    var wantDark = choice === 'dark' || (choice === 'auto' && deviceDark.matches);
+    if (wantDark !== isDark() && typeof window.quartoToggleColorScheme === 'function') {
+      window.quartoToggleColorScheme();
     }
+    if (choice === 'auto') store(THEME_KEY, null);
+    else store(THEME_KEY, wantDark ? 'alternate' : 'default');
+  }
 
-    Array.prototype.forEach.call(darks, function (dark) {
-      var link = document.createElement('a');
-      link.href = '#';
-      link.className = (dark.className || '').replace('quarto-color-scheme-toggle', '').trim() + ' sx-spacing-toggle';
-      link.setAttribute('role', 'button');
-      link.setAttribute('aria-pressed', on ? 'true' : 'false');
-      link.setAttribute('aria-label', 'Wider letter spacing for easier reading');
-      link.title = 'Wider spacing';
-      link.innerHTML = '<i class="bi bi-fonts" aria-hidden="true"></i>';
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        on = !on;
-        apply();
-      });
-      // Mirror the dark toggle's wrapper when it has one, so the two sit side by side.
-      var wrapper = dark.parentElement;
-      if (wrapper && wrapper.tagName === 'LI') {
-        var li = document.createElement('li');
-        li.className = wrapper.className;
-        li.appendChild(link);
-        wrapper.parentElement.insertBefore(li, wrapper);
-      } else {
-        wrapper.insertBefore(link, dark);
-      }
-      links.push(link);
+  function setSpacing(on) {
+    var root = document.documentElement;
+    if (on) root.setAttribute('data-sx-spacing', 'wide');
+    else root.removeAttribute('data-sx-spacing');
+    store(SPACING_KEY, on ? 'wide' : 'normal');
+  }
+
+  var uid = 0;
+  function build() {
+    uid += 1;
+    var id = 'sx-display-' + uid;
+    var wrap = document.createElement('div');
+    wrap.className = 'sx-display';
+    wrap.innerHTML =
+      '<button type="button" class="sx-display__btn" aria-expanded="false" aria-controls="' + id + '">' +
+        '<i class="bi bi-sliders" aria-hidden="true"></i><span>Display</span>' +
+      '</button>' +
+      '<div class="sx-display__panel" id="' + id + '" role="group" aria-labelledby="' + id + '-title" hidden>' +
+        '<p class="sx-display__title" id="' + id + '-title">Display settings</p>' +
+        '<fieldset class="sx-display__set">' +
+          '<legend>Colors</legend>' +
+          '<div class="sx-display__choices">' +
+            choice(id, 'light', 'bi-sun', 'Light') +
+            choice(id, 'dark', 'bi-moon-stars', 'Dark') +
+            choice(id, 'auto', 'bi-circle-half', 'Same as my device') +
+          '</div>' +
+        '</fieldset>' +
+        '<fieldset class="sx-display__set">' +
+          '<legend>Reading</legend>' +
+          '<label class="sx-display__switch">' +
+            '<input type="checkbox" role="switch" aria-describedby="' + id + '-hint">' +
+            '<span class="sx-display__track" aria-hidden="true"></span>' +
+            '<span class="sx-display__switch-text">Extra spacing between letters, words and lines</span>' +
+          '</label>' +
+          '<p class="sx-display__hint" id="' + id + '-hint">Many readers, including many with dyslexia, find spaced text easier to follow.</p>' +
+        '</fieldset>' +
+        '<div class="sx-display__foot">' +
+          '<p>Your choices are saved in this browser.</p>' +
+          '<button type="button" class="sx-display__done">Done</button>' +
+        '</div>' +
+      '</div>';
+    return wrap;
+  }
+  function choice(id, value, icon, text) {
+    return '<label class="sx-display__choice">' +
+      '<input type="radio" name="' + id + '-theme" value="' + value + '">' +
+      '<span><i class="bi ' + icon + '" aria-hidden="true"></i>' + text + '</span>' +
+    '</label>';
+  }
+
+  var widgets = [];
+  function sync() {
+    var theme = themeChoice();
+    var wide = document.documentElement.getAttribute('data-sx-spacing') === 'wide';
+    widgets.forEach(function (w) {
+      w.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = r.value === theme; });
+      w.querySelector('input[role="switch"]').checked = wide;
     });
   }
+
+  function wire(wrap) {
+    var btn = wrap.querySelector('.sx-display__btn');
+    var panel = wrap.querySelector('.sx-display__panel');
+
+    function place() {
+      // Keep the panel on screen on a narrow phone: it hangs from the
+      // button's right edge and moves right only as far as it must.
+      panel.style.right = '0px';
+      var r = panel.getBoundingClientRect();
+      if (r.left < 8) panel.style.right = (r.left - 8) + 'px';
+    }
+    function open() {
+      sync();
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      place();
+    }
+    function close(returnFocus) {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) btn.focus();
+    }
+
+    btn.addEventListener('click', function () {
+      if (panel.hidden) open(); else close(false);
+    });
+    wrap.querySelector('.sx-display__done').addEventListener('click', function () { close(true); });
+    wrap.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !panel.hidden) {
+        e.stopPropagation();
+        close(true);
+      }
+    });
+    wrap.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize', function () { if (!panel.hidden) place(); });
+
+    wrap.querySelectorAll('input[type="radio"]').forEach(function (r) {
+      r.addEventListener('change', function () { if (r.checked) { setTheme(r.value); sync(); } });
+    });
+    wrap.querySelector('input[role="switch"]').addEventListener('change', function (e) {
+      setSpacing(e.target.checked);
+      sync();
+    });
+  }
+
+  function run() {
+    if (document.querySelector('.sx-display')) return;
+    var darks = document.querySelectorAll('.quarto-color-scheme-toggle');
+    if (!darks.length) return;
+    Array.prototype.forEach.call(darks, function (dark) {
+      var wrap = build();
+      dark.parentElement.insertBefore(wrap, dark);
+      wire(wrap);
+      widgets.push(wrap);
+    });
+    // Quarto's own icon toggle is replaced by the panel (styles.css, section 18).
+    document.documentElement.classList.add('sx-has-display');
+    sync();
+    // Following the device: when it switches while the page is open, Quarto
+    // repaints the page itself; the panel only needs to show the same state.
+    if (deviceDark.addEventListener) deviceDark.addEventListener('change', sync);
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
+})();
+</script>
+<!-- Screen reader and keyboard repairs to the markup Quarto generates (added
+     2026-12-10, after an axe-core audit of every page and a read of each
+     page's accessibility tree). Each repair is small, does nothing when its
+     target is missing, and can run more than once: it runs when the page is
+     parsed, again when it has loaded, and again after anything the page adds
+     later (live Python editors, listing cards, MathJax).
+
+     What a screen reader got before, and what it gets now:
+       1. Landmarks. Four unnamed "navigation" regions, a second "banner" (the
+          purple title block) and, on the home page, no "main". Each region
+          now has a name, the purple banner is a region named by the page
+          title, and the home page content is the main region.
+       2. Headings. Every heading ended in the word "Anchor" (the link icon
+          AnchorJS puts inside it). Those icons are now hidden from screen
+          readers and from Tab; the "On this page" box links to every section.
+       3. Sidebar. The arrows that open a group of pages were announced as
+          navigation regions and could not be reached with Tab. They are now
+          buttons named after their group ("Lab Help pages, collapsed").
+       4. Collapsed callouts. Their headers opened only with a mouse. They are
+          now buttons that open with Enter or Space.
+       5. Icons. Bootstrap icon glyphs were read as stray characters. They are
+          hidden; links that are only an icon get a name.
+       6. Small things: the menu button claimed to be a menu, the logo and the
+          site name were two links home, "Back to top" was not reachable by
+          Tab, previous and next links did not say which was which, listing
+          cards skipped heading levels, live code editors had no name, and wide
+          code blocks could not be scrolled from the keyboard.
+     The skip link is in assets/skip-link.html. Styles: styles.css, section 22. -->
+<script>
+(function () {
+  'use strict';
+  var ICON_NAMES = { 'bi-github': 'GitHub', 'bi-envelope': 'Email', 'bi-linkedin': 'LinkedIn',
+                     'bi-mastodon': 'Mastodon', 'bi-rss': 'RSS feed' };
+
+  function each(sel, fn, root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn);
+  }
+  function text(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function label(el, name) { if (el && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) el.setAttribute('aria-label', name); }
+  function hiddenSpan(t) {
+    var s = document.createElement('span');
+    s.className = 'visually-hidden';
+    s.textContent = t;
+    return s;
+  }
+  // Something that is not a button or a link, made to act like a button.
+  function buttonize(el) {
+    if (el.dataset.sxButton) return;
+    el.dataset.sxButton = '1';
+    el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
+  function landmarks() {
+    label(document.querySelector('#quarto-header nav.navbar'), 'Site');
+    var sidebar = document.getElementById('quarto-sidebar');
+    if (sidebar) {
+      var section = document.querySelector('#quarto-header .nav-link.active');
+      label(sidebar, (text(section) || 'Section') + ' pages');
+    }
+    var toc = document.getElementById('TOC');
+    if (toc && document.getElementById('toc-title') && !toc.hasAttribute('aria-labelledby')) {
+      toc.setAttribute('aria-labelledby', 'toc-title');
+    }
+    label(document.querySelector('nav.page-navigation'), 'Previous and next page');
+    // The phones-only bar under the navbar: it holds the sidebar button and the
+    // breadcrumbs (a named navigation of their own), so it needs no landmark.
+    var secondary = document.querySelector('nav.quarto-secondary-nav');
+    if (secondary) secondary.setAttribute('role', 'none');
+    // The wide filler link in that bar repeats the sidebar button for mouse users.
+    each('nav.quarto-secondary-nav a.flex-grow-1[role="navigation"]', function (a) {
+      a.removeAttribute('role');
+      a.removeAttribute('aria-label');
+      a.setAttribute('aria-hidden', 'true');
+    });
+    // The title block is a <header>, which screen readers report as a second
+    // site banner. Make it a region named by the page title instead.
+    // ARIA does not allow that role on a <header>, and Quarto's CSS needs the
+    // <header>, so the purple banner inside it takes the role.
+    var block = document.getElementById('title-block-header');
+    var h1 = block && block.querySelector('h1');
+    if (block) block.setAttribute('role', 'none');
+    var banner = h1 && h1.closest('.quarto-title-banner');
+    if (banner) {
+      if (!h1.id) h1.id = 'sx-page-title';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-labelledby', h1.id);
+    }
+    // The home page uses a custom layout with no <main>.
+    if (!document.querySelector('main, [role="main"]')) {
+      var content = document.getElementById('quarto-content');
+      if (content) content.setAttribute('role', 'main');
+    }
+  }
+
+  function headings() {
+    each('a.anchorjs-link', function (a) {
+      a.setAttribute('aria-hidden', 'true');
+      a.setAttribute('tabindex', '-1');
+    });
+    // Listing cards use <h5> whatever comes before them. Give each card title
+    // the level one below the heading above the listing.
+    each('.quarto-listing', function (listing) {
+      if (listing.dataset.sxLevels) return;
+      var all = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+      var above = 1;
+      for (var i = 0; i < all.length; i++) {
+        if (listing.contains(all[i])) break;
+        if (all[i].compareDocumentPosition(listing) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          above = parseInt(all[i].getAttribute('aria-level') || all[i].tagName.slice(1), 10);
+        }
+      }
+      var cards = listing.querySelectorAll('.listing-title');
+      if (!cards.length) return;
+      listing.dataset.sxLevels = '1';
+      each('.listing-title', function (h) { h.setAttribute('aria-level', String(Math.min(above + 1, 6))); }, listing);
+    });
+  }
+
+  function sidebarToggles() {
+    each('#quarto-sidebar .sidebar-item-toggle', function (t) {
+      var name = text(t.parentElement && t.parentElement.querySelector('.sidebar-link, .sidebar-item-text'));
+      if (t.getAttribute('role') === 'navigation') t.removeAttribute('role');
+      buttonize(t);
+      t.setAttribute('aria-label', (name || 'Section') + ' pages');
+    });
+  }
+
+  function callouts() {
+    each('.callout-header[data-bs-toggle="collapse"]', function (h) {
+      // Quarto names every one "Toggle callout"; its own title is the better name.
+      if (h.getAttribute('aria-label') === 'Toggle callout' && text(h)) h.removeAttribute('aria-label');
+      buttonize(h);
+    });
+  }
+
+  function icons() {
+    each('i.bi', function (i) {
+      if (i.hasAttribute('aria-label') || i.getAttribute('aria-hidden') === 'true') return;
+      var link = i.closest('a, button');
+      if (link && !text(link) && !link.getAttribute('aria-label') && !link.getAttribute('title')) {
+        Object.keys(ICON_NAMES).forEach(function (cls) {
+          if (i.classList.contains(cls)) link.setAttribute('aria-label', ICON_NAMES[cls]);
+        });
+      }
+      i.setAttribute('aria-hidden', 'true');
+      if (i.getAttribute('role') === 'img') i.removeAttribute('role');
+    });
+  }
+
+  function navbar() {
+    var burger = document.querySelector('.navbar-toggler');
+    if (burger) {
+      if (burger.getAttribute('role') === 'menu') burger.removeAttribute('role');
+      burger.setAttribute('aria-label', 'Menu');
+    }
+    // The logo and the site name are side by side and both go home: keep one.
+    each('a.navbar-brand-logo', function (a) {
+      var name = a.nextElementSibling;
+      if (!name || !name.matches('a.navbar-brand') || name.getAttribute('href') !== a.getAttribute('href')) return;
+      a.setAttribute('aria-hidden', 'true');
+      a.setAttribute('tabindex', '-1');
+      label(name, text(name) + ', home');
+    });
+  }
+
+  function pageNav() {
+    [['.nav-page-previous a', 'Previous page: '], ['.nav-page-next a', 'Next page: ']].forEach(function (p) {
+      each('nav.page-navigation ' + p[0], function (a) {
+        if (a.dataset.sxNamed) return;
+        a.dataset.sxNamed = '1';
+        a.setAttribute('aria-label', p[1] + (text(a.querySelector('.nav-page-text')) || a.getAttribute('aria-label') || ''));
+      });
+    });
+    var back = document.getElementById('quarto-back-to-top');
+    if (back && !back.dataset.sxButton) {
+      buttonize(back);
+      // From the keyboard, going back to the top should also move focus there,
+      // or the next Tab would jump straight back down.
+      back.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        var first = document.querySelector('.sx-skip-link');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+      });
+    }
+  }
+
+  function categories() {
+    each('.quarto-title-meta-contents .quarto-category, .quarto-categories .quarto-category', function (c) {
+      if (c.dataset.sxNamed) return;
+      c.dataset.sxNamed = '1';
+      c.insertBefore(hiddenSpan('Category: '), c.firstChild);
+    });
+  }
+
+  function code() {
+    var n = 0;
+    each('.cm-editor .cm-content[role="textbox"]', function (box) {
+      n += 1;
+      label(box, 'Python code editor ' + n);
+    });
+    // Code too wide for its box scrolls sideways; let the keyboard scroll it.
+    each('pre', function (pre) {
+      if (pre.closest('.cm-editor')) return;
+      if (pre.scrollWidth > pre.clientWidth + 1) pre.setAttribute('tabindex', '0');
+      else if (pre.getAttribute('tabindex') === '0') pre.removeAttribute('tabindex');
+    });
+  }
+
+  function run() {
+    [landmarks, headings, sidebarToggles, callouts, icons, navbar, pageNav, categories, code]
+      .forEach(function (fix) { try { fix(); } catch (e) { /* one failed repair leaves the others */ } });
+  }
+
+  var timer = null;
+  function later() {
+    clearTimeout(timer);
+    timer = setTimeout(run, 250);
+  }
+
+  // Quarto adds the heading anchors in its own DOMContentLoaded handler, which
+  // is registered after this one, so the first pass waits a tick.
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); });
+  window.addEventListener('load', run);
+  window.addEventListener('resize', later);
+  if (window.MutationObserver) {
+    new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();
 </script>
 <!-- Glossary previews (added 2026-12-09). A link to an entry of the REU glossary

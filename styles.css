@@ -603,6 +603,9 @@ figcaption, .figure-caption, .quarto-figure figcaption {
   border-radius: 999px;
 }
 .btn-purple:hover { background-color: var(--sx-primary-deep); border-color: var(--sx-primary-deep); color: #FFFFFF; }
+/* Dark mode: the primary turns light lavender, where white text is 2.3:1. */
+body.quarto-dark .btn-purple,
+body.quarto-dark .btn-purple:hover { color: var(--sx-space-deep); }
 
 .btn-outline-purple {
   background-color: transparent;
@@ -914,6 +917,20 @@ body.quarto-dark .sx-wizard { --sx-wizard-on-primary: #14101F; }
 .sx-sheet td.is-raw { background: #FFFF00; }
 .sx-sheet td.is-eq  { background: #DDEBF7; }
 .sx-sheet td.is-sel { outline: 2px solid #217346; outline-offset: -2px; }
+/* Screen readers: the cell colours above, said in words. */
+.sx-sheet td.is-raw::after,
+.sx-sheet td.is-eq::after,
+.sx-sheet td.is-sel::after {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.sx-sheet td.is-raw::after { content: " (typed in)"; }
+.sx-sheet td.is-eq::after  { content: " (formula)"; }
+.sx-sheet td.is-sel::after { content: " (selected)"; }
 .sx-sheet tr.is-gap td { color: #9A9A9A; }
 .sx-sheet__legend {
   display: flex;
@@ -999,7 +1016,7 @@ body.quarto-dark .sx-wizard { --sx-wizard-on-primary: #14101F; }
   gap: 1rem;
   padding-bottom: 0.3rem;
   border-bottom: 2px solid #D14B3A;
-  color: #D14B3A;
+  color: #C0392B; /* text: #D14B3A was 4.3:1 on the board */
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1015,7 +1032,7 @@ body.quarto-dark .sx-wizard { --sx-wizard-on-primary: #14101F; }
 .sx-board__label {
   display: inline-block;
   margin-bottom: 0.2rem;
-  color: #E07B1A;
+  color: #AD5A0C; /* text: the #E07B1A marker orange was 2.9:1 on the board */
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -1037,7 +1054,7 @@ body.quarto-dark .sx-wizard { --sx-wizard-on-primary: #14101F; }
 .sx-board__columns { flex: 1; display: flex; gap: 0; }
 .sx-board__col { flex: 1; padding: 0.4rem 0.6rem 0.2rem 0.1rem; }
 .sx-board__col + .sx-board__col { border-left: 2px solid #E07B1A; padding-left: 0.7rem; }
-.sx-board__faint { color: #8A929C; }
+.sx-board__faint { color: #687079; } /* #8A929C was 3.1:1 */
 .sx-board__caption {
   margin-bottom: 1.5rem;
   text-align: center;
@@ -1087,25 +1104,241 @@ body.quarto-dark .sx-wizard { --sx-wizard-on-primary: #14101F; }
 .sx-scroll td:last-child, .sx-scroll th:last-child { white-space: normal; min-width: 11rem; }
 
 /* --------------------------------------------------------------------------
-   18. Reading preferences
-   Wider letter and word spacing, switched on by the toggle in the navbar
-   (assets/spacing-toggle.html) and remembered per browser. The dyslexia style
-   guides recommend it; it is off by default because it lengthens every page.
+   18. Display settings and reading preferences
+   The navbar's "Display" button and its panel (assets/display-settings.html):
+   colors (light, dark, or the device's setting) and extra reading spacing.
+   The panel sits inside the dark navbar, where Bootstrap switches its own
+   colour variables to dark, so every colour here is a site token.
    -------------------------------------------------------------------------- */
-html[data-sx-spacing="wide"] body {
-  letter-spacing: 0.012em;
-  word-spacing: 0.06em;
+/* The panel replaces Quarto's bare dark-mode icon. */
+html.sx-has-display .quarto-color-scheme-toggle { display: none !important; }
+
+.sx-display {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.35rem;
+  letter-spacing: normal;
+  word-spacing: normal;
 }
+.sx-display__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid rgba(239, 234, 251, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #EFEAFB;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sx-display__btn:hover { background: rgba(239, 234, 251, 0.12); border-color: #EFEAFB; }
+.sx-display__btn[aria-expanded="true"] { background: rgba(239, 234, 251, 0.18); border-color: var(--sx-gold); }
+/* Phones: the label goes under the icon, as in an app's tab bar, so the
+   button, the site name and search share one row down to 360px wide. */
+@media (max-width: 575.98px) {
+  .sx-display { margin: 0 0.1rem; }
+  .sx-display__btn {
+    flex-direction: column;
+    gap: 0.05rem;
+    min-height: 44px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+  .sx-display__btn .bi { font-size: 1.1rem; line-height: 1; }
+}
+@media (max-width: 400px) {
+  .navbar .navbar-brand { margin-right: 0.4rem; }
+  .navbar .navbar-brand .navbar-title { font-size: 1.05rem; }
+}
+
+.sx-display__panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 1100;
+  width: min(21rem, calc(100vw - 1rem));
+  padding: 1rem 1.1rem 0.9rem;
+  background: var(--sx-surface);
+  color: var(--sx-ink);
+  border: 1px solid var(--sx-border-strong);
+  border-radius: 0.9rem;
+  box-shadow: var(--sx-shadow-lg);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  color-scheme: light;
+}
+body.quarto-dark .sx-display__panel { color-scheme: dark; }
+.sx-display__panel[hidden] { display: none; }
+.sx-display__panel p { margin: 0; color: inherit; }
+.sx-display__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem !important;
+}
+.sx-display__set { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.sx-display__set legend {
+  float: none;
+  width: auto;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sx-ink-muted);
+}
+
+/* Colors: three plain radio buttons, each a full-width row. */
+.sx-display__choices { display: grid; gap: 0.35rem; }
+.sx-display__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--sx-border);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.sx-display__choice:hover { background: var(--sx-primary-soft); }
+.sx-display__choice input {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--sx-primary);
+  cursor: pointer;
+}
+.sx-display__choice span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.sx-display__choice .bi { color: var(--sx-ink-muted); }
+.sx-display__choice:has(input:checked) {
+  border-color: var(--sx-primary);
+  box-shadow: inset 0 0 0 1px var(--sx-primary);
+  background: var(--sx-primary-soft);
+  font-weight: 600;
+}
+
+/* Reading: a native checkbox announced as a switch. The box itself is hidden
+   over the drawn track, so a click on the track or the words flips it. */
+.sx-display__switch {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0;
+  cursor: pointer;
+}
+.sx-display__switch input {
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 2.75rem;
+  height: 1.55rem;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.sx-display__track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 1.55rem;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  background: var(--sx-surface-alt);
+  border: 2px solid var(--sx-ink-muted);
+  transition: background-color 0.15s ease;
+}
+.sx-display__track::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--sx-ink-muted);
+  transition: transform 0.15s ease;
+}
+.sx-display__switch input:checked + .sx-display__track { background: var(--sx-primary); border-color: var(--sx-primary); }
+.sx-display__switch input:checked + .sx-display__track::after { transform: translateX(1.2rem); background: #FFFFFF; }
+body.quarto-dark .sx-display__switch input:checked + .sx-display__track::after { background: var(--sx-space-deep); }
+.sx-display__switch-text { font-weight: 600; }
+.sx-display__hint { margin: 0.35rem 0 0 3.45rem !important; font-size: 0.85rem; color: var(--sx-ink-muted) !important; }
+
+.sx-display__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sx-border);
+  font-size: 0.82rem;
+  color: var(--sx-ink-muted);
+}
+.sx-display__done {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0.2rem 1rem;
+  border: 1.5px solid var(--sx-primary);
+  border-radius: 999px;
+  background: var(--sx-primary);
+  color: var(--sx-surface);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sx-display__done:hover { background: var(--sx-primary-deep); border-color: var(--sx-primary-deep); }
+
+/* Focus rings inside the panel sit on its light (or dark) surface. */
+.sx-display__panel :focus-visible,
+.sx-display__choice:has(input:focus-visible),
+.sx-display__switch input:focus-visible + .sx-display__track {
+  outline: 3px solid var(--sx-primary);
+  outline-offset: 2px;
+}
+.sx-display__choice input:focus-visible { outline: none; }
+
+/* Extra reading spacing. The values are the ones WCAG 1.4.12 uses to test
+   that a page survives a reader's own spacing, eased a little for letters:
+   letters +0.06em, words +0.16em, lines 1.9, and more room after paragraphs.
+   The dyslexia style guides recommend it. It is off by default because it
+   makes every page longer. */
+html[data-sx-spacing="wide"] body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+}
+html[data-sx-spacing="wide"] main p,
+html[data-sx-spacing="wide"] main li,
+html[data-sx-spacing="wide"] main dd,
+html[data-sx-spacing="wide"] main dt,
+html[data-sx-spacing="wide"] main blockquote,
+html[data-sx-spacing="wide"] #title-block-header p,
+html[data-sx-spacing="wide"] #title-block-header .description {
+  line-height: 1.9;
+}
+html[data-sx-spacing="wide"] main p { margin-bottom: 1.4em; }
 /* Code and math set their own spacing. */
 html[data-sx-spacing="wide"] pre,
 html[data-sx-spacing="wide"] code,
 html[data-sx-spacing="wide"] kbd,
-html[data-sx-spacing="wide"] mjx-container {
+html[data-sx-spacing="wide"] mjx-container,
+html[data-sx-spacing="wide"] .cm-editor {
   letter-spacing: 0;
   word-spacing: 0;
 }
-.sx-spacing-toggle { cursor: pointer; }
-.sx-spacing-toggle[aria-pressed="true"] { color: var(--sx-gold) !important; }
 
 /* Dark mode: light-on-dark text blooms, so regular weight looks heavier and the
    gap to bold shrinks. Lifting bold to pure white restores the contrast. */
@@ -1357,3 +1590,65 @@ body.quarto-dark b { color: #FFFFFF; }
 .sx-reu a.sx-term { color: inherit; text-decoration-line: underline; text-decoration-style: dotted;
   text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .sx-reu a.sx-term:hover, .sx-reu a.sx-term:focus-visible { color: var(--sx-primary); }
+
+/* --------------------------------------------------------------------------
+   22. Screen readers and keyboards (assets/a11y-fixes.html, 2026-12-10)
+   -------------------------------------------------------------------------- */
+/* One focus ring everywhere a keyboard can land: purple on light surfaces,
+   gold on the dark navbar, title banner, hero and in dark mode. Elements that
+   only receive focus from a script (tabindex="-1") keep their own styles. */
+:root { --sx-focus: #5B35B8; }
+body.quarto-dark,
+#quarto-header,
+.quarto-title-banner,
+.sx-hero { --sx-focus: #F0B84D; }
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--sx-focus);
+  outline-offset: 2px;
+}
+/* Bootstrap draws a faint shadow in place of an outline on its nav links,
+   buttons and the search box: use the ring instead. */
+.nav-link:focus-visible,
+.btn:focus-visible,
+.navbar-toggler:focus-visible,
+.aa-DetachedSearchButton:focus-visible,
+.sidebar-item-toggle:focus-visible,
+.callout-header:focus-visible {
+  outline: 3px solid var(--sx-focus) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+.callout-header[role="button"] { cursor: pointer; }
+/* The sidebar's open and close arrows are buttons now: give them a target
+   of at least 24px (WCAG 2.5.8). */
+#quarto-sidebar .sidebar-item-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* Dark mode: Bootstrap's active tab kept black text on the dark page. */
+body.quarto-dark .nav-tabs .nav-link.active { color: var(--sx-ink); }
+
+/* Live editors: the a11y code colours are made for a white page. The current
+   line's purple tint dropped strings and errors just under 4.5:1, so it is
+   lighter in light mode. */
+body.quarto-light .exercise-editor { --exercise-line-bg: rgba(91, 53, 184, 0.025); }
+
+/* The skip link lands on the page title: keep it clear of the fixed navbar. */
+#title-block-header h1,
+#quarto-document-content,
+#quarto-content { scroll-margin-top: 5rem; }
+#title-block-header h1:focus { outline: none; }
+
+/* Dark mode: plain code blocks (```text) kept Bootstrap's black text. */
+body.quarto-dark pre > code:not(.sourceCode) { color: var(--sx-ink); }
