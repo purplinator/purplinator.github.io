@@ -7,6 +7,12 @@ For any session picking this up. Read this file first, then `brainstorm.md` besi
 behind the direction. The schema itself lives in the header of `undergrad/reu/programs.yml`, which
 wins if this file and it ever disagree. Update the status line at every step boundary.
 
+**Status (2026-12-09, night):** Glossary bubbles (step 6b, below) at Saxon's go-ahead: a link to a
+glossary entry now shows the entry on hover or focus, on every page, and the list's notes link eleven
+terms. Seven new glossary entries from cards H1 to H19, checked by a second agent (8 card fixes, 7 entry
+fixes applied), and the code reviewed (4 fixes applied). Committed and pushed. For Saxon:
+`needs-saxon.md` items 20 and 21.
+
 **Status (2026-12-09, late evening):** Gemini searcher pass (step 3g, below) at Saxon's request: four
 Gemini runs looked for 2027 dates for the 87 rows without a 2027 deadline and for programs missing from the
 list. Their pointers went through the usual path (fetch, Sonnet readers on `step3g-brief.md`, the merge
@@ -450,6 +456,30 @@ The list shows the three links and the flags, falls back to `usual_deadline`, ge
 a fieldset, a live region for the count), a calendar file per deadline and a "report a correction" link
 per entry. The hub links to the workbook, and the placeholder text is rewritten. Accessibility notes in
 `brainstorm.md`. Screenshots for Saxon, then the voice scan.
+
+### 6b. Glossary bubbles (2026-12-09, Saxon's go-ahead)
+
+Saxon asked for hover bubbles like the footnote ones in the teaching section, for terms that need more
+explanation. Built:
+
+- `assets/glossary-preview.html`, on every page through `include-after-body` in `_quarto.yml`. A link in a
+  page's main column to `/undergrad/reu/glossary.html#<id>` shows that entry in a bubble on hover or
+  keyboard focus, with the tippy copy Quarto loads for footnotes. The script reads the entry from the
+  rendered glossary page (one fetch per visit), so a definition is written in one place only. Escape
+  closes it, touch screens follow the link instead, and links in the glossary's term headings, nav and
+  sidebar are skipped. A failed fetch or a missing tippy leaves plain links.
+- The list's notes: `_reu.ejs` links the first mention in each card of the terms in `TERMS` (above
+  `fill`) to the glossary, shown with a dotted underline (`a.sx-term`, `styles.css` section 21). Add a term
+  with one row in `TERMS` naming its glossary anchor.
+- Seven new glossary entries from cards H1 to H19 (`_notes/advice/facts.md`, checked in
+  `glossary-h-check.md`): national laboratory, NASA Space Grant, MRSEC, GPA waiver statement,
+  matriculated, accredited, minority-serving institution. The A to Z index was regenerated (35 terms), and
+  Is It for Me links the GPA waiver statement.
+- `scripts/check_programs.py` errors if a `TERMS` id has no `{#id}` entry in `glossary.qmd`.
+- Reviewed by a reviewer agent (fixed: no bubbles on the glossary's own A to Z row, a bad link skips
+  itself, same-origin only, Escape inside a bubble returns focus to its link). Tested with Playwright on
+  the list, Is It for Me, the season guide and the glossary, both themes and a phone (a tap follows the
+  link), no console errors.
 
 ### 7. Publish (Saxon's go-ahead)
 

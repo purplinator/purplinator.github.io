@@ -281,6 +281,39 @@ function ymd(v) {
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
 }
 
+// Words in a program's note, season note and year limits that link to their
+// glossary entry, which shows the entry in a bubble on hover or focus
+// (assets/glossary-preview.html). Only the first match of each, once per
+// program, and only in those three fields: the chips and fixed labels stay
+// plain, so a card adds few tab stops. Each id must be an entry in glossary.qmd.
+// Added 2026-12-09.
+var TERMS = [
+  ["national-laboratory", "[Nn]ational lab(?:oratory|oratories|s)?"],
+  ["mrsec", "MRSEC"],
+  ["matriculated", "matriculated"],
+  ["minority-serving-institution", "Minority[- ]Serving Institutions?"],
+  ["year-in-school", "[Rr]ising (?:sophomores?|juniors?|seniors?)"],
+  ["suli", "SULI"],
+  ["cci", "CCI"],
+  ["etap", "ETAP"],
+  ["nasa-space-grant", "(?:NASA )?Space Grant"],
+  ["community-college", "community colleges?"],
+  ["stipend", "stipends?"]
+];
+var TERM_RE = new RegExp("\\b(?:" + TERMS.map(function (t) { return "(" + t[1] + ")"; }).join("|") + ")\\b", "g");
+
+// Links the terms in text that is already escaped. One pass, so a link it
+// inserts is never matched again. `used` holds the ids already linked on this card.
+function withTerms(html, used) {
+  return html.replace(TERM_RE, function (m) {
+    var groups = Array.prototype.slice.call(arguments, 1, TERMS.length + 1);
+    var i = groups.findIndex(function (g) { return g !== undefined; });
+    if (i < 0 || used[TERMS[i][0]]) return m;
+    used[TERMS[i][0]] = true;
+    return '<a class="sx-term" href="glossary.html#' + TERMS[i][0] + '">' + m + '</a>';
+  });
+}
+
 function fill(text, values) {
   return String(text).replace(/\{(\w+)\}/g, function (all, k) {
     return values[k] === undefined ? all : values[k];
@@ -426,8 +459,9 @@ function entry(r) {
   h.push('<h4 class="sx-reu-item__title no-anchor"><a href="' + esc(it.url) + '">' + esc(r.title) + '</a></h4>');
   var where = [it.host, it.location].filter(Boolean).map(esc).join(" · ");
   if (where) h.push('<p class="sx-reu-item__host">' + where + '</p>');
-  if (it.note) h.push('<p class="sx-reu-item__note">' + esc(it.note) + '</p>');
-  if (it.season_note) h.push('<p class="sx-reu-item__season">' + esc(fill(LABELS.season, { summer: r.summer, text: it.season_note })) + '</p>');
+  var termsUsed = {};
+  if (it.note) h.push('<p class="sx-reu-item__note">' + withTerms(esc(it.note), termsUsed) + '</p>');
+  if (it.season_note) h.push('<p class="sx-reu-item__season">' + withTerms(esc(fill(LABELS.season, { summer: r.summer, text: it.season_note })), termsUsed) + '</p>');
 
   // Chips.
   var chips = [];
@@ -456,12 +490,12 @@ function entry(r) {
 
   // Facts the page states.
   var facts = [];
-  if (it.noncitizens === false) facts.push(LABELS.noncitizensNo);
-  if (it.community_college === true) facts.push(LABELS.ccYes);
-  if (it.community_college === false) facts.push(LABELS.ccNo);
-  if (it.year_limits) facts.push(fill(LABELS.years, { text: it.year_limits }));
+  if (it.noncitizens === false) facts.push(esc(LABELS.noncitizensNo));
+  if (it.community_college === true) facts.push(esc(LABELS.ccYes));
+  if (it.community_college === false) facts.push(esc(LABELS.ccNo));
+  if (it.year_limits) facts.push(withTerms(esc(fill(LABELS.years, { text: it.year_limits })), termsUsed));
   if (facts.length) {
-    h.push('<ul class="sx-reu-item__facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>');
+    h.push('<ul class="sx-reu-item__facts">' + facts.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul>');
   }
 
   // Links.

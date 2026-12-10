@@ -243,6 +243,8 @@ format:
     include-after-body:
       # Adds the "wider spacing" toggle next to the dark-mode toggle.
       - assets/spacing-toggle.html
+      # A link to an REU glossary entry shows the entry in a bubble on hover or focus.
+      - assets/glossary-preview.html
 
     # Footnotes appear as hover popups rather than sending readers to the
     # bottom of the page — the tutorials lean on them for term definitions.

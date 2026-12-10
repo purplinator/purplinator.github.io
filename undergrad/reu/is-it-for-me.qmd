@@ -213,7 +213,7 @@ DOE runs two lab internships that take community college students: Community Col
 Internships ([SULI](glossary.qmd#suli)), for full-time students. <!-- C2, C11, C12 --> Both currently ask
 for U.S. citizenship or a green card, at least one finished semester, at least 12 credit hours with 6 of
 them in STEM, and age 18 by the start date, and AP or high school credit does not count. SULI asks for a 3.0
-GPA. CCI asks for 2.7, with a GPA waiver statement if you are under 3.0. <!-- C3, C5, C13, C14 --> Both
+GPA. CCI asks for 2.7, with a [GPA waiver statement](glossary.qmd#gpa-waiver-statement) if you are under 3.0. <!-- C3, C5, C13, C14 --> Both
 close in early January, so look at [December on the season page](season.qmd#december) now.
 <!-- C8, C17 -->
 

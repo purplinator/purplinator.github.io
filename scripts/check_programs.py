@@ -20,6 +20,9 @@ line each:
       public, and people's contact details never go in it)
     * on verified entries: a missing required field, a deadline with no
       source_url, or an expected_deadline with no expected_source
+    * a glossary term in the TERMS list of _reu.ejs with no {#id} entry in
+      glossary.qmd (the list would link the top of the glossary and the
+      bubble would not show)
     * a link that fails to load (skip with --no-net). Internet Archive copies
       (web.archive.org) are never requested: a snapshot does not change, and
       the archive's request limit is kept for fetching.
@@ -61,6 +64,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_program_pages as fpp  # noqa: E402  (registrable domains, the refused-hosts list)
 
 DATA = Path(__file__).resolve().parent.parent / "undergrad/reu/programs.yml"
+TEMPLATE = DATA.parent / "_reu.ejs"
+GLOSSARY = DATA.parent / "glossary.qmd"
 
 # Every key an entry may have, in CSV order (expected_source and source_url
 # are YAML only).
@@ -218,6 +223,17 @@ def fetch_robots(url: str, rp) -> tuple[str, str | None, bool]:
         return url, type(e).__name__, False
 
 
+def glossary_term_errors() -> list[str]:
+    """TERMS ids in _reu.ejs that have no entry in glossary.qmd."""
+    block = re.search(r"var TERMS = \[(.*?)\];", TEMPLATE.read_text(), re.S)
+    if not block:
+        return [f"{TEMPLATE.name}: no TERMS list found"]
+    ids = re.findall(r'\[\s*"([a-z0-9-]+)"\s*,', block.group(1))
+    anchors = set(re.findall(r"\{#([a-z0-9-]+)\}", GLOSSARY.read_text()))
+    return [f"{TEMPLATE.name}: term '{i}' has no {{#{i}}} entry in {GLOSSARY.name}"
+            for i in ids if i not in anchors]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--no-net", action="store_true", help="skip the link check")
@@ -326,6 +342,8 @@ def main() -> int:
         for k in URL_KEYS:
             if e.get(k) and not archived(e[k]):
                 links.setdefault(e[k], []).append(f"{tag} {k}")
+
+    errors.extend(glossary_term_errors())
 
     if not args.no_net and links:
         by_domain: dict[str, list[str]] = {}

@@ -12,7 +12,7 @@ This page is a rough draft and has not been fully reviewed. The program's own pa
 :::
 
 <!-- Term index, A to Z (added by the lead, 2026-12-08). Regenerate when a term is added. -->
-**Jump to a term:** [CCI](#cci) · [Citizenship rules](#citizenship) · [Common reply date](#common-reply-date) · [Community college](#community-college) · [CV and resume](#cv) · [Deadline](#deadline) · [Eligibility](#eligibility) · [Eligibility filters](#filters) · [ETAP](#etap) · [First-generation college student](#first-generation) · [Graduating senior](#graduating-senior) · [Host institution](#host-institution) · [Kinds of program](#kinds) · [Letter of recommendation](#letter-of-recommendation) · [Limited research opportunities](#limited-research) · [NASA internships](#nasa) · [Offer](#offer) · [Personal statement](#personal-statement) · [Research experience](#research-experience) · [Research mentor](#research-mentor) · [REU](#reu) · [Stipend](#stipend) · [SULI](#suli) · [Summer research program](#summer-research-program) · [Transcript](#transcript) · [Undergraduate](#undergraduate) · [Usually](#usually) · [Year in school](#year-in-school)
+**Jump to a term:** [Accredited](#accredited) · [CCI](#cci) · [Citizenship rules](#citizenship) · [Common reply date](#common-reply-date) · [Community college](#community-college) · [CV and resume](#cv) · [Deadline](#deadline) · [Eligibility](#eligibility) · [Eligibility filters](#filters) · [ETAP](#etap) · [First-generation college student](#first-generation) · [GPA waiver statement](#gpa-waiver-statement) · [Graduating senior](#graduating-senior) · [Host institution](#host-institution) · [Kinds of program](#kinds) · [Letter of recommendation](#letter-of-recommendation) · [Limited research opportunities](#limited-research) · [Matriculated](#matriculated) · [Minority Serving Institution](#minority-serving-institution) · [MRSEC](#mrsec) · [NASA internships](#nasa) · [NASA Space Grant](#nasa-space-grant) · [National laboratory](#national-laboratory) · [Offer](#offer) · [Personal statement](#personal-statement) · [Research experience](#research-experience) · [Research mentor](#research-mentor) · [REU](#reu) · [Stipend](#stipend) · [SULI](#suli) · [Summer research program](#summer-research-program) · [Transcript](#transcript) · [Undergraduate](#undergraduate) · [Usually](#usually) · [Year in school](#year-in-school)
 
 The words below come up on the [list of summer research programs](index.qmd) and on the programs'
 own websites, grouped by topic.
@@ -21,7 +21,7 @@ own websites, grouped by topic.
 
 [Summer research program]{#summer-research-program}
 : A program that brings undergraduates to a university, laboratory or observatory over the summer to
-  work on a research project with a scientist. REUs are one kind, and many national lab and NASA
+  work on a research project with a scientist. REUs are one kind, and many [national lab](#national-laboratory) and NASA
   internships also offer a summer term. The [list of summer research programs](index.qmd) collects
   them for physics and astronomy.
 
@@ -32,6 +32,13 @@ own websites, grouped by topic.
   one [host institution](#host-institution), in the United States or sometimes abroad, to work on
   related projects. <!-- A2 --> Students apply to each site
   directly, and NSF takes no part in choosing them. <!-- A4 -->
+
+[MRSEC]{#mrsec}
+: An NSF Materials Research Science and Engineering Center, a university-based center for
+  collaborative materials research and education, sometimes shared by several institutions.
+  <!-- H10 --> NSF requires each MRSEC to run an REU program in which at least half of the students
+  come from schools outside the center. <!-- H11 --> Several programs on the list are MRSEC REUs.
+  <!-- programs.yml: illinois-mrsec, pennstate-mrsec, wisc-mrsec, ucsd-mrsec, utaustin-mrsec, ucsb-mrsec -->
 
 [Host institution]{#host-institution}
 : The university, laboratory or other organization where a program takes place, often just called
@@ -44,10 +51,19 @@ own websites, grouped by topic.
   finishing their PhD) sometimes help. Many programs post a list of their projects or mentors, and an
   entry's Projects link on the [list](index.qmd) goes there.
 
+[National laboratory]{#national-laboratory}
+: Most often, one of the 17 laboratories of the U.S. Department of Energy (DOE). Together they form a
+  federal research system, and people often call them national labs for short. <!-- H1 --> Some other
+  research centers on the list, such as the National High Magnetic Field Laboratory, also have
+  "national" and "laboratory" in their names. <!-- programs.yml maglab-reu --> DOE's Office of Science oversees
+  ten of the 17, each managed and operated for it by a contractor. <!-- H1, H2 --> They take student
+  interns, and [SULI](#suli), for one, places students at 17 participating laboratories and
+  facilities each year. <!-- H3 -->
+
 [SULI]{#suli}
 : SULI is short for Science Undergraduate Laboratory Internships, a paid internship from the
-  Department of Energy (DOE) at one of its laboratories, in a 10-week summer term or a semester term.
-  <!-- C1, C9 --> It is currently open to full-time students at accredited community colleges,
+  Department of Energy (DOE) at one of its [laboratories](#national-laboratory), in a 10-week summer term or a semester term.
+  <!-- C1, C9 --> It is currently open to full-time students at [accredited](#accredited) community colleges,
   two-year colleges and four-year schools, and to recent graduates who start within two years of
   finishing their degree. <!-- C2, C4 --> Applicants currently need a cumulative GPA of at least 3.0
   and at least one completed semester, and must be 18 or older when the internship begins.
@@ -57,10 +73,11 @@ own websites, grouped by topic.
 [CCI]{#cci}
 : CCI is short for Community College Internships, the DOE's paid internship for students at
   community colleges, in a 10-week summer term or a 10-week semester term. <!-- C11 --> It currently
-  takes full-time and part-time students at community colleges and accredited two-year colleges who
+  takes full-time and part-time students at community colleges and [accredited](#accredited) two-year colleges who
   have completed at least one semester, are 18 or older when the internship begins, and are U.S.
   citizens or lawful permanent residents when they apply. <!-- C12, C13, C14 --> Applicants currently
-  need a cumulative GPA of at least 2.7, and those below 3.0 also submit a GPA waiver statement.
+  need a cumulative GPA of at least 2.7, and those below 3.0 also submit a
+  [GPA waiver statement](#gpa-waiver-statement).
   <!-- C13 -->
 
 [NASA internships]{#nasa}
@@ -69,8 +86,16 @@ own websites, grouped by topic.
   <!-- D1, D5, D9 --> OSTEM internships run in spring, summer and fall sessions. <!-- D2 --> Pathways
   is a long-term program that can lead to a federal job, and it takes applications through USAJOBS,
   the federal government's job site. <!-- D9, D10 --> Other NASA programs on the list, such as those
-  at the Jet Propulsion Laboratory or through NASA Space Grant, have their own rules on their own
+  at the Jet Propulsion Laboratory or through [NASA Space Grant](#nasa-space-grant), have their own rules on their own
   pages.
+
+[NASA Space Grant]{#nasa-space-grant}
+: NASA's National Space Grant College and Fellowship Project, a national network of colleges and
+  universities that NASA started in 1989. <!-- H7 --> It works through 52 consortia in all 50
+  states, the District of Columbia and Puerto Rico. A consortium here is a group of colleges,
+  universities and other organizations, such as museums and science centers. <!-- H8 --> The
+  consortia fund fellowships and scholarships for students in science, technology, engineering and
+  mathematics (STEM). <!-- H9 -->
 
 [Stipend]{#stipend}
 : A set amount of money paid to a student for taking part in a program. REU students receive
@@ -122,6 +147,12 @@ own websites, grouped by topic.
 
 ## Who can apply
 
+[GPA waiver statement]{#gpa-waiver-statement}
+: A statement the DOE's [CCI](#cci) internship currently requires when an applicant's cumulative GPA
+  is below 3.0. <!-- H19 --> It does not waive CCI's minimum, which is currently a GPA of 2.7.
+  <!-- C13 --> It should explain any circumstances that affected the GPA and how taking part in
+  the internship would help the student's academic work. <!-- H19 -->
+
 [Eligibility]{#eligibility}
 : The rules on who may apply to a program, such as citizenship, year in school, enrollment and
   sometimes a minimum GPA. <!-- C3, D5 --> NSF sets rules for every REU Site, and each site may add
@@ -137,6 +168,12 @@ own websites, grouped by topic.
   <!-- A8, A9 --> Students who have finished a bachelor's degree and are no longer enrolled generally
   may not. <!-- A9 --> Each site may still set stricter rules, such as a minimum year in school, so
   check its page. <!-- A6 -->
+
+[Matriculated]{#matriculated}
+: Formally admitted and enrolled as a student working toward a degree, credential or certificate.
+  <!-- H12, H14 --> It does not mean graduated. <!-- H14 --> The DOE's [SULI](#suli) currently asks
+  for at least one completed semester as a matriculated undergraduate, and Advanced Placement (AP) or
+  other credit earned before the student matriculated does not count toward it. <!-- H13 -->
 
 [Year in school]{#year-in-school}
 : How far along a student is: first-year (freshman), second-year (sophomore), third-year (junior) or
@@ -167,12 +204,30 @@ own websites, grouped by topic.
   internship is meant for community college students. <!-- A7, C12 --> The [community college filter](index.qmd#community-college) opens on every program
   except the few whose pages say they do not take these students.
 
+[Accredited]{#accredited}
+: Recognized by an accrediting agency as meeting that agency's standards. In federal rules,
+  accreditation is the status of public recognition such an agency grants to a school or program.
+  <!-- H4 --> The DOE's [SULI](#suli) currently asks for students at an accredited institution, and its
+  [CCI](#cci) for students at a community college or an accredited two-year college. <!-- H6 --> The
+  U.S. Department of Education keeps a Database of Accredited Postsecondary Institutions and Programs,
+  built from what the accrediting agencies report. <!-- H5 -->
+
 [Limited research opportunities]{#limited-research}
 : A phrase on program pages for schools where undergraduates have few chances to do research, with
   two-year colleges as one example NSF names. <!-- A13 --> Reaching students who might not otherwise
   have research opportunities is one of the REU program's stated aims, and at least half of each REU
   Site's students must come from schools like these. <!-- A13, A15 --> Many programs on the list say
   they encourage applications from these students. <!-- E13 -->
+
+[Minority Serving Institution]{#minority-serving-institution}
+: A college or university, often called an MSI for short, that serves a high share of students from
+  minority groups that have historically been underrepresented in higher education. <!-- H15 --> The
+  kinds include historically Black colleges and universities (HBCUs), Hispanic-serving institutions
+  (HSIs) and tribally controlled colleges and universities. <!-- H15 --> Federal law defines each
+  kind: an HBCU, for example, was founded before 1964 with the education of Black Americans as its
+  principal mission, and an HSI must have an undergraduate enrollment that is at least 25 percent
+  Hispanic, among other conditions. <!-- H16, H17, H18 --> NNSA-IMPACT, a national lab internship on
+  the list, is currently for students at these schools. <!-- programs.yml fermilab-nnsa-impact -->
 
 [First-generation college student]{#first-generation}
 : A student whose parents did not earn a four-year college degree, though schools and programs draw

@@ -432,3 +432,129 @@ Added 2026-12-08 from the glossary check (`glossary-check.md`), which read both 
 - Source: 8 U.S.C. 1101(a)(22) and (a)(29), https://www.govinfo.gov/content/pkg/USCODE-2022-title8/html/USCODE-2022-title8-chap12-subchapI-sec1101.htm (fetched 2026-12-08, via pfetch)
 - Quote: "Unless otherwise provided in section 1401 of this title, the following shall be nationals, but not citizens, of the United States at birth: (1) A person born in an outlying possession of the United States on or after the date of formal acquisition of such possession"
 - Source: 8 U.S.C. 1408, https://www.govinfo.gov/content/pkg/USCODE-2024-title8/html/USCODE-2024-title8-chap12-subchapIII-partI-sec1408.htm (fetched 2026-12-08, via pfetch)
+
+## H. Glossary terms added 2026-12-09
+
+Written by a researcher agent for the glossary entries added 2026-12-09 (national laboratory, NASA Space Grant, MRSEC,
+GPA waiver statement, matriculated, accredited, minority-serving institution). Checked by a second agent in
+`glossary-h-check.md`, and its eight card fixes applied the same day.
+
+Quotes copied from fetched page text (HTML stripped, line breaks joined), fetched 2026-12-09 with `pfetch get --raw --full`. Each quote was machine-checked as an exact substring of the stripped page text. Page-extraction spacing was kept. No dollar figures are stored.
+
+### H1. The DOE has 17 national laboratories, which together form a federal research system, and the Office of Science stewards 10 of them
+- Quote: "The Office of Science is the steward of 10 of the 17 DOE laboratories"
+- Quote: "Together, the 17 DOE laboratories comprise a preeminent federal research system, providing the Nation with strategic scientific and technological capabilities."
+- Quote: "Each of the 17 DOE National Laboratories is stewarded by a program office in the Department."
+- Source: https://www.energy.gov/science/office-science-national-laboratories (pfetch, 200)
+
+### H2. The contractors who manage and operate the Office of Science's ten national laboratories are evaluated by the Office of Science each year
+- Quote: "Each year, the Office of Science (SC) conducts an evaluation of the scientific, technological, managerial, and operational performance of the contractors who manage and operate its ten national laboratories."
+- Source: https://www.energy.gov/science/office-science-national-laboratories (pfetch, 200)
+
+### H3. The DOE national laboratories host student interns, for example through SULI, at 17 participating laboratories or facilities
+- Quote: "Each year, students from around the country participate in SULI at one of the 17 participating DOE laboratories/facilities."
+- Source: https://science.osti.gov/wdts/suli (pfetch, 200)
+
+### H4. Accreditation is a status of public recognition that an accrediting agency grants to a school or program that meets the agency's standards
+- Quote: "Accreditation means the status of public recognition that an accrediting agency grants to an educational institution or program that meets the agency's standards and requirements."
+- Source: 34 CFR 602.3(b), https://www.govinfo.gov/content/pkg/CFR-2024-title34-vol3/xml/CFR-2024-title34-vol3-sec602-3.xml (pfetch, 200, 2024-07-01 edition). The Department's own accreditation pages were refused (403)
+
+### H5. The Department of Education keeps a Database of Accredited Postsecondary Institutions and Programs (DAPIP), fed by the accrediting agencies. The notice names the database but gives no student instructions, so 'how to check' is UNVERIFIED beyond the name
+- Quote: "reporting information the accrediting agency may wish to submit voluntarily to ensure that the Department's Database of Accredited Postsecondary Institutions and Programs is accurate and comprehensive"
+- Quote: "reporting by recognized accrediting agencies to the Department on the institutions and programs the agencies accredit"
+- Source: Federal Register vol. 90, no. 243, Dec 22 2025, https://www.govinfo.gov/content/pkg/FR-2025-12-22/html/2025-23576.htm (pfetch, 200)
+
+### H6. CCI wants students at a community college or an accredited two-year college, and SULI wants students at an accredited institution
+- Quote: "applications from students currently enrolled full time or part time at a community college or accredited two-year college"
+- Quote: "Current Enrollment: Be a currently enrolled at a community college or accredited two-year college." (CCI, the page's own wording)
+- Quote: "Be a currently enrolled full-time undergraduate student at an accredited institution."
+- Source: https://science.osti.gov/wdts/cci/Eligibility and https://science.osti.gov/wdts/suli/Eligibility (pfetch, 200)
+
+### H7. NASA started the National Space Grant College and Fellowship Project in 1989, and it is a national network of colleges and universities
+- Quote: "NASA initiated the National Space Grant College and Fellowship Project, also known as Space Grant, in 1989."
+- Quote: "Space Grant is a national network of colleges and universities."
+- Source: https://www.nasa.gov/learning-resources/national-space-grant-college-and-fellowship-project/about-the-space-grant-project/ (pfetch, 200)
+
+### H8. Space Grant works through 52 consortia, in all 50 states, the District of Columbia and Puerto Rico
+- Quote: "These affiliates belong to one of 52 consortia in all 50 states, the District of Columbia and the Commonwealth of Puerto Rico."
+- Quote: "The Space Grant national network includes over 850 affiliates from universities, colleges, industry, museums, science centers, and state and local agencies."
+- Source: https://www.nasa.gov/learning-resources/national-space-grant-college-and-fellowship-project/consortium-directors/ (pfetch, 200)
+
+### H9. The consortia fund fellowships and scholarships for students in STEM. Internships are not named on this page, so do not claim them from H9
+- Quote: "The 52 consortia fund fellowships and scholarships for students pursuing careers in science, mathematics, engineering and technology, or STEM"
+- Source: https://www.nasa.gov/learning-resources/national-space-grant-college-and-fellowship-project/consortium-directors/ (pfetch, 200)
+
+### H10. An NSF MRSEC is a university-based center for collaborative materials research and education, with shared facilities, student training and industry partnerships
+- Quote: "Supports university-based centers that conduct world-class, collaborative materials research and education while building shared facilities, training future scientists and strengthening industry and community partnerships."
+- Quote: "A MRSEC may be located at a single institution, or may involve multiple institutions in partnership"
+- Source: https://www.nsf.gov/funding/opportunities/mrsec-materials-research-science-engineering-centers (pfetch, 200, current solicitation NSF 26-500)
+
+### H11. Each MRSEC must run an REU program, with at least half of participants from off campus, funded by the MRSEC award
+- Quote: "To allow students from outside the MRSEC to benefit from the breadth of the MRSEC, a Research Experiences for Undergraduates (REU) program with at least 50% off campus participation is required."
+- Quote: "The MRSEC REU program will be funded through the MRSEC award"
+- Quote: "The NSF MRSEC REU program offers undergraduates hands-on research in materials science."
+- Source: NSF 26-500 solicitation, https://www.nsf.gov/funding/opportunities/mrsec-materials-research-science-engineering-centers/nsf26-500/solicitation (pfetch, 200). Second quote: https://mrsec.org/outreach (pfetch, 200), network site, not NSF
+
+### H12. A matriculated student has been formally admitted to a school and enrolled to pursue a degree, credential or certificate (one university's definition)
+- Quote: "A matriculated student is a student who has, through normal procedures, been formally admitted to and enrolled at CSU, Chico to pursue an authorized degree, credential, or certificate."
+- Source: https://rce.csuchico.edu/node/5281 (pfetch, 200), Cal State Chico. No federal definition found. Merriam-Webster refused (bot check)
+
+### H13. The SULI rule: one completed semester as a matriculated undergraduate, and AP or other pre-matriculation credits do not count
+- Quote: "Have completed at least one semester as a matriculated undergraduate."
+- Quote: "Advanced Placement (AP) or other pre-matriculation credits do not count towards the one-semester completion requirement."
+- Source: https://science.osti.gov/wdts/suli/Eligibility (pfetch, 200)
+
+### H14. Matriculated means entered as a degree candidate and is not the same as graduated. Secondary source, a glossary site, not an agency
+- Quote: "Matriculated means accepted and formally entered as a degree candidate, not graduated."
+- Source: https://casrai.org/compare/matriculated-vs-enrolled-student-status (pfetch, 200)
+
+### H15. Minority-serving institutions serve high concentrations of minority students. The Congressional Research Service lists the kinds, including TCCUs, HBCUs and HSIs. This is CRS, not the Department of Education, whose pages were refused
+- Quote: "Minority-serving institutions (MSIs) are institutions of higher education that serve high concentrations of minority students who, historically, have been underrepresented in higher education."
+- Quote: "historically Black colleges and universities (HBCUs), and Hispanic- serving institutions (HSIs)"
+- Quote: "American Indian Tribally Controlled Colleges and Universities (TCCUs)"
+- Source: CRS R43237 (updated 2023-03-23), https://www.everycrsreport.com/files/2023-03-23_R43237_8e04ac32a4dd795e48e5fd64d189c968beea946b.html (pfetch, 200), a mirror of crsreports.congress.gov
+
+### H16. An HBCU, in the statute, was established before 1964 with a principal mission of educating Black Americans
+- Quote: "any historically Black college or university that was established prior to 1964, whose principal mission was, and is, the education of Black Americans"
+- Source: 20 U.S.C. 1061(2), https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap28-subchapIII-partB-sec1061.htm (pfetch, 200)
+
+### H17. A Hispanic-serving institution, in the statute, must be an eligible institution and must have undergraduate full-time-equivalent enrollment that is at least 25 percent Hispanic
+- Quote: "(A) is an eligible institution"
+- Quote: "has an enrollment of undergraduate full-time equivalent students that is at least 25 percent Hispanic students"
+- Source: 20 U.S.C. 1101a(a)(5), https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap28-subchapV-partA-sec1101a.htm (pfetch, 200)
+
+### H18. Under the Tribally Controlled Colleges and Universities Assistance Act, as CRS summarizes it, a qualifying TCCU is controlled, sanctioned or chartered by a tribe's governing body, has a majority of Indian students and is run to meet the needs of Indians
+- Quote: "formally controlled, or have been formally sanctioned or chartered, by the governing body of an Indian tribe or tribes"
+- Quote: "must have a majority of students who are Indians and must be operated for the purpose of meeting the needs of Indians."
+- Source: CRS R43237 (same page as H15)
+
+### H19. CCI requires a GPA waiver statement below a 3.0 cumulative GPA, and the page says what it should contain: the extenuating circumstances for the GPA, and how acceptance into the internship will enhance the applicant's academic performance. The How to Apply page says nothing more about the statement (the word 'waiver' is absent there)
+- Quote: "If your cumulative GPA is below 3.0, you are required to submit a GPA waiver statement."
+- Quote: "This statement should explain any extenuating circumstances for your GPA and describe how acceptance into the internship will enhance your academic performance."
+- Source: https://science.osti.gov/wdts/cci/Eligibility (pfetch, 200). Checked https://science.osti.gov/wdts/cci/How-to-Apply (pfetch, 200): no mention
+
+**Provenance for section H**
+
+| Host | How reached | Notes |
+|---|---|---|
+| www.energy.gov | pfetch, 2 pages (Office of Science labs, national labs) | 200 |
+| science.osti.gov | pfetch, 4 pages (SULI home, SULI and CCI eligibility, CCI how to apply) | 200 |
+| www.nasa.gov | pfetch, 2 pages (Space Grant about, consortium directors) | 200 |
+| www.nsf.gov | pfetch, 3 pages (MRSEC program, DMR MRSEC page, NSF 26-500 solicitation) | 200. The DMR page gave no card |
+| mrsec.org | pfetch, 1 page | Network site, not NSF |
+| www.govinfo.gov | pfetch, 5 pages (34 CFR 602.3, Federal Register notice, 20 U.S.C. 1061 and 1101a) | 200. The first 1101a URL returned an error page, the partA URL worked |
+| everycrsreport.com | pfetch, CRS R43237 | Mirror of the Congressional Research Service report. Chosen because ed.gov refused |
+| rce.csuchico.edu, casrai.org | pfetch | Matriculated definitions |
+| WebSearch | URLs only | No fact comes from a snippet. A search snippet said an ED press release ends funding for some MSI grant programs (Developing HSIs and others). UNVERIFIED, ed.gov refused, not carded |
+
+About 40 requests in total. No mirrors or archives beyond the CRS mirror and govinfo.
+
+**Could not get, section H**
+
+- www.ed.gov (college accreditation pages, MSI pages, ED press releases), ope.ed.gov/dapip and sites.ed.gov: HTTP 403, flagged needs_browser (pfetch exit 3). Wanted: ED's own plain-language definition of accreditation, how a student searches DAPIP, ED's list of MSI types.
+- studentaid.gov: robots.txt timed out (exit 5), not retried.
+- www.ecfr.gov API: robots.txt disallows (exit 4).
+- www.merriam-webster.com: bot check (exit 3). Wanted: dictionary entry for matriculate.
+- hostos.catalog.cuny.edu, catalog.franklinpierce.edu: 404.
+- Space Grant internships: no nasa.gov quote names internships as a consortium offering. Not carded.
+- No federal registrar definition of matriculated was found.

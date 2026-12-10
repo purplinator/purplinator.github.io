@@ -43,6 +43,18 @@ decision in `plan.md` and moves it to "Settled" below. Most urgent first.
     Our row `fermilab-nnsa-impact` points at Fermilab's page for it. The lead will make the ORISE page
     its main page unless you say otherwise.
 
+## From the glossary bubbles (2026-12-09, late)
+
+20. **Bubbles are live with the next push** (plan step 6b). A link to a glossary entry now shows the
+    entry on hover, and the list's notes link terms such as national lab, MRSEC and rising junior. Seven
+    entries are new. Read them on the glossary page when convenient: they are model-drafted from checked
+    cards, like the rest of the glossary.
+21. **ed.gov refused** (bot check). The accredited and minority-serving institution entries rest on the
+    Federal Register, the U.S. Code on govinfo.gov and a Congressional Research Service report, not on the
+    Department of Education's own pages. If you capture its pages on accreditation and on MSIs, a card can
+    cite them. A search snippet said the Department has ended some MSI grant programs: not read, not
+    used.
+
 ## Writing (yours, no model drafts it unless you say)
 
 3. **Advice pages.** The placeholders are up. Answers to `advice-interview.md` start the first four.
